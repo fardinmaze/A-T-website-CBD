@@ -11,21 +11,25 @@ Services: kitchen renovations, bathroom cabinetry, laundry cabinetry, custom cab
 
 ## MVP plan (one day, stepwise)
 
-| Step | Scope                                                                                   | Status      |
-| ---- | --------------------------------------------------------------------------------------- | ----------- |
-| 1    | Skeleton: stack, tokens, content JSON, all pages/components, SEO baseline, static build | In progress |
-| 2    | Design Studio proof of concept (island template, surface → material swapping)           | Not started |
-| 3+   | TBD by client brief (real content, imagery, form backend, launch)                       | —           |
+| Step | Scope                                                                                   | Status            |
+| ---- | --------------------------------------------------------------------------------------- | ----------------- |
+| 1    | Skeleton: stack, tokens, content JSON, all pages/components, SEO baseline, static build | Done (2026-11-30) |
+| 2    | Design Studio proof of concept (island template, surface → material swapping)           | Not started       |
+| 3+   | TBD by client brief (real content, imagery, form backend, launch)                       | —                 |
 
 ## Current status
 
-- Planning docs created (CLAUDE.md, DESIGN.md, this file, PROGRESS_LOG.md).
-- Step 1 build: starting.
+- Step 1 skeleton complete: all pages and components, content JSON, SEO baseline, static build (17 pages).
+- Next: Step 2, Design Studio proof of concept (`components/studio/`, `composables/useStudio.js`,
+  `pages/design-studio.vue`). The QuoteForm already reads `?design=` into its hidden `design` field.
+- Still to do: a manual visual review at 360/768/1280 (screenshots weren't available in the build session).
 
 ## Key decisions
 
 - Nuxt 3 + plain JS, static generation, plain CSS tokens, GSAP client plugin (per brief — fixed).
 - Content in `content/*.json` via `useContent()` — mirrors future CMS collections.
+- Module versions pinned to the Nuxt 3 lines: @nuxt/image ^1.11, @nuxtjs/sitemap ^7.6.
+- Project filters: query-param links; the static HTML shows all projects and the filter applies after mount (`useHydratedQuery`).
 - Staging defaults: `NUXT_PUBLIC_NOINDEX=true`, `robots.txt` = `Disallow: /`.
 
 ## Open items / waiting on client
@@ -44,3 +48,5 @@ Services: kitchen renovations, bathroom cabinetry, laundry cabinetry, custom cab
 - Tokens: `assets/css/tokens.css` · Base: `assets/css/base.css`
 - Content: `content/*.json` · Accessor: `composables/useContent.js`
 - Animation: `plugins/gsap.client.js`, `composables/useReveal.js`
+- Quote submission stub: `submitQuote()` in `components/forms/QuoteForm.vue`
+- Placeholder generator: `scripts/generate-placeholders.mjs`
