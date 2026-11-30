@@ -36,3 +36,12 @@ Newest entries at the bottom. Each entry: date, step, what changed, anything blo
 - Not verified visually: the browser tool's screenshots timed out, so the layout checks were done
   with DOM measurements. A manual visual pass is still needed.
 - Reduced motion: implemented with `gsap.matchMedia()`, but not tested with OS-level emulation.
+
+## 2026-11-30 — Existing site captured
+
+- Read the live site (Duda): home, 5 service pages, contact, terms. Brand colours and fonts came
+  from the raw HTML (`--color_1 #0E5654`, Outfit headings, Muli body).
+- Everything is in `source-data/CONTENT.md`: real business facts, page copy, FAQs, 10 reviews,
+  suburb lists, image inventory, a URL map for 301 redirects, and 12 issues to raise with the client.
+- Not yet applied to `content/*.json`. Waiting on decisions (brand colour, award claim, licence,
+  use of the real photos and reviews).

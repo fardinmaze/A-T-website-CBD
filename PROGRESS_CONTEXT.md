@@ -34,6 +34,10 @@ Services: kitchen renovations, bathroom cabinetry, laundry cabinetry, custom cab
 
 ## Open items / waiting on client
 
+> Real details captured from the existing site: `source-data/CONTENT.md` (phone 07 3801 2230,
+> 1 Josephine St Loganholme, ABN 82 010 560 433, licence shown as "QBSA 061 786", hours Mon–Fri 7–3).
+> Its section 11 lists the questions for the client.
+
 - [ ] Original vector logo (placeholder in use).
 - [ ] Real business details: phone, email, address, ABN, QBCC licence number.
 - [ ] Real project photography + before/after pairs.
