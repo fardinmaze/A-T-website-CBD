@@ -1,0 +1,64 @@
+[
+  {
+    "slug": "kitchen-renovations",
+    "title": "Kitchen renovations",
+    "summary": "Full kitchen design, build and installation, from the first measure to the final handle.",
+    "body": [
+      "A new kitchen changes how the whole house works. We start with a consultation in your home to understand how you cook, where the light falls and what isn't working in your current layout, then design a kitchen around the way you live.",
+      "All cabinetry is made in our Logan workshop to your exact measurements. We coordinate benchtops, splashbacks, appliances and trades so you deal with one team from start to finish, with a clear timeline and a fixed quote before work begins.",
+      "Most kitchen renovations take between three and six weeks from demolition to handover, depending on benchtop lead times and the scope of plumbing and electrical work."
+    ],
+    "image": "/images/placeholder/service-kitchen-renovations.svg",
+    "seoTitle": "Kitchen renovations in Logan and Brisbane Southside",
+    "seoDescription": "Custom kitchen renovations designed, built and installed by A&T Cabinet Makers. Locally made cabinetry, fixed quotes and one team from start to finish."
+  },
+  {
+    "slug": "bathroom-cabinetry",
+    "title": "Bathroom cabinetry",
+    "summary": "Moisture-resistant vanities, shaving cabinets and linen storage built to fit your bathroom.",
+    "body": [
+      "Bathrooms are small, wet and unforgiving, so the cabinetry has to be right. We build vanities from moisture-resistant board with sealed edges and hardware rated for humid rooms.",
+      "Whether you need a floating double vanity, a tall linen cupboard or a mirrored shaving cabinet recessed into the wall, we measure on site and build to suit your tiles, basin and tapware."
+    ],
+    "image": "/images/placeholder/service-bathroom-cabinetry.svg",
+    "seoTitle": "Custom bathroom vanities and cabinetry, Logan and Brisbane",
+    "seoDescription": "Made-to-measure bathroom vanities, shaving cabinets and linen storage from A&T Cabinet Makers, built from moisture-resistant materials in our Logan workshop."
+  },
+  {
+    "slug": "laundry-cabinetry",
+    "title": "Laundry cabinetry",
+    "summary": "Hard-working laundries with smart storage, bench space and room for the machines.",
+    "body": [
+      "A well-planned laundry keeps the mess out of the rest of the house. We design around your washer and dryer, add bench space for folding, and build in storage for baskets, detergents, brooms and the ironing board.",
+      "Laundry cabinetry can be matched to your kitchen finishes for a consistent look, or kept simple and durable for a busy family room that just needs to work."
+    ],
+    "image": "/images/placeholder/service-laundry-cabinetry.svg",
+    "seoTitle": "Laundry cabinetry and renovations in Logan and the Redlands",
+    "seoDescription": "Custom laundry cabinets with bench space, hidden storage and room for your machines. Designed and built locally by A&T Cabinet Makers."
+  },
+  {
+    "slug": "custom-cabinetry",
+    "title": "Custom cabinetry",
+    "summary": "Wardrobes, entertainment units, studies and built-ins made to fit the space exactly.",
+    "body": [
+      "Some spaces just don't suit off-the-shelf furniture: the alcove beside the fireplace, the room under the stairs, the study that doubles as a guest room. Custom cabinetry makes use of every centimetre.",
+      "We build walk-in and built-in wardrobes, entertainment units, home offices, window seats and bar areas, finished to match the rest of your home.",
+      "Tell us what you need to store and how you want the room to feel, and we'll design a piece that does both."
+    ],
+    "image": "/images/placeholder/service-custom-cabinetry.svg",
+    "seoTitle": "Custom wardrobes and built-in cabinetry, Brisbane Southside",
+    "seoDescription": "Built-in wardrobes, entertainment units, studies and bespoke joinery made to measure by A&T Cabinet Makers in Logan."
+  },
+  {
+    "slug": "outdoor-kitchens",
+    "title": "Outdoor kitchens",
+    "summary": "Weather-ready outdoor kitchens and barbecue areas built for Queensland summers.",
+    "body": [
+      "Queensland weather means the backyard is part of the house for most of the year. Our outdoor kitchens are built from marine-grade and UV-stable materials that cope with sun, rain and salt air.",
+      "We can include built-in barbecues, sinks, bar fridges, bin drawers and generous bench space, designed around your alfresco area and how you like to entertain."
+    ],
+    "image": "/images/placeholder/service-outdoor-kitchens.svg",
+    "seoTitle": "Outdoor kitchens and barbecue areas, Logan and Redlands",
+    "seoDescription": "Weather-ready outdoor kitchens with built-in barbecues, sinks and storage, designed and built by A&T Cabinet Makers for Queensland conditions."
+  }
+]

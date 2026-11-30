@@ -62,6 +62,9 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       routes: ['/', '/sitemap.xml', ...dynamicRoutes],
+      // Filter links (/projects?type=kitchen) are the same page filtered on the client;
+      // don't pre-render each query string as a separate copy.
+      ignore: [(route) => route.includes('?')],
     },
   },
 })

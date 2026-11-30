@@ -1,0 +1,16 @@
+[
+  {
+    "id": "island",
+    "name": "Island kitchen",
+    "description": "A straight-run kitchen with overhead cupboards, base cabinets and a freestanding island bench.",
+    "previewImage": "/images/placeholder/studio-preview.svg",
+    "surfaces": [
+      { "id": "upper", "label": "Upper cabinets", "defaultMaterial": "laminate-white-matt" },
+      { "id": "lower", "label": "Lower cabinets", "defaultMaterial": "laminate-white-matt" },
+      { "id": "island", "label": "Island", "defaultMaterial": "timber-oak-natural" },
+      { "id": "benchtop", "label": "Benchtop", "defaultMaterial": "stone-calacatta-quartz" },
+      { "id": "splashback", "label": "Splashback", "defaultMaterial": "tile-gloss-white-subway" },
+      { "id": "handles", "label": "Handles", "defaultMaterial": "hardware-push-open" }
+    ]
+  }
+]

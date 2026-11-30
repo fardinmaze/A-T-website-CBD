@@ -1,0 +1,42 @@
+{
+  "name": "A&T Cabinet Makers",
+  "tagline": "Custom kitchens and cabinetry, made in Logan",
+  "description": "Family-run cabinet makers designing, building and installing custom kitchens, bathroom vanities, laundries and joinery across Logan, Brisbane Southside and the Redlands.",
+  "phone": "07 3000 0000",
+  "phoneHref": "+61730000000",
+  "email": "hello@example.com.au",
+  "address": {
+    "street": "Unit 0, 00 Workshop Street",
+    "suburb": "Logan",
+    "state": "QLD",
+    "postcode": "4114",
+    "country": "AU",
+    "placeholder": true
+  },
+  "hours": "Monday to Friday, 7 am to 4 pm. Showroom visits by appointment.",
+  "licence": "QBCC licence no. 0000000 (placeholder)",
+  "serviceAreas": ["Logan", "Brisbane Southside", "Redlands"],
+  "nav": [
+    { "label": "Services", "to": "/services" },
+    { "label": "Projects", "to": "/projects" },
+    { "label": "Design Studio", "to": "/design-studio" },
+    { "label": "About", "to": "/about" },
+    { "label": "Contact", "to": "/contact" }
+  ],
+  "cta": { "label": "Book a consultation", "to": "/contact" },
+  "about": {
+    "history": [
+      "A&T Cabinet Makers started in a single-car garage in Logan, building vanities and wardrobes for neighbours and friends. Word travelled, the jobs got bigger, and the garage became a proper workshop.",
+      "Today we design, build and install full kitchen renovations and custom joinery across Logan, Brisbane Southside and the Redlands. We are still family-run, and we still answer the phone ourselves."
+    ],
+    "workshop": [
+      "Every cabinet is cut, edged and assembled in our local workshop rather than bought flat-packed. That means we control the quality of every carcass, door and drawer, and we can build to the millimetre for awkward spaces.",
+      "Clients are welcome to visit the workshop during their project to see their cabinetry being made and to check finishes in person."
+    ],
+    "team": [
+      { "name": "Team member (placeholder)", "role": "Co-founder and lead cabinet maker", "image": "/images/placeholder/team-1.svg" },
+      { "name": "Team member (placeholder)", "role": "Co-founder and design consultant", "image": "/images/placeholder/team-2.svg" },
+      { "name": "Team member (placeholder)", "role": "Installation manager", "image": "/images/placeholder/team-3.svg" }
+    ]
+  }
+}

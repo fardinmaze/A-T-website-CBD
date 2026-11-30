@@ -1,0 +1,107 @@
+[
+  {
+    "slug": "springwood-family-kitchen",
+    "title": "Springwood family kitchen",
+    "type": "kitchen",
+    "style": "modern",
+    "suburb": "Springwood",
+    "summary": "A closed-in 1990s kitchen opened up with a long island, handleless drawers and a walk-in pantry for a family of five.",
+    "images": [
+      "/images/placeholder/project-springwood-family-kitchen-1.svg",
+      "/images/placeholder/project-springwood-family-kitchen-2.svg",
+      "/images/placeholder/project-springwood-family-kitchen-3.svg"
+    ],
+    "beforeImage": "/images/placeholder/project-springwood-family-kitchen-before.svg",
+    "afterImage": "/images/placeholder/project-springwood-family-kitchen-after.svg",
+    "materials": ["laminate-white-matt", "stone-calacatta-quartz", "timber-oak-natural", "hardware-push-open", "tile-gloss-white-subway"],
+    "relatedService": "kitchen-renovations",
+    "featured": true
+  },
+  {
+    "slug": "cleveland-coastal-kitchen",
+    "title": "Cleveland coastal kitchen",
+    "type": "kitchen",
+    "style": "coastal",
+    "suburb": "Cleveland",
+    "summary": "Shaker doors in soft sage, a timber-topped island and a handmade tile splashback a short walk from the bay.",
+    "images": [
+      "/images/placeholder/project-cleveland-coastal-kitchen-1.svg",
+      "/images/placeholder/project-cleveland-coastal-kitchen-2.svg",
+      "/images/placeholder/project-cleveland-coastal-kitchen-3.svg"
+    ],
+    "beforeImage": "/images/placeholder/project-cleveland-coastal-kitchen-before.svg",
+    "afterImage": "/images/placeholder/project-cleveland-coastal-kitchen-after.svg",
+    "materials": ["laminate-sage-shaker", "timber-blackbutt", "stone-white-quartz", "hardware-brass-knob", "tile-handmade-zellige"],
+    "relatedService": "kitchen-renovations",
+    "featured": true
+  },
+  {
+    "slug": "carindale-ensuite-vanity",
+    "title": "Carindale ensuite vanity",
+    "type": "bathroom",
+    "style": "classic",
+    "suburb": "Carindale",
+    "summary": "A double floating vanity with fluted doors, stone top and a recessed mirrored shaving cabinet.",
+    "images": [
+      "/images/placeholder/project-carindale-ensuite-vanity-1.svg",
+      "/images/placeholder/project-carindale-ensuite-vanity-2.svg"
+    ],
+    "beforeImage": "/images/placeholder/project-carindale-ensuite-vanity-before.svg",
+    "afterImage": "/images/placeholder/project-carindale-ensuite-vanity-after.svg",
+    "materials": ["laminate-warm-white", "stone-grey-marble", "hardware-brushed-nickel-pull", "tile-terrazzo"],
+    "relatedService": "bathroom-cabinetry",
+    "featured": false
+  },
+  {
+    "slug": "shailer-park-laundry",
+    "title": "Shailer Park laundry",
+    "type": "laundry",
+    "style": "modern",
+    "suburb": "Shailer Park",
+    "summary": "Stacked machines, a deep sink, pull-out hampers and full-height broom storage in a narrow two-metre room.",
+    "images": [
+      "/images/placeholder/project-shailer-park-laundry-1.svg",
+      "/images/placeholder/project-shailer-park-laundry-2.svg"
+    ],
+    "beforeImage": "/images/placeholder/project-shailer-park-laundry-before.svg",
+    "afterImage": "/images/placeholder/project-shailer-park-laundry-after.svg",
+    "materials": ["laminate-white-matt", "laminate-concrete-grey", "hardware-matte-black-pull", "tile-gloss-white-subway"],
+    "relatedService": "laundry-cabinetry",
+    "featured": false
+  },
+  {
+    "slug": "wynnum-heritage-kitchen",
+    "title": "Wynnum heritage kitchen",
+    "type": "kitchen",
+    "style": "classic",
+    "suburb": "Wynnum",
+    "summary": "A Queenslander kitchen rebuilt with traditional profiles, a farmhouse sink and modern storage behind every door.",
+    "images": [
+      "/images/placeholder/project-wynnum-heritage-kitchen-1.svg",
+      "/images/placeholder/project-wynnum-heritage-kitchen-2.svg",
+      "/images/placeholder/project-wynnum-heritage-kitchen-3.svg"
+    ],
+    "beforeImage": "/images/placeholder/project-wynnum-heritage-kitchen-before.svg",
+    "afterImage": "/images/placeholder/project-wynnum-heritage-kitchen-after.svg",
+    "materials": ["laminate-navy-shaker", "stone-calacatta-quartz", "timber-spotted-gum", "hardware-brass-knob", "tile-gloss-white-subway"],
+    "relatedService": "kitchen-renovations",
+    "featured": true
+  },
+  {
+    "slug": "loganholme-entertainment-unit",
+    "title": "Loganholme entertainment unit",
+    "type": "custom",
+    "style": "industrial",
+    "suburb": "Loganholme",
+    "summary": "A wall-to-wall entertainment unit and bar in dark oak with black steel shelving and concealed cable runs.",
+    "images": [
+      "/images/placeholder/project-loganholme-entertainment-unit-1.svg",
+      "/images/placeholder/project-loganholme-entertainment-unit-2.svg"
+    ],
+    "beforeImage": "/images/placeholder/project-loganholme-entertainment-unit-before.svg",
+    "afterImage": "/images/placeholder/project-loganholme-entertainment-unit-after.svg",
+    "materials": ["timber-smoked-oak", "laminate-charcoal", "stone-black-granite", "hardware-matte-black-pull"],
+    "relatedService": "custom-cabinetry",
+    "featured": false
+  }
+]

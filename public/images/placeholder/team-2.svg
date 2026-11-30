@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Placeholder: team portrait (4:5)">
+<rect width="800" height="1000" fill="#ECE7DF"/>
+<circle cx="400" cy="380" r="128" fill="none" stroke="#C9C0B2" stroke-width="2"/><path d="M 160 820 Q 400 500 640 820" fill="none" stroke="#C9C0B2" stroke-width="2"/>
+<text x="40" y="940" font-family="Arial, sans-serif" font-size="18" fill="#8A8174">Placeholder: team portrait (4:5)</text>
+</svg>

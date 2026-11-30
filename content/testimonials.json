@@ -1,0 +1,26 @@
+[
+  {
+    "id": "placeholder-1",
+    "placeholder": true,
+    "quote": "Placeholder testimonial: the team kept us updated every step of the way and the kitchen was finished on the day they promised.",
+    "name": "Client name (placeholder)",
+    "suburb": "Springwood",
+    "project": "springwood-family-kitchen"
+  },
+  {
+    "id": "placeholder-2",
+    "placeholder": true,
+    "quote": "Placeholder testimonial: they made the most of a tiny laundry. Everything has a place now and it's easy to keep tidy.",
+    "name": "Client name (placeholder)",
+    "suburb": "Shailer Park",
+    "project": "shailer-park-laundry"
+  },
+  {
+    "id": "placeholder-3",
+    "placeholder": true,
+    "quote": "Placeholder testimonial: beautiful workmanship on our vanity, and the installers left the bathroom cleaner than they found it.",
+    "name": "Client name (placeholder)",
+    "suburb": "Carindale",
+    "project": "carindale-ensuite-vanity"
+  }
+]
