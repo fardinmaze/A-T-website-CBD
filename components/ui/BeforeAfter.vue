@@ -24,9 +24,23 @@ const ratio = computed(() => `${props.width} / ${props.height}`)
 <template>
   <figure class="ba">
     <div class="ba__frame" :style="{ aspectRatio: ratio }">
-      <NuxtImg :src="before" :alt="beforeAlt" :width="width" :height="height" class="ba__img" loading="lazy" />
+      <NuxtImg
+        :src="before"
+        :alt="beforeAlt"
+        :width="width"
+        :height="height"
+        class="ba__img"
+        loading="lazy"
+      />
       <div class="ba__after" :style="{ clipPath: clip }">
-        <NuxtImg :src="after" :alt="afterAlt" :width="width" :height="height" class="ba__img" loading="lazy" />
+        <NuxtImg
+          :src="after"
+          :alt="afterAlt"
+          :width="width"
+          :height="height"
+          class="ba__img"
+          loading="lazy"
+        />
       </div>
       <div class="ba__handle" :style="{ left: `${position}%` }" aria-hidden="true">
         <span class="ba__knob"></span>

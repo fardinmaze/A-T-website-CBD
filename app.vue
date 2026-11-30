@@ -5,7 +5,9 @@ const config = useRuntimeConfig()
 const { site } = useContent()
 
 const siteUrl = config.public.siteUrl.replace(/\/$/, '')
-const canonical = computed(() => siteUrl + (route.path === '/' ? '/' : route.path.replace(/\/$/, '')))
+const canonical = computed(
+  () => siteUrl + (route.path === '/' ? '/' : route.path.replace(/\/$/, '')),
+)
 const noindex = String(config.public.noindex) !== 'false'
 
 useHead({

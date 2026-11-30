@@ -28,7 +28,9 @@ onUnmounted(() => ctx?.revert())
     <div class="container">
       <div class="hero__text">
         <p class="eyebrow" data-hero-item>Cabinet makers in {{ site.serviceAreas.join(' · ') }}</p>
-        <h1 id="hero-title" class="hero__title" data-hero-item>Custom kitchens made for your home</h1>
+        <h1 id="hero-title" class="hero__title" data-hero-item>
+          Custom kitchens made for your home
+        </h1>
         <p class="lead hero__lead" data-hero-item>
           Designed with you, built in our Logan workshop and installed by the same small team, so
           the kitchen you sign off is the kitchen you get.

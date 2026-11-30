@@ -13,7 +13,13 @@
     ],
     "beforeImage": "/images/placeholder/project-springwood-family-kitchen-before.svg",
     "afterImage": "/images/placeholder/project-springwood-family-kitchen-after.svg",
-    "materials": ["laminate-white-matt", "stone-calacatta-quartz", "timber-oak-natural", "hardware-push-open", "tile-gloss-white-subway"],
+    "materials": [
+      "laminate-white-matt",
+      "stone-calacatta-quartz",
+      "timber-oak-natural",
+      "hardware-push-open",
+      "tile-gloss-white-subway"
+    ],
     "relatedService": "kitchen-renovations",
     "featured": true
   },
@@ -31,7 +37,13 @@
     ],
     "beforeImage": "/images/placeholder/project-cleveland-coastal-kitchen-before.svg",
     "afterImage": "/images/placeholder/project-cleveland-coastal-kitchen-after.svg",
-    "materials": ["laminate-sage-shaker", "timber-blackbutt", "stone-white-quartz", "hardware-brass-knob", "tile-handmade-zellige"],
+    "materials": [
+      "laminate-sage-shaker",
+      "timber-blackbutt",
+      "stone-white-quartz",
+      "hardware-brass-knob",
+      "tile-handmade-zellige"
+    ],
     "relatedService": "kitchen-renovations",
     "featured": true
   },
@@ -48,7 +60,12 @@
     ],
     "beforeImage": "/images/placeholder/project-carindale-ensuite-vanity-before.svg",
     "afterImage": "/images/placeholder/project-carindale-ensuite-vanity-after.svg",
-    "materials": ["laminate-warm-white", "stone-grey-marble", "hardware-brushed-nickel-pull", "tile-terrazzo"],
+    "materials": [
+      "laminate-warm-white",
+      "stone-grey-marble",
+      "hardware-brushed-nickel-pull",
+      "tile-terrazzo"
+    ],
     "relatedService": "bathroom-cabinetry",
     "featured": false
   },
@@ -65,7 +82,12 @@
     ],
     "beforeImage": "/images/placeholder/project-shailer-park-laundry-before.svg",
     "afterImage": "/images/placeholder/project-shailer-park-laundry-after.svg",
-    "materials": ["laminate-white-matt", "laminate-concrete-grey", "hardware-matte-black-pull", "tile-gloss-white-subway"],
+    "materials": [
+      "laminate-white-matt",
+      "laminate-concrete-grey",
+      "hardware-matte-black-pull",
+      "tile-gloss-white-subway"
+    ],
     "relatedService": "laundry-cabinetry",
     "featured": false
   },
@@ -83,7 +105,13 @@
     ],
     "beforeImage": "/images/placeholder/project-wynnum-heritage-kitchen-before.svg",
     "afterImage": "/images/placeholder/project-wynnum-heritage-kitchen-after.svg",
-    "materials": ["laminate-navy-shaker", "stone-calacatta-quartz", "timber-spotted-gum", "hardware-brass-knob", "tile-gloss-white-subway"],
+    "materials": [
+      "laminate-navy-shaker",
+      "stone-calacatta-quartz",
+      "timber-spotted-gum",
+      "hardware-brass-knob",
+      "tile-gloss-white-subway"
+    ],
     "relatedService": "kitchen-renovations",
     "featured": true
   },
@@ -100,7 +128,12 @@
     ],
     "beforeImage": "/images/placeholder/project-loganholme-entertainment-unit-before.svg",
     "afterImage": "/images/placeholder/project-loganholme-entertainment-unit-after.svg",
-    "materials": ["timber-smoked-oak", "laminate-charcoal", "stone-black-granite", "hardware-matte-black-pull"],
+    "materials": [
+      "timber-smoked-oak",
+      "laminate-charcoal",
+      "stone-black-granite",
+      "hardware-matte-black-pull"
+    ],
     "relatedService": "custom-cabinetry",
     "featured": false
   }

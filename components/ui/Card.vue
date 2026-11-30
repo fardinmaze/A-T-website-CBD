@@ -16,7 +16,11 @@ defineProps({
 
 <template>
   <article class="card">
-    <div v-if="image" class="card__media" :style="{ aspectRatio: `${imageWidth} / ${imageHeight}` }">
+    <div
+      v-if="image"
+      class="card__media"
+      :style="{ aspectRatio: `${imageWidth} / ${imageHeight}` }"
+    >
       <NuxtImg
         :src="image"
         :alt="imageAlt"

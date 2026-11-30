@@ -5,6 +5,8 @@ const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://staging.atcabinetma
 // Staging default: noindex unless explicitly set to "false".
 const noindex = process.env.NUXT_PUBLIC_NOINDEX !== 'false'
 
+const staticRoutes = ['/', '/about', '/services', '/projects', '/design-studio', '/contact']
+
 const dynamicRoutes = [
   ...services.map((s) => `/services/${s.slug}`),
   ...projects.map((p) => `/projects/${p.slug}`),
@@ -50,7 +52,9 @@ export default defineNuxtConfig({
   },
 
   sitemap: {
-    urls: dynamicRoutes,
+    // Listed explicitly: the module skips pre-rendered pages that carry the staging
+    // noindex meta, so it would otherwise drop the static pages.
+    urls: [...staticRoutes, ...dynamicRoutes],
   },
 
   image: {

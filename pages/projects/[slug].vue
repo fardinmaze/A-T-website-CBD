@@ -85,7 +85,11 @@ useReveal(materialsGrid, { selector: '.material' })
         />
         <ul ref="materialsGrid" role="list" class="materials">
           <li v-for="m in materials" :key="m.id" class="material">
-            <span class="material__swatch" :style="{ backgroundColor: m.hex }" aria-hidden="true"></span>
+            <span
+              class="material__swatch"
+              :style="{ backgroundColor: m.hex }"
+              aria-hidden="true"
+            ></span>
             <span>
               <strong class="material__name">{{ m.name }}</strong>
               <span class="material__cat muted">{{ label(m.category) }}</span>

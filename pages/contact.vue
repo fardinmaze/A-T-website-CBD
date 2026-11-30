@@ -19,8 +19,8 @@ useSeoMeta({
         <p class="eyebrow">Contact</p>
         <h1>Book a consultation</h1>
         <p class="lead">
-          Tell us a little about your project and we'll arrange a time to visit, measure up and
-          talk through ideas.
+          Tell us a little about your project and we'll arrange a time to visit, measure up and talk
+          through ideas.
         </p>
       </div>
     </header>

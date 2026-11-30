@@ -1,23 +1,170 @@
 [
-  { "id": "timber-oak-natural", "name": "Natural oak veneer", "category": "timber", "hex": "#C8A97E", "supplierRef": "SUPPLIER-TBC-001", "compatibleSurfaces": ["upper", "lower", "island", "benchtop"] },
-  { "id": "timber-blackbutt", "name": "Blackbutt", "category": "timber", "hex": "#D2B48C", "supplierRef": "SUPPLIER-TBC-002", "compatibleSurfaces": ["lower", "island", "benchtop"] },
-  { "id": "timber-spotted-gum", "name": "Spotted gum", "category": "timber", "hex": "#A47551", "supplierRef": "SUPPLIER-TBC-003", "compatibleSurfaces": ["island", "benchtop"] },
-  { "id": "timber-smoked-oak", "name": "Smoked oak veneer", "category": "timber", "hex": "#5E4B3C", "supplierRef": "SUPPLIER-TBC-004", "compatibleSurfaces": ["upper", "lower", "island"] },
-  { "id": "stone-calacatta-quartz", "name": "Calacatta-look quartz", "category": "stone", "hex": "#F1EEE9", "supplierRef": "SUPPLIER-TBC-010", "compatibleSurfaces": ["benchtop", "splashback", "island"] },
-  { "id": "stone-white-quartz", "name": "Pure white quartz", "category": "stone", "hex": "#FAFAF7", "supplierRef": "SUPPLIER-TBC-011", "compatibleSurfaces": ["benchtop", "splashback"] },
-  { "id": "stone-grey-marble", "name": "Grey-veined marble", "category": "stone", "hex": "#C9C7C3", "supplierRef": "SUPPLIER-TBC-012", "compatibleSurfaces": ["benchtop", "splashback"] },
-  { "id": "stone-black-granite", "name": "Black granite", "category": "stone", "hex": "#2B2B2B", "supplierRef": "SUPPLIER-TBC-013", "compatibleSurfaces": ["benchtop", "island"] },
-  { "id": "laminate-white-matt", "name": "Matt white", "category": "laminate", "hex": "#F4F4F1", "supplierRef": "SUPPLIER-TBC-020", "compatibleSurfaces": ["upper", "lower", "island"] },
-  { "id": "laminate-warm-white", "name": "Warm white", "category": "laminate", "hex": "#EFEBE3", "supplierRef": "SUPPLIER-TBC-021", "compatibleSurfaces": ["upper", "lower", "island"] },
-  { "id": "laminate-sage-shaker", "name": "Sage shaker", "category": "laminate", "hex": "#A3B19B", "supplierRef": "SUPPLIER-TBC-022", "compatibleSurfaces": ["upper", "lower", "island"] },
-  { "id": "laminate-navy-shaker", "name": "Navy shaker", "category": "laminate", "hex": "#2E3D55", "supplierRef": "SUPPLIER-TBC-023", "compatibleSurfaces": ["lower", "island"] },
-  { "id": "laminate-concrete-grey", "name": "Concrete grey", "category": "laminate", "hex": "#9A9A96", "supplierRef": "SUPPLIER-TBC-024", "compatibleSurfaces": ["upper", "lower", "island", "benchtop"] },
-  { "id": "laminate-charcoal", "name": "Charcoal", "category": "laminate", "hex": "#3A3D40", "supplierRef": "SUPPLIER-TBC-025", "compatibleSurfaces": ["upper", "lower", "island"] },
-  { "id": "hardware-push-open", "name": "Push-to-open (handleless)", "category": "hardware", "hex": "#E8E2D8", "supplierRef": "SUPPLIER-TBC-030", "compatibleSurfaces": ["handles"] },
-  { "id": "hardware-brass-knob", "name": "Brushed brass knob", "category": "hardware", "hex": "#B58E4F", "supplierRef": "SUPPLIER-TBC-031", "compatibleSurfaces": ["handles"] },
-  { "id": "hardware-matte-black-pull", "name": "Matte black bar pull", "category": "hardware", "hex": "#1E1E1E", "supplierRef": "SUPPLIER-TBC-032", "compatibleSurfaces": ["handles"] },
-  { "id": "hardware-brushed-nickel-pull", "name": "Brushed nickel pull", "category": "hardware", "hex": "#A8A9AD", "supplierRef": "SUPPLIER-TBC-033", "compatibleSurfaces": ["handles"] },
-  { "id": "tile-gloss-white-subway", "name": "Gloss white subway tile", "category": "tile", "hex": "#F7F7F5", "supplierRef": "SUPPLIER-TBC-040", "compatibleSurfaces": ["splashback"] },
-  { "id": "tile-handmade-zellige", "name": "Handmade green zellige", "category": "tile", "hex": "#7E9A8A", "supplierRef": "SUPPLIER-TBC-041", "compatibleSurfaces": ["splashback"] },
-  { "id": "tile-terrazzo", "name": "Light terrazzo", "category": "tile", "hex": "#E3DDD3", "supplierRef": "SUPPLIER-TBC-042", "compatibleSurfaces": ["splashback"] }
+  {
+    "id": "timber-oak-natural",
+    "name": "Natural oak veneer",
+    "category": "timber",
+    "hex": "#C8A97E",
+    "supplierRef": "SUPPLIER-TBC-001",
+    "compatibleSurfaces": ["upper", "lower", "island", "benchtop"]
+  },
+  {
+    "id": "timber-blackbutt",
+    "name": "Blackbutt",
+    "category": "timber",
+    "hex": "#D2B48C",
+    "supplierRef": "SUPPLIER-TBC-002",
+    "compatibleSurfaces": ["lower", "island", "benchtop"]
+  },
+  {
+    "id": "timber-spotted-gum",
+    "name": "Spotted gum",
+    "category": "timber",
+    "hex": "#A47551",
+    "supplierRef": "SUPPLIER-TBC-003",
+    "compatibleSurfaces": ["island", "benchtop"]
+  },
+  {
+    "id": "timber-smoked-oak",
+    "name": "Smoked oak veneer",
+    "category": "timber",
+    "hex": "#5E4B3C",
+    "supplierRef": "SUPPLIER-TBC-004",
+    "compatibleSurfaces": ["upper", "lower", "island"]
+  },
+  {
+    "id": "stone-calacatta-quartz",
+    "name": "Calacatta-look quartz",
+    "category": "stone",
+    "hex": "#F1EEE9",
+    "supplierRef": "SUPPLIER-TBC-010",
+    "compatibleSurfaces": ["benchtop", "splashback", "island"]
+  },
+  {
+    "id": "stone-white-quartz",
+    "name": "Pure white quartz",
+    "category": "stone",
+    "hex": "#FAFAF7",
+    "supplierRef": "SUPPLIER-TBC-011",
+    "compatibleSurfaces": ["benchtop", "splashback"]
+  },
+  {
+    "id": "stone-grey-marble",
+    "name": "Grey-veined marble",
+    "category": "stone",
+    "hex": "#C9C7C3",
+    "supplierRef": "SUPPLIER-TBC-012",
+    "compatibleSurfaces": ["benchtop", "splashback"]
+  },
+  {
+    "id": "stone-black-granite",
+    "name": "Black granite",
+    "category": "stone",
+    "hex": "#2B2B2B",
+    "supplierRef": "SUPPLIER-TBC-013",
+    "compatibleSurfaces": ["benchtop", "island"]
+  },
+  {
+    "id": "laminate-white-matt",
+    "name": "Matt white",
+    "category": "laminate",
+    "hex": "#F4F4F1",
+    "supplierRef": "SUPPLIER-TBC-020",
+    "compatibleSurfaces": ["upper", "lower", "island"]
+  },
+  {
+    "id": "laminate-warm-white",
+    "name": "Warm white",
+    "category": "laminate",
+    "hex": "#EFEBE3",
+    "supplierRef": "SUPPLIER-TBC-021",
+    "compatibleSurfaces": ["upper", "lower", "island"]
+  },
+  {
+    "id": "laminate-sage-shaker",
+    "name": "Sage shaker",
+    "category": "laminate",
+    "hex": "#A3B19B",
+    "supplierRef": "SUPPLIER-TBC-022",
+    "compatibleSurfaces": ["upper", "lower", "island"]
+  },
+  {
+    "id": "laminate-navy-shaker",
+    "name": "Navy shaker",
+    "category": "laminate",
+    "hex": "#2E3D55",
+    "supplierRef": "SUPPLIER-TBC-023",
+    "compatibleSurfaces": ["lower", "island"]
+  },
+  {
+    "id": "laminate-concrete-grey",
+    "name": "Concrete grey",
+    "category": "laminate",
+    "hex": "#9A9A96",
+    "supplierRef": "SUPPLIER-TBC-024",
+    "compatibleSurfaces": ["upper", "lower", "island", "benchtop"]
+  },
+  {
+    "id": "laminate-charcoal",
+    "name": "Charcoal",
+    "category": "laminate",
+    "hex": "#3A3D40",
+    "supplierRef": "SUPPLIER-TBC-025",
+    "compatibleSurfaces": ["upper", "lower", "island"]
+  },
+  {
+    "id": "hardware-push-open",
+    "name": "Push-to-open (handleless)",
+    "category": "hardware",
+    "hex": "#E8E2D8",
+    "supplierRef": "SUPPLIER-TBC-030",
+    "compatibleSurfaces": ["handles"]
+  },
+  {
+    "id": "hardware-brass-knob",
+    "name": "Brushed brass knob",
+    "category": "hardware",
+    "hex": "#B58E4F",
+    "supplierRef": "SUPPLIER-TBC-031",
+    "compatibleSurfaces": ["handles"]
+  },
+  {
+    "id": "hardware-matte-black-pull",
+    "name": "Matte black bar pull",
+    "category": "hardware",
+    "hex": "#1E1E1E",
+    "supplierRef": "SUPPLIER-TBC-032",
+    "compatibleSurfaces": ["handles"]
+  },
+  {
+    "id": "hardware-brushed-nickel-pull",
+    "name": "Brushed nickel pull",
+    "category": "hardware",
+    "hex": "#A8A9AD",
+    "supplierRef": "SUPPLIER-TBC-033",
+    "compatibleSurfaces": ["handles"]
+  },
+  {
+    "id": "tile-gloss-white-subway",
+    "name": "Gloss white subway tile",
+    "category": "tile",
+    "hex": "#F7F7F5",
+    "supplierRef": "SUPPLIER-TBC-040",
+    "compatibleSurfaces": ["splashback"]
+  },
+  {
+    "id": "tile-handmade-zellige",
+    "name": "Handmade green zellige",
+    "category": "tile",
+    "hex": "#7E9A8A",
+    "supplierRef": "SUPPLIER-TBC-041",
+    "compatibleSurfaces": ["splashback"]
+  },
+  {
+    "id": "tile-terrazzo",
+    "name": "Light terrazzo",
+    "category": "tile",
+    "hex": "#E3DDD3",
+    "supplierRef": "SUPPLIER-TBC-042",
+    "compatibleSurfaces": ["splashback"]
+  }
 ]

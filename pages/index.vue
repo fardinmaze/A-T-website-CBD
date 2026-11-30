@@ -46,7 +46,11 @@ useSeoMeta({
 
     <section class="section section--warm" aria-labelledby="testimonials-title">
       <div class="container">
-        <UiSectionHeading id="testimonials-title" eyebrow="Kind words" title="What our clients say" />
+        <UiSectionHeading
+          id="testimonials-title"
+          eyebrow="Kind words"
+          title="What our clients say"
+        />
         <HomeTestimonials />
       </div>
     </section>

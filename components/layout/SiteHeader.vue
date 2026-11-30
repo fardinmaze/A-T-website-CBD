@@ -14,7 +14,12 @@ function closeMenu({ restoreFocus = true } = {}) {
     <div class="container header__inner">
       <!-- TODO: swap logo-placeholder.svg for the client's original vector logo. Do not redesign or recolour it. -->
       <NuxtLink to="/" class="header__logo">
-        <img src="/images/logo-placeholder.svg" :alt="`${site.name} home`" width="160" height="48" />
+        <img
+          src="/images/logo-placeholder.svg"
+          :alt="`${site.name} home`"
+          width="160"
+          height="48"
+        />
       </NuxtLink>
 
       <nav class="header__nav" aria-label="Main">

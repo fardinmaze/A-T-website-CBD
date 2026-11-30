@@ -41,11 +41,18 @@ const filtered = computed(() => {
       <div class="container">
         <UiFilterBar :groups="groups" :result-count="filtered.length" />
 
-        <HomeFeaturedProjects v-if="filtered.length" :key="JSON.stringify(query)" :projects="filtered" :heading-level="2" />
+        <HomeFeaturedProjects
+          v-if="filtered.length"
+          :key="JSON.stringify(query)"
+          :projects="filtered"
+          :heading-level="2"
+        />
 
         <div v-else class="empty">
           <h2 class="h3">No projects match those filters yet</h2>
-          <p class="muted">Try a different room or style, or clear the filters to see everything.</p>
+          <p class="muted">
+            Try a different room or style, or clear the filters to see everything.
+          </p>
           <UiBaseButton to="/projects" variant="secondary">Clear filters</UiBaseButton>
         </div>
       </div>

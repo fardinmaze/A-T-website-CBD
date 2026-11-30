@@ -30,7 +30,11 @@ useReveal(team, { selector: '.team-card' })
 
     <section class="section" aria-labelledby="history-title">
       <div class="container split">
-        <UiSectionHeading id="history-title" eyebrow="Our story" title="From a garage to a workshop" />
+        <UiSectionHeading
+          id="history-title"
+          eyebrow="Our story"
+          title="From a garage to a workshop"
+        />
         <div class="prose">
           <p v-for="(p, i) in about.history" :key="i">{{ p }}</p>
         </div>
@@ -50,7 +54,11 @@ useReveal(team, { selector: '.team-card' })
           />
         </div>
         <div>
-          <UiSectionHeading id="workshop-title" eyebrow="The workshop" title="Made here, not flat-packed" />
+          <UiSectionHeading
+            id="workshop-title"
+            eyebrow="The workshop"
+            title="Made here, not flat-packed"
+          />
           <div class="prose">
             <p v-for="(p, i) in about.workshop" :key="i">{{ p }}</p>
           </div>

@@ -60,7 +60,11 @@ const crumbs = useBreadcrumbs([
 
     <section v-if="related.length" class="section section--warm" aria-labelledby="related-title">
       <div class="container">
-        <UiSectionHeading id="related-title" eyebrow="Examples" :title="`Recent ${service.title.toLowerCase()} projects`" />
+        <UiSectionHeading
+          id="related-title"
+          eyebrow="Examples"
+          :title="`Recent ${service.title.toLowerCase()} projects`"
+        />
         <HomeFeaturedProjects :projects="related" />
       </div>
     </section>

@@ -17,8 +17,7 @@ function linkFor(key, value) {
   return { path: route.path, query: next }
 }
 
-const isActive = (key, value) =>
-  value === null ? !query.value[key] : query.value[key] === value
+const isActive = (key, value) => (value === null ? !query.value[key] : query.value[key] === value)
 
 const hasFilters = computed(() => props.groups.some((g) => query.value[g.key]))
 

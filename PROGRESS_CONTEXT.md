@@ -4,27 +4,32 @@
 > Last updated: 2026-11-30
 
 ## Client
+
 **A&T Cabinet Makers** — cabinetry and kitchen renovations, Brisbane / Logan QLD.
 Service areas: Logan, Brisbane Southside, Redlands.
 Services: kitchen renovations, bathroom cabinetry, laundry cabinetry, custom cabinetry, outdoor kitchens.
 
 ## MVP plan (one day, stepwise)
-| Step | Scope | Status |
-|---|---|---|
-| 1 | Skeleton: stack, tokens, content JSON, all pages/components, SEO baseline, static build | In progress |
-| 2 | Design Studio proof of concept (island template, surface → material swapping) | Not started |
-| 3+ | TBD by client brief (real content, imagery, form backend, launch) | — |
+
+| Step | Scope                                                                                   | Status      |
+| ---- | --------------------------------------------------------------------------------------- | ----------- |
+| 1    | Skeleton: stack, tokens, content JSON, all pages/components, SEO baseline, static build | In progress |
+| 2    | Design Studio proof of concept (island template, surface → material swapping)           | Not started |
+| 3+   | TBD by client brief (real content, imagery, form backend, launch)                       | —           |
 
 ## Current status
+
 - Planning docs created (CLAUDE.md, DESIGN.md, this file, PROGRESS_LOG.md).
 - Step 1 build: starting.
 
 ## Key decisions
+
 - Nuxt 3 + plain JS, static generation, plain CSS tokens, GSAP client plugin (per brief — fixed).
 - Content in `content/*.json` via `useContent()` — mirrors future CMS collections.
 - Staging defaults: `NUXT_PUBLIC_NOINDEX=true`, `robots.txt` = `Disallow: /`.
 
 ## Open items / waiting on client
+
 - [ ] Original vector logo (placeholder in use).
 - [ ] Real business details: phone, email, address, ABN, QBCC licence number.
 - [ ] Real project photography + before/after pairs.
@@ -34,6 +39,7 @@ Services: kitchen renovations, bathroom cabinetry, laundry cabinetry, custom cab
 - [ ] Production domain for `NUXT_PUBLIC_SITE_URL`.
 
 ## Where things are
+
 - Brief for step 1: `docs/BRIEF-step-1.md`
 - Tokens: `assets/css/tokens.css` · Base: `assets/css/base.css`
 - Content: `content/*.json` · Accessor: `composables/useContent.js`
