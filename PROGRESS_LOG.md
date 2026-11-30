@@ -88,3 +88,22 @@ Newest entries at the bottom. Each entry: date, step, what changed, anything blo
 - IPX `photo` preset converts to WebP (q78) at generate. Output is about 16 MB, 5.9 MB of it the
   source photos.
 - Testimonials still placeholders. Old placeholder SVGs removed.
+
+## 2026-11-30 — Blueprint theme and smooth scrolling
+
+- Studied the user's five inspiration sites. Smicee, CreateQuickCV and Guacado ship GSAP
+  ScrollSmoother (their settings are minified); Catch Global uses IntersectionObserver reveals.
+- Added ScrollSmoother (free since GSAP 3.13; we're on 3.15, so no new dependency):
+  `composables/useSmoothScroll.js`, `#smooth-wrapper/#smooth-content` in the layout, parallax on
+  large photos, a scroll-progress line, and the header changed from sticky to fixed. Reduced motion
+  means native scroll.
+- Blueprint theme: fixed teal drafting grid, translucent warm bands, corner marks on photos, a
+  hero dimension line, monospace numbered eyebrows and a slow card hover zoom. Details in DESIGN.md.
+- Bugs found and fixed while testing:
+  - The old CSS `scroll-behavior: smooth` turned `scrollTop(0)` into a slow native animation, so
+    route changes kept the old scroll position. Removed it; every route now lands at the top.
+  - `backdrop-filter` on the header made it the containing block for the fixed mobile menu
+    (panel squashed to 56 px). Moved the blur to `.header::before`.
+- Verified: no overflow at 360/768, one H1 per page, menu pauses and resumes smoothing, focus
+  handling intact, reveals and progress line work with the smoother, static HTML has full text.
+- Browser screenshots still time out, so there has been no visual review yet.

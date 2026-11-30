@@ -14,16 +14,19 @@ useReveal(el)
       </p>
       <UiBaseButton to="/design-studio" variant="secondary">Open the Design Studio</UiBaseButton>
     </div>
-    <div class="teaser__media">
-      <NuxtImg
-        preset="photo"
-        src="/images/photos/kitchen-black-white-island.jpg"
-        alt="Island kitchen with black overheads, a white island and timber stools, the kind of layout you can try in the Design Studio"
-        width="1200"
-        height="900"
-        loading="lazy"
-        sizes="xs:100vw lg:600px"
-      />
+    <div class="bp-corners">
+      <div class="teaser__media parallax-frame">
+        <NuxtImg
+          data-speed="auto"
+          preset="photo"
+          src="/images/photos/kitchen-black-white-island.jpg"
+          alt="Island kitchen with black overheads, a white island and timber stools, the kind of layout you can try in the Design Studio"
+          width="1200"
+          height="900"
+          loading="lazy"
+          sizes="xs:100vw lg:600px"
+        />
+      </div>
     </div>
   </div>
 </template>

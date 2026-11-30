@@ -33,8 +33,18 @@
   --c-overlay: rgb(24 40 47 / 0.55);
   --c-error: #a3261b;
 
+  /* Blueprint grid (brand teal at low opacity) */
+  --c-grid-minor: rgb(14 86 84 / 0.045);
+  --c-grid-major: rgb(14 86 84 / 0.085);
+  --c-line: rgb(14 86 84 / 0.35); /* dimension lines, corner marks */
+  --c-band: rgb(247 246 242 / 0.82); /* translucent warm section band */
+  --c-header: rgb(255 255 255 / 0.92); /* frosted fixed header */
+  --grid-minor: 24px;
+  --grid-major: 120px;
+
   /* Type */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
   --fw-regular: 400;
   --fw-semibold: 600;
   --fs-14: 0.875rem;

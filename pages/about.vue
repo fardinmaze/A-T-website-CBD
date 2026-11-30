@@ -43,16 +43,19 @@ useReveal(team, { selector: '.team-card' })
 
     <section class="section section--warm" aria-labelledby="workshop-title">
       <div class="container split split--media">
-        <div class="media">
-          <NuxtImg
-            preset="photo"
-            src="/images/photos/kitchen-detail-stone-timber.jpg"
-            alt="Close-up of timber-look cabinetry, black stone benchtop and twin black mixer taps on an A&T kitchen"
-            width="1200"
-            height="800"
-            loading="lazy"
-            sizes="xs:100vw lg:600px"
-          />
+        <div class="bp-corners">
+          <div class="media parallax-frame">
+            <NuxtImg
+              data-speed="auto"
+              preset="photo"
+              src="/images/photos/kitchen-detail-stone-timber.jpg"
+              alt="Close-up of timber-look cabinetry, black stone benchtop and twin black mixer taps on an A&T kitchen"
+              width="1200"
+              height="800"
+              loading="lazy"
+              sizes="xs:100vw lg:600px"
+            />
+          </div>
         </div>
         <div>
           <UiSectionHeading

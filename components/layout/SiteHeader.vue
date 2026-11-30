@@ -53,11 +53,24 @@ function closeMenu({ restoreFocus = true } = {}) {
 
 <style scoped>
 .header {
-  position: sticky;
+  /* Fixed (not sticky) so it stays put outside the ScrollSmoother wrapper. */
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
-  background: var(--c-surface);
   border-bottom: var(--border);
+}
+
+/* Frosted background on a pseudo-layer: backdrop-filter on .header itself would make it the
+   containing block for the fixed mobile menu panel and squash it to the header's height. */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-header);
+  backdrop-filter: blur(8px);
 }
 
 .header__inner {

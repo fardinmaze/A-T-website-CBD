@@ -19,6 +19,7 @@ useSeoMeta({
       <div class="container">
         <UiSectionHeading
           id="services-title"
+          index="01"
           eyebrow="What we do"
           title="Cabinetry for every room"
           intro="From full kitchen renovations to a single built-in wardrobe, everything is designed for your home and made to measure in our own workshop."
@@ -31,6 +32,7 @@ useSeoMeta({
       <div class="container">
         <UiSectionHeading
           id="why-title"
+          index="02"
           eyebrow="Why A&T"
           title="Kitchen renovators who put you first"
           intro="No high-pressure sales and no cookie-cutter designs. Just honest advice and cabinetry built for the way your family lives."
@@ -44,6 +46,7 @@ useSeoMeta({
         <div class="section-split">
           <UiSectionHeading
             id="projects-title"
+            index="03"
             eyebrow="Recent work"
             title="Featured projects"
             intro="A selection of kitchens and custom cabinetry from around Brisbane, Logan and the Redlands."
@@ -60,6 +63,7 @@ useSeoMeta({
       <div class="container">
         <UiSectionHeading
           id="process-title"
+          index="04"
           eyebrow="How it works"
           title="From design to completion: one team, one point of contact"
         />
@@ -71,6 +75,7 @@ useSeoMeta({
       <div class="container">
         <UiSectionHeading
           id="testimonials-title"
+          index="05"
           eyebrow="Kind words"
           title="What our clients say"
         />

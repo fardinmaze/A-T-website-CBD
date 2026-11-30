@@ -64,7 +64,7 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .footer {
-  background: var(--c-surface-warm);
+  background: var(--c-band);
   border-top: var(--border);
   padding-top: var(--space-8);
 }

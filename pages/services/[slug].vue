@@ -35,15 +35,18 @@ const crumbs = useBreadcrumbs([
 
     <section class="section" aria-label="About this service">
       <div class="container detail">
-        <div class="detail__media">
-          <NuxtImg
-            preset="photo"
-            :src="service.image"
-            :alt="service.imageAlt"
-            width="1200"
-            height="900"
-            sizes="xs:100vw lg:600px"
-          />
+        <div class="bp-corners detail__frame">
+          <div class="detail__media parallax-frame">
+            <NuxtImg
+              data-speed="auto"
+              preset="photo"
+              :src="service.image"
+              :alt="service.imageAlt"
+              width="1200"
+              height="900"
+              sizes="xs:100vw lg:600px"
+            />
+          </div>
         </div>
         <div class="detail__body">
           <div class="prose">

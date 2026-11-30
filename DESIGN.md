@@ -1,6 +1,6 @@
 # DESIGN.md — A&T Cabinet Makers
 
-Direction: **bright and minimal.** The work (timber, stone, joinery) is the hero; the interface stays
+Direction: **bright and minimal, drawn on a blueprint.** The work (timber, stone, joinery) is the hero; the interface stays
 quiet, warm-white, and precise like a well-made cabinet: square edges, fine lines, nothing
 decorative that doesn't earn its place.
 
@@ -22,8 +22,34 @@ accent on warm surface 7.84:1.
 Derived tokens (muted text, error) are defined in `tokens.css` as mixes of the above — no new hues
 except a single error red for form validation.
 
-Rules: no hard-coded colours in components, **no shadows, no gradients**. Contrast: ink on surface
+Rules: no hard-coded colours in components, **no shadows, no decorative gradients** (grid hairlines excepted). Contrast: ink on surface
 and white on accent both exceed WCAG AA.
+
+## Blueprint theme (added 2026-11-30)
+
+Inspired by the calm, smooth-scrolling feel of nextcart.bitflex.xyz, smicee.com, catchglobal.com.au,
+createquickcv.com and guacado-mexican-grill.vercel.app, with a cabinet maker's drafting-table theme.
+
+- **Drafting grid:** a fixed layer behind the page (`.blueprint-grid` in the layout), 24 px minor and
+  120 px major lines in brand teal at 4.5% and 8.5% opacity. Content scrolls over it.
+  The grid lines use `linear-gradient` only to draw hairlines; there are still no decorative gradients.
+- **Translucent bands:** `.section--warm` and the footer use `--c-band` (warm white at 82%), so the
+  grid shows faintly through them.
+- **Corner marks:** `.bp-corners` draws drafting corner ticks 8 px outside framed photos.
+- **Dimension line:** `.bp-dim` is a `|—— LABEL ——|` annotation, used under the hero.
+- **Technical labels:** eyebrows use the system monospace stack (`--font-mono`, no extra font
+  download) with a 24 px leader line. Home sections are numbered like drawing sheets ("01 / What we do").
+- **Header:** fixed and frosted (`--c-header`, blur on a `::before` layer).
+
+## Scrolling and motion tone
+
+- **GSAP ScrollSmoother** (`composables/useSmoothScroll.js`): `smooth: 1.1`, `smoothTouch: 0.1`,
+  `effects: true`. Calm and unhurried, never laggy on touch.
+- **Parallax:** large photos sit in `.parallax-frame` with `data-speed="auto"` (hero, Studio
+  teaser, service and About photos).
+- **Scroll progress:** a 2 px brand-teal line at the top of the viewport.
+- **Card hover:** a slow 4% photo zoom (700 ms).
+- **Reduced motion:** no smoother, no parallax, no zoom; the page scrolls natively.
 
 ## Typography
 

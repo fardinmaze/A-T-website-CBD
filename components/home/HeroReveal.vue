@@ -44,18 +44,24 @@ onUnmounted(() => ctx?.revert())
         </div>
       </div>
 
-      <div class="hero__media" data-hero-media>
-        <NuxtImg
-          preset="photo"
-          src="/images/photos/kitchen-white-timber-pendants.jpg"
-          alt="A&T kitchen with white and timber-look cabinetry, a waterfall island and three globe pendants"
-          width="1600"
-          height="900"
-          sizes="xs:100vw lg:1200px"
-          preload
-          fetchpriority="high"
-        />
+      <div class="bp-corners" data-hero-media>
+        <div class="hero__media parallax-frame">
+          <NuxtImg
+            data-speed="auto"
+            preset="photo"
+            src="/images/photos/kitchen-white-timber-pendants.jpg"
+            alt="A&T kitchen with white and timber-look cabinetry, a waterfall island and three globe pendants"
+            width="1600"
+            height="900"
+            sizes="xs:100vw lg:1200px"
+            preload
+            fetchpriority="high"
+          />
+        </div>
       </div>
+      <p class="bp-dim" data-hero-item>
+        <span>Made to measure · Loganholme workshop · est. {{ site.established }}</span>
+      </p>
     </div>
   </section>
 </template>

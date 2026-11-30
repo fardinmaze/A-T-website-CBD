@@ -26,6 +26,7 @@ export default [
         useContent: 'readonly',
         useReveal: 'readonly',
         useHydratedQuery: 'readonly',
+        useSmoothScroll: 'readonly',
         useBreadcrumbs: 'readonly',
         useId: 'readonly',
         resolveComponent: 'readonly',

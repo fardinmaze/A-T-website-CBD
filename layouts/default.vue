@@ -30,24 +30,36 @@ const localBusiness = {
 useHead({
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(localBusiness) }],
 })
+
+useSmoothScroll()
 </script>
 
 <template>
   <div class="site">
+    <!-- Fixed layers live outside the smooth-scroll wrapper. -->
+    <div class="blueprint-grid" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
+    <LayoutScrollProgress />
     <LayoutSiteHeader />
-    <main id="main" tabindex="-1">
-      <slot />
-    </main>
-    <LayoutSiteFooter />
+
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main id="main" tabindex="-1">
+          <slot />
+        </main>
+        <LayoutSiteFooter />
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.site {
+#smooth-content {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  /* The header is fixed, so content starts below it. */
+  padding-top: var(--header-height);
 }
 
 main {
@@ -56,5 +68,25 @@ main {
 
 main:focus {
   outline: none;
+}
+
+/* Drafting-paper grid: fixed behind everything, so the page glides over it. */
+.blueprint-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--c-surface);
+  background-image:
+    linear-gradient(var(--c-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--c-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid-minor) 1px, transparent 1px);
+  background-size:
+    var(--grid-major) var(--grid-major),
+    var(--grid-major) var(--grid-major),
+    var(--grid-minor) var(--grid-minor),
+    var(--grid-minor) var(--grid-minor);
+  background-position: center top;
 }
 </style>

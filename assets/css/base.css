@@ -16,11 +16,8 @@ html {
   scroll-padding-top: calc(var(--header-height) + var(--space-2));
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
+/* No CSS scroll-behavior: smooth. GSAP ScrollSmoother handles smoothing, and the native
+   smooth behaviour would turn its instant scrollTop() resets into slow competing animations. */
 
 body {
   min-height: 100vh;
@@ -103,11 +100,32 @@ li {
 }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
   font-size: var(--fs-14);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.08em;
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--c-accent);
+}
+
+/* Blueprint leader line before every eyebrow label. */
+.eyebrow::before {
+  content: '';
+  width: var(--space-3);
+  height: 1px;
+  background: var(--c-accent);
+}
+
+.eyebrow__index {
+  font-weight: var(--fw-semibold);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
 }
 
 .muted {
@@ -151,7 +169,9 @@ a:hover {
 }
 
 .section--warm {
-  background: var(--c-surface-warm);
+  /* Translucent so the blueprint grid still shows faintly through the band. */
+  background: var(--c-band);
+  border-block: var(--border);
 }
 
 .section--bordered {
@@ -254,4 +274,77 @@ a:hover {
 
 .breadcrumb [aria-current] {
   color: var(--c-ink-muted);
+}
+
+/* ---------- Blueprint helpers ---------- */
+
+/* Drafting corner marks around a framed element (photos, panels). */
+.bp-corners {
+  position: relative;
+}
+
+.bp-corners::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--space-1) * -1);
+  pointer-events: none;
+  --l: 14px;
+  background:
+    linear-gradient(var(--c-line), var(--c-line)) top left / var(--l) 1px no-repeat,
+    linear-gradient(var(--c-line), var(--c-line)) top left / 1px var(--l) no-repeat,
+    linear-gradient(var(--c-line), var(--c-line)) top right / var(--l) 1px no-repeat,
+    linear-gradient(var(--c-line), var(--c-line)) top right / 1px var(--l) no-repeat,
+    linear-gradient(var(--c-line), var(--c-line)) bottom left / var(--l) 1px no-repeat,
+    linear-gradient(var(--c-line), var(--c-line)) bottom left / 1px var(--l) no-repeat,
+    linear-gradient(var(--c-line), var(--c-line)) bottom right / var(--l) 1px no-repeat,
+    linear-gradient(var(--c-line), var(--c-line)) bottom right / 1px var(--l) no-repeat;
+}
+
+/* Dimension line with end ticks and a centred mono label: |—— label ——| */
+.bp-dim {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-14);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.bp-dim::before,
+.bp-dim::after {
+  content: '';
+  flex: 1;
+  height: 9px;
+  border-top: 1px solid var(--c-line);
+  border-inline: 1px solid var(--c-line);
+  transform: translateY(4px);
+}
+
+.bp-dim::before {
+  border-right: 0;
+}
+
+.bp-dim::after {
+  border-left: 0;
+}
+
+/* Parallax photo inside an overflow-hidden frame (ScrollSmoother data-speed="auto"). */
+.parallax-frame {
+  overflow: hidden;
+}
+
+.parallax-frame > img,
+.parallax-frame > picture > img {
+  height: 115% !important;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-frame > img,
+  .parallax-frame > picture > img {
+    height: 100% !important;
+  }
 }

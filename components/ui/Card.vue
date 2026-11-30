@@ -67,10 +67,22 @@ defineProps({
   border-bottom: var(--border);
 }
 
+.card__media {
+  overflow: hidden;
+}
+
 .card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .card__media img,
+  .card:focus-within .card__media img {
+    transform: scale(1.04);
+  }
 }
 
 .card__body {

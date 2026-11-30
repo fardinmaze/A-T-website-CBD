@@ -1,6 +1,7 @@
 <script setup>
 // Mobile navigation panel. Keyboard: Tab cycles inside the panel, Escape closes,
 // focus returns to the Menu button. Closes automatically on route change.
+import { pauseSmoothScroll } from '~/composables/useSmoothScroll'
 const props = defineProps({
   open: { type: Boolean, default: false },
 })
@@ -39,6 +40,7 @@ watch(
   () => props.open,
   (isOpen) => {
     document.documentElement.style.overflow = isOpen ? 'hidden' : ''
+    pauseSmoothScroll(isOpen)
     if (isOpen) nextTick(() => focusables()[0]?.focus())
   },
 )
@@ -54,6 +56,7 @@ onMounted(() => document.addEventListener('keydown', onKeydown))
 onUnmounted(() => {
   document.removeEventListener('keydown', onKeydown)
   document.documentElement.style.overflow = ''
+  pauseSmoothScroll(false)
 })
 </script>
 

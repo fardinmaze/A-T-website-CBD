@@ -56,18 +56,23 @@ useReveal(materialsGrid, { selector: '.material' })
           <li
             v-for="(img, i) in project.images"
             :key="img.src"
-            :class="['gallery__item', { 'gallery__item--portrait': img.height > img.width }]"
-            :style="{ aspectRatio: `${img.width} / ${img.height}` }"
+            :class="[
+              'gallery__item',
+              'bp-corners',
+              { 'gallery__item--portrait': img.height > img.width },
+            ]"
           >
-            <NuxtImg
-              preset="photo"
-              :src="img.src"
-              :alt="img.alt"
-              :width="img.width"
-              :height="img.height"
-              :loading="i === 0 ? 'eager' : 'lazy'"
-              sizes="xs:100vw lg:1200px"
-            />
+            <div class="gallery__frame" :style="{ aspectRatio: `${img.width} / ${img.height}` }">
+              <NuxtImg
+                preset="photo"
+                :src="img.src"
+                :alt="img.alt"
+                :width="img.width"
+                :height="img.height"
+                :loading="i === 0 ? 'eager' : 'lazy'"
+                sizes="xs:100vw lg:1200px"
+              />
+            </div>
           </li>
         </ul>
       </div>
@@ -159,14 +164,14 @@ useReveal(materialsGrid, { selector: '.material' })
   max-width: 1200px;
 }
 
-.gallery__item {
+.gallery__frame {
   overflow: hidden;
   border: var(--border);
   border-radius: var(--radius);
   background: var(--c-surface-warm);
 }
 
-.gallery__item img {
+.gallery__frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
