@@ -49,6 +49,8 @@ Services: kitchen renovations, bathroom cabinetry, laundry cabinetry, custom cab
 
 ## Where things are
 
+- GitHub (private): https://github.com/fardinmaze/A-T-website-CBD, branch `main`
+
 - Brief for step 1: `docs/BRIEF-step-1.md`
 - Tokens: `assets/css/tokens.css` · Base: `assets/css/base.css`
 - Content: `content/*.json` · Accessor: `composables/useContent.js`

@@ -119,3 +119,8 @@ Newest entries at the bottom. Each entry: date, step, what changed, anything blo
   `.section--blueprint` (teal to navy with a white grid). Added BaseButton `inverse` and
   `inverse-outline` variants.
 - Verified: styles applied, no overflow at 360/1280, contrast AA (lowest 5.5:1), lint clean, build ok.
+
+## 2026-11-30 — Pushed to GitHub
+
+- Private repo https://github.com/fardinmaze/A-T-website-CBD (`main`). GitHub doesn't allow
+  "A&T website CBD" as a name, so it's `A-T-website-CBD`.
