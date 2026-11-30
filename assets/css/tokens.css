@@ -23,13 +23,13 @@
   --c-surface-warm: #f7f6f2;
   --c-stone: #e8e2d8;
   --c-ink: #18282f;
-  --c-accent: #203f4d;
-  --c-accent-soft: rgb(32 63 77 / 0.08);
+  --c-accent: #0e5654; /* client brand teal (from the existing site) */
+  --c-accent-soft: rgb(14 86 84 / 0.08);
 
   /* Derived (from the palette above) */
   --c-ink-muted: rgb(24 40 47 / 0.72);
   --c-on-accent: var(--c-surface);
-  --c-accent-hover: #17303b;
+  --c-accent-hover: #0a4240;
   --c-overlay: rgb(24 40 47 / 0.55);
   --c-error: #a3261b;
 

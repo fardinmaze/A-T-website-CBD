@@ -12,8 +12,12 @@ decorative that doesn't earn its place.
 | `--c-surface-warm` | `#F7F6F2`              | Alternate sections, form fields           |
 | `--c-stone`        | `#E8E2D8`              | Dividers, borders, tags                   |
 | `--c-ink`          | `#18282F`              | Text, header                              |
-| `--c-accent`       | `#203F4D`              | Buttons, links, active states, focus ring |
-| `--c-accent-soft`  | `rgb(32 63 77 / 0.08)` | Hover and selected backgrounds            |
+| `--c-accent`       | `#0E5654`              | Brand teal: buttons, links, active, focus |
+| `--c-accent-soft`  | `rgb(14 86 84 / 0.08)` | Hover and selected backgrounds            |
+
+Accent changed on 2026-11-30 from the brief's `#203F4D` to the client's established brand teal
+`#0E5654` (taken from the existing site's CSS); hover `#0A4240`. Contrast: white on accent 8.48:1,
+accent on warm surface 7.84:1.
 
 Derived tokens (muted text, error) are defined in `tokens.css` as mixes of the above — no new hues
 except a single error red for form validation.

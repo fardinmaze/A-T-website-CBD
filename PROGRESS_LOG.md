@@ -63,3 +63,8 @@ Newest entries at the bottom. Each entry: date, step, what changed, anything blo
   (omitted), staff names (not used), sample projects (now labelled as samples).
 - Bug fixed: a top-level `process` key in site.json crashed SSR (Vite named export vs Node global).
   Renamed to `processSteps`; rule added to CLAUDE.md.
+
+## 2026-11-30 — Accent switched to the brand teal
+
+- `--c-accent` changed from `#203F4D` (brief) to `#0E5654` (client brand), the soft tint to
+  `rgb(14 86 84 / 0.08)` and hover to `#0A4240`. Favicon updated. Requested by the user.

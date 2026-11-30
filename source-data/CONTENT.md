@@ -57,7 +57,8 @@ workshop, never flat-pack) · hundreds of happy customers · lots of referral an
   (`Screenshot+2026-07-14+115104`). **No vector logo is on the site**, so we still need the
   original artwork from the client.
 
-> Our build uses `--c-accent: #203F4D` (from the brief). The client's established brand teal is
+> **Decided 2026-11-30:** the build's accent is now the brand teal `#0E5654` (it replaced the brief's
+> `#203F4D`). The client's established brand teal is
 > `#0E5654`. Decide whether the accent should match the existing brand. See issues below.
 
 ---
