@@ -1,0 +1,93 @@
+/* Design tokens — the only place colours, type, spacing and radii are defined.
+   See DESIGN.md. Components must reference these, never raw values. */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Colour */
+  --c-surface: #ffffff;
+  --c-surface-warm: #f7f6f2;
+  --c-stone: #e8e2d8;
+  --c-ink: #18282f;
+  --c-accent: #203f4d;
+  --c-accent-soft: rgb(32 63 77 / 0.08);
+
+  /* Derived (from the palette above) */
+  --c-ink-muted: rgb(24 40 47 / 0.72);
+  --c-on-accent: var(--c-surface);
+  --c-accent-hover: #17303b;
+  --c-overlay: rgb(24 40 47 / 0.55);
+  --c-error: #a3261b;
+
+  /* Type */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-24: 1.5rem;
+  --fs-32: 2rem;
+  --fs-48: 3rem;
+  --fs-64: 4rem;
+  --lh-body: 1.6;
+  --lh-heading: 1.15;
+
+  /* Spacing — 8 px grid */
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+
+  --section-pad: var(--space-7);
+  --gutter: 20px;
+  --max-width: 1200px;
+  --header-height: 72px;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --border: 1px solid var(--c-stone);
+
+  /* Focus */
+  --focus-ring: 2px solid var(--c-accent);
+  --focus-offset: 2px;
+
+  /* Motion (CSS-only micro transitions; GSAP handles reveals) */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 150ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-pad: var(--space-12);
+    --header-height: 80px;
+  }
+}
