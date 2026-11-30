@@ -1,140 +1,344 @@
 [
   {
-    "slug": "springwood-family-kitchen",
-    "title": "Springwood family kitchen",
+    "slug": "marble-waterfall-kitchen",
+    "title": "Marble waterfall island kitchen",
     "type": "kitchen",
     "style": "modern",
-    "suburb": "Springwood",
-    "summary": "A closed-in 1990s kitchen opened up with a long island, handleless drawers and a walk-in pantry for a family of five.",
+    "suburb": null,
+    "summary": "Timber-look tall cabinetry with integrated ovens, paired with a marble-look waterfall island and matching splashback.",
     "images": [
-      "/images/placeholder/project-springwood-family-kitchen-1.svg",
-      "/images/placeholder/project-springwood-family-kitchen-2.svg",
-      "/images/placeholder/project-springwood-family-kitchen-3.svg"
+      {
+        "src": "/images/photos/kitchen-marble-waterfall-island.jpg",
+        "alt": "Kitchen with timber-look tall cabinets, integrated ovens and a marble-look waterfall island",
+        "width": 1638,
+        "height": 2000
+      }
     ],
-    "beforeImage": "/images/placeholder/project-springwood-family-kitchen-before.svg",
-    "afterImage": "/images/placeholder/project-springwood-family-kitchen-after.svg",
-    "materials": [
-      "laminate-white-matt",
-      "stone-calacatta-quartz",
-      "timber-oak-natural",
-      "hardware-push-open",
-      "tile-gloss-white-subway"
-    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
     "relatedService": "kitchen-renovations",
     "featured": true
   },
   {
-    "slug": "cleveland-coastal-kitchen",
-    "title": "Cleveland coastal kitchen",
+    "slug": "concrete-floor-kitchen",
+    "title": "Open-plan kitchen with timber breakfast bar",
+    "type": "kitchen",
+    "style": "industrial",
+    "suburb": null,
+    "summary": "Charcoal cabinetry, a long island with a timber breakfast bench, open shelving and polished concrete floors in an open-plan living space.",
+    "images": [
+      {
+        "src": "/images/photos/kitchen-concrete-floor-island.jpg",
+        "alt": "Long kitchen island with a timber breakfast bench and charcoal cabinetry on polished concrete floors",
+        "width": 1333,
+        "height": 2000
+      },
+      {
+        "src": "/images/photos/kitchen-concrete-floor-dining.jpg",
+        "alt": "Open-plan kitchen and dining area with dark ceiling, woven pendants and an island with bar stools",
+        "width": 1920,
+        "height": 1280
+      }
+    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "kitchen-renovations",
+    "featured": true
+  },
+  {
+    "slug": "white-and-timber-kitchen",
+    "title": "White and timber kitchen with globe pendants",
+    "type": "kitchen",
+    "style": "modern",
+    "suburb": null,
+    "summary": "White and timber-look cabinetry, a marble-look waterfall island and full-height pantry doors under three globe pendants.",
+    "images": [
+      {
+        "src": "/images/photos/kitchen-white-timber-pendants.jpg",
+        "alt": "White and timber-look kitchen with a waterfall island, bar stools and three globe pendant lights",
+        "width": 1920,
+        "height": 1319
+      }
+    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "kitchen-renovations",
+    "featured": false
+  },
+  {
+    "slug": "charcoal-shaker-kitchen",
+    "title": "Charcoal shaker kitchen",
+    "type": "kitchen",
+    "style": "classic",
+    "suburb": null,
+    "summary": "Charcoal shaker cabinetry, an island with cross-brace end panels and a floating timber shelf beneath a raked ceiling.",
+    "images": [
+      {
+        "src": "/images/photos/kitchen-charcoal-shaker-island.jpg",
+        "alt": "Charcoal shaker-style kitchen with a cross-braced island, white benchtop and timber stools",
+        "width": 1920,
+        "height": 1254
+      }
+    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "kitchen-renovations",
+    "featured": false
+  },
+  {
+    "slug": "classic-white-kitchen",
+    "title": "Classic white kitchen with display cabinets",
+    "type": "kitchen",
+    "style": "classic",
+    "suburb": null,
+    "summary": "A traditional white kitchen with raised-panel doors, glass-fronted display cabinets, a large island and an integrated fridge space.",
+    "images": [
+      {
+        "src": "/images/photos/kitchen-classic-white-display.jpg",
+        "alt": "Traditional white kitchen with glass display cabinets, a large island and a stainless steel fridge",
+        "width": 1335,
+        "height": 2000
+      }
+    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "kitchen-renovations",
+    "featured": false
+  },
+  {
+    "slug": "queenslander-kitchen",
+    "title": "Queenslander kitchen",
     "type": "kitchen",
     "style": "coastal",
-    "suburb": "Cleveland",
-    "summary": "Shaker doors in soft sage, a timber-topped island and a handmade tile splashback a short walk from the bay.",
+    "suburb": null,
+    "summary": "A soft grey island and panelled kitchen opening onto the verandah of a classic Queenslander.",
     "images": [
-      "/images/placeholder/project-cleveland-coastal-kitchen-1.svg",
-      "/images/placeholder/project-cleveland-coastal-kitchen-2.svg",
-      "/images/placeholder/project-cleveland-coastal-kitchen-3.svg"
+      {
+        "src": "/images/photos/kitchen-queenslander-grey-island.jpg",
+        "alt": "Grey kitchen island under glass pendants in a Queenslander, opening onto the verandah",
+        "width": 960,
+        "height": 640
+      }
     ],
-    "beforeImage": "/images/placeholder/project-cleveland-coastal-kitchen-before.svg",
-    "afterImage": "/images/placeholder/project-cleveland-coastal-kitchen-after.svg",
-    "materials": [
-      "laminate-sage-shaker",
-      "timber-blackbutt",
-      "stone-white-quartz",
-      "hardware-brass-knob",
-      "tile-handmade-zellige"
-    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
     "relatedService": "kitchen-renovations",
+    "featured": false
+  },
+  {
+    "slug": "timber-and-black-island-kitchen",
+    "title": "Timber kitchen with black stone island",
+    "type": "kitchen",
+    "style": "modern",
+    "suburb": null,
+    "summary": "Timber-look cabinetry with integrated appliances and an island in black with a dramatic stone top.",
+    "images": [
+      {
+        "src": "/images/photos/kitchen-timber-black-island.jpg",
+        "alt": "Timber-look kitchen with integrated ovens and a black island with a stone top and rattan stools",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "kitchen-renovations",
+    "featured": false
+  },
+  {
+    "slug": "arched-mirror-double-vanity",
+    "title": "Double vanity with arched mirrors",
+    "type": "bathroom",
+    "style": "modern",
+    "suburb": null,
+    "summary": "A floating timber-look double vanity with a stone top and vessel basins, framed by arched mirrors and VJ panelling.",
+    "images": [
+      {
+        "src": "/images/photos/bathroom-arched-mirrors-timber-vanity.jpg",
+        "alt": "Floating timber-look double vanity with vessel basins and two arched mirrors",
+        "width": 1724,
+        "height": 2000
+      }
+    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "bathroom-cabinetry",
     "featured": true
   },
   {
-    "slug": "carindale-ensuite-vanity",
-    "title": "Carindale ensuite vanity",
+    "slug": "black-shaker-vanity",
+    "title": "Black shaker vanity",
     "type": "bathroom",
     "style": "classic",
-    "suburb": "Carindale",
-    "summary": "A double floating vanity with fluted doors, stone top and a recessed mirrored shaving cabinet.",
+    "suburb": null,
+    "summary": "A black shaker-style double vanity with a marble-look top and framed mirror, beside a subway-tiled shower.",
     "images": [
-      "/images/placeholder/project-carindale-ensuite-vanity-1.svg",
-      "/images/placeholder/project-carindale-ensuite-vanity-2.svg"
+      {
+        "src": "/images/photos/bathroom-black-shaker-vanity.jpg",
+        "alt": "Black shaker-style double vanity with a marble-look top and a large black framed mirror",
+        "width": 1335,
+        "height": 2000
+      }
     ],
-    "beforeImage": "/images/placeholder/project-carindale-ensuite-vanity-before.svg",
-    "afterImage": "/images/placeholder/project-carindale-ensuite-vanity-after.svg",
-    "materials": [
-      "laminate-warm-white",
-      "stone-grey-marble",
-      "hardware-brushed-nickel-pull",
-      "tile-terrazzo"
-    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
     "relatedService": "bathroom-cabinetry",
     "featured": false
   },
   {
-    "slug": "shailer-park-laundry",
-    "title": "Shailer Park laundry",
+    "slug": "timber-laundry",
+    "title": "Timber laundry with integrated machines",
     "type": "laundry",
     "style": "modern",
-    "suburb": "Shailer Park",
-    "summary": "Stacked machines, a deep sink, pull-out hampers and full-height broom storage in a narrow two-metre room.",
+    "suburb": null,
+    "summary": "Tall timber-look cabinetry framing a side-by-side washer and dryer, with a stone-topped sink bench.",
     "images": [
-      "/images/placeholder/project-shailer-park-laundry-1.svg",
-      "/images/placeholder/project-shailer-park-laundry-2.svg"
+      {
+        "src": "/images/photos/laundry-timber-tall-cabinets.jpg",
+        "alt": "Laundry with tall timber-look cabinets around a side-by-side washer and dryer",
+        "width": 1500,
+        "height": 2000
+      }
     ],
-    "beforeImage": "/images/placeholder/project-shailer-park-laundry-before.svg",
-    "afterImage": "/images/placeholder/project-shailer-park-laundry-after.svg",
-    "materials": [
-      "laminate-white-matt",
-      "laminate-concrete-grey",
-      "hardware-matte-black-pull",
-      "tile-gloss-white-subway"
-    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
     "relatedService": "laundry-cabinetry",
     "featured": false
   },
   {
-    "slug": "wynnum-heritage-kitchen",
-    "title": "Wynnum heritage kitchen",
-    "type": "kitchen",
-    "style": "classic",
-    "suburb": "Wynnum",
-    "summary": "A Queenslander kitchen rebuilt with traditional profiles, a farmhouse sink and modern storage behind every door.",
+    "slug": "subway-tile-laundry",
+    "title": "Subway-tile laundry",
+    "type": "laundry",
+    "style": "coastal",
+    "suburb": null,
+    "summary": "Timber-look overheads and cupboards around front-loading machines, with a white subway-tile splashback.",
     "images": [
-      "/images/placeholder/project-wynnum-heritage-kitchen-1.svg",
-      "/images/placeholder/project-wynnum-heritage-kitchen-2.svg",
-      "/images/placeholder/project-wynnum-heritage-kitchen-3.svg"
+      {
+        "src": "/images/photos/laundry-subway-tile-timber.jpg",
+        "alt": "Laundry with timber-look overhead cupboards, front-loading machines and white subway tiles",
+        "width": 1500,
+        "height": 2000
+      }
     ],
-    "beforeImage": "/images/placeholder/project-wynnum-heritage-kitchen-before.svg",
-    "afterImage": "/images/placeholder/project-wynnum-heritage-kitchen-after.svg",
-    "materials": [
-      "laminate-navy-shaker",
-      "stone-calacatta-quartz",
-      "timber-spotted-gum",
-      "hardware-brass-knob",
-      "tile-gloss-white-subway"
-    ],
-    "relatedService": "kitchen-renovations",
-    "featured": true
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "laundry-cabinetry",
+    "featured": false
   },
   {
-    "slug": "loganholme-entertainment-unit",
-    "title": "Loganholme entertainment unit",
+    "slug": "walk-in-robe",
+    "title": "Timber walk-in robe",
     "type": "custom",
-    "style": "industrial",
-    "suburb": "Loganholme",
-    "summary": "A wall-to-wall entertainment unit and bar in dark oak with black steel shelving and concealed cable runs.",
+    "style": "modern",
+    "suburb": null,
+    "summary": "A long walk-in robe in a dark timber-look finish with open hanging bays, drawers and a window seat at the end.",
     "images": [
-      "/images/placeholder/project-loganholme-entertainment-unit-1.svg",
-      "/images/placeholder/project-loganholme-entertainment-unit-2.svg"
+      {
+        "src": "/images/photos/custom-walk-in-robe.jpg",
+        "alt": "Long walk-in robe with dark timber-look hanging bays, drawers and a window seat",
+        "width": 800,
+        "height": 600
+      }
     ],
-    "beforeImage": "/images/placeholder/project-loganholme-entertainment-unit-before.svg",
-    "afterImage": "/images/placeholder/project-loganholme-entertainment-unit-after.svg",
-    "materials": [
-      "timber-smoked-oak",
-      "laminate-charcoal",
-      "stone-black-granite",
-      "hardware-matte-black-pull"
-    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
     "relatedService": "custom-cabinetry",
+    "featured": false
+  },
+  {
+    "slug": "l-shaped-home-study",
+    "title": "L-shaped home study",
+    "type": "custom",
+    "style": "classic",
+    "suburb": null,
+    "summary": "An L-shaped study with timber-look desktops, drawer pedestals, open shelving and white overhead storage.",
+    "images": [
+      {
+        "src": "/images/photos/custom-home-study-l-shaped.jpg",
+        "alt": "L-shaped home study with timber-look desks, white drawers and overhead cupboards",
+        "width": 1920,
+        "height": 1440
+      }
+    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "custom-cabinetry",
+    "featured": false
+  },
+  {
+    "slug": "entertainment-unit",
+    "title": "Entertainment unit with fireplace",
+    "type": "custom",
+    "style": "modern",
+    "suburb": null,
+    "summary": "A full-wall entertainment unit with dark timber-look shelving, a recessed TV and a built-in fireplace.",
+    "images": [
+      {
+        "src": "/images/photos/custom-entertainment-unit-fireplace.jpg",
+        "alt": "Full-wall entertainment unit with dark shelving, a recessed TV and a built-in fireplace",
+        "width": 1920,
+        "height": 1440
+      }
+    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "custom-cabinetry",
+    "featured": false
+  },
+  {
+    "slug": "covered-patio-outdoor-kitchen",
+    "title": "Covered patio outdoor kitchen",
+    "type": "kitchen",
+    "style": "coastal",
+    "suburb": null,
+    "summary": "An outdoor kitchen under a covered patio with a built-in BBQ, stainless rangehood and white cabinetry.",
+    "images": [
+      {
+        "src": "/images/photos/outdoor-covered-patio-kitchen.jpg",
+        "alt": "Outdoor kitchen with a built-in BBQ, stainless rangehood and white cabinets on a timber deck",
+        "width": 1440,
+        "height": 1080
+      }
+    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "outdoor-kitchens",
+    "featured": false
+  },
+  {
+    "slug": "timber-look-outdoor-bbq",
+    "title": "Timber-look outdoor BBQ kitchen",
+    "type": "kitchen",
+    "style": "coastal",
+    "suburb": null,
+    "summary": "Timber-look outdoor cabinetry with a built-in BBQ, sink and white benchtop against weatherboard walls.",
+    "images": [
+      {
+        "src": "/images/photos/outdoor-timber-look-bbq.jpg",
+        "alt": "Outdoor BBQ kitchen with timber-look cabinets, a built-in grill and a sink",
+        "width": 1500,
+        "height": 2000
+      }
+    ],
+    "beforeImage": null,
+    "afterImage": null,
+    "materials": [],
+    "relatedService": "outdoor-kitchens",
     "featured": false
   }
 ]

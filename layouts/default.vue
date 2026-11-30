@@ -12,7 +12,7 @@ const localBusiness = {
   url: siteUrl + '/',
   telephone: site.phoneHref,
   email: site.email,
-  image: `${siteUrl}/images/placeholder/og-default.svg`,
+  image: `${siteUrl}/images/og-default.jpg`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.street,

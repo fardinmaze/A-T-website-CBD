@@ -17,7 +17,7 @@ useReveal(grid, { selector: '.card' })
         :title="s.title"
         :summary="s.summary"
         :image="s.image"
-        :image-alt="`Placeholder image for ${s.title.toLowerCase()}`"
+        :image-alt="s.imageAlt"
         :image-width="1200"
         :image-height="900"
         :heading-level="headingLevel"

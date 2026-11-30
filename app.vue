@@ -21,7 +21,9 @@ useSeoMeta({
   ogType: 'website',
   ogLocale: 'en_AU',
   ogUrl: canonical,
-  ogImage: `${siteUrl}/images/placeholder/og-default.svg`,
+  ogImage: `${siteUrl}/images/og-default.jpg`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   twitterCard: 'summary_large_image',
 })
 </script>

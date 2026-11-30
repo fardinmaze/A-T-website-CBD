@@ -37,8 +37,9 @@ const crumbs = useBreadcrumbs([
       <div class="container detail">
         <div class="detail__media">
           <NuxtImg
+            preset="photo"
             :src="service.image"
-            :alt="`Placeholder image for ${service.title.toLowerCase()}`"
+            :alt="service.imageAlt"
             width="1200"
             height="900"
             sizes="xs:100vw lg:600px"

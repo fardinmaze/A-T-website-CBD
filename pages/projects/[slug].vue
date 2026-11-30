@@ -1,6 +1,6 @@
 <script setup>
 const route = useRoute()
-const { site, getProject, getService, getMaterials } = useContent()
+const { site, projects, getProject, getService, getMaterials } = useContent()
 
 const project = getProject(route.params.slug)
 if (!project) {
@@ -10,10 +10,15 @@ if (!project) {
 const service = getService(project.relatedService)
 const materials = getMaterials(project.materials)
 const label = (s) => s.charAt(0).toUpperCase() + s.slice(1)
+const hasBeforeAfter = Boolean(project.beforeImage && project.afterImage)
+const more = projects
+  .filter((p) => p.slug !== project.slug && p.relatedService === project.relatedService)
+  .slice(0, 3)
 
-const description = `${project.summary} A ${project.type} project in ${project.suburb} by A&T Cabinet Makers.`
+const where = project.suburb ? ` in ${project.suburb}` : ''
+const description = `${project.summary} A custom ${project.type} project${where} by A&T Cabinet Makers.`
 useSeoMeta({
-  title: `${project.title}, ${project.suburb}`,
+  title: project.suburb ? `${project.title}, ${project.suburb}` : project.title,
   ogTitle: `${project.title} | A&T Cabinet Makers`,
   description,
   ogDescription: project.summary,
@@ -39,7 +44,7 @@ useReveal(materialsGrid, { selector: '.material' })
         <ul role="list" class="project-meta">
           <li class="tag">{{ label(project.type) }}</li>
           <li class="tag">{{ label(project.style) }}</li>
-          <li class="tag">{{ project.suburb }}</li>
+          <li v-if="project.suburb" class="tag">{{ project.suburb }}</li>
         </ul>
       </div>
     </header>
@@ -47,13 +52,19 @@ useReveal(materialsGrid, { selector: '.material' })
     <section class="section" aria-labelledby="gallery-title">
       <div class="container">
         <h2 id="gallery-title" class="visually-hidden">Gallery</h2>
-        <ul role="list" class="gallery">
-          <li v-for="(img, i) in project.images" :key="img" class="gallery__item">
+        <ul role="list" :class="['gallery', { 'gallery--single': project.images.length === 1 }]">
+          <li
+            v-for="(img, i) in project.images"
+            :key="img.src"
+            :class="['gallery__item', { 'gallery__item--portrait': img.height > img.width }]"
+            :style="{ aspectRatio: `${img.width} / ${img.height}` }"
+          >
             <NuxtImg
-              :src="img"
-              :alt="`Placeholder photo ${i + 1} of the ${project.title}`"
-              width="1200"
-              height="800"
+              preset="photo"
+              :src="img.src"
+              :alt="img.alt"
+              :width="img.width"
+              :height="img.height"
               :loading="i === 0 ? 'eager' : 'lazy'"
               sizes="xs:100vw lg:1200px"
             />
@@ -62,7 +73,7 @@ useReveal(materialsGrid, { selector: '.material' })
       </div>
     </section>
 
-    <section class="section section--warm" aria-labelledby="ba-title">
+    <section v-if="hasBeforeAfter" class="section section--warm" aria-labelledby="ba-title">
       <div class="container narrow">
         <UiSectionHeading id="ba-title" eyebrow="Transformation" title="Before and after" />
         <UiBeforeAfter
@@ -75,7 +86,7 @@ useReveal(materialsGrid, { selector: '.material' })
       </div>
     </section>
 
-    <section class="section" aria-labelledby="materials-title">
+    <section v-if="materials.length" class="section" aria-labelledby="materials-title">
       <div class="container">
         <UiSectionHeading
           id="materials-title"
@@ -99,7 +110,14 @@ useReveal(materialsGrid, { selector: '.material' })
       </div>
     </section>
 
-    <section class="section section--warm section--bordered" aria-labelledby="next-title">
+    <section v-if="more.length" class="section section--warm" aria-labelledby="more-title">
+      <div class="container">
+        <UiSectionHeading id="more-title" eyebrow="Keep browsing" title="More projects like this" />
+        <HomeFeaturedProjects :projects="more" />
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="next-title">
       <div class="container next">
         <div>
           <h2 id="next-title" class="h3">Planning something similar?</h2>
@@ -131,8 +149,17 @@ useReveal(materialsGrid, { selector: '.material' })
   gap: var(--space-2);
 }
 
+.gallery__item--portrait {
+  width: 100%;
+  max-width: 640px;
+  justify-self: center;
+}
+
+.gallery--single .gallery__item:not(.gallery__item--portrait) {
+  max-width: 1200px;
+}
+
 .gallery__item {
-  aspect-ratio: 3 / 2;
   overflow: hidden;
   border: var(--border);
   border-radius: var(--radius);
@@ -145,13 +172,10 @@ useReveal(materialsGrid, { selector: '.material' })
   object-fit: cover;
 }
 
+/* One column: photos keep their natural shape; portrait shots are capped and centred. */
 @media (min-width: 768px) {
   .gallery {
-    grid-template-columns: 1fr 1fr;
     gap: var(--space-3);
-  }
-  .gallery__item:first-child {
-    grid-column: 1 / -1;
   }
 }
 

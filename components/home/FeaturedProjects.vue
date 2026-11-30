@@ -18,11 +18,11 @@ useReveal(grid, { selector: '.card' })
         :to="`/projects/${p.slug}`"
         :title="p.title"
         :summary="p.summary"
-        :image="p.images[0]"
-        :image-alt="`Placeholder photo of the ${p.title}`"
+        :image="p.images[0].src"
+        :image-alt="p.images[0].alt"
         :image-width="1200"
         :image-height="800"
-        :meta="[label(p.type), label(p.style), p.suburb]"
+        :meta="[label(p.type), label(p.style), p.suburb].filter(Boolean)"
         :heading-level="headingLevel"
       />
     </li>

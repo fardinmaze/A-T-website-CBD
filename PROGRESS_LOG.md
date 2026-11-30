@@ -68,3 +68,23 @@ Newest entries at the bottom. Each entry: date, step, what changed, anything blo
 
 - `--c-accent` changed from `#203F4D` (brief) to `#0E5654` (client brand), the soft tint to
   `rgb(14 86 84 / 0.08)` and hover to `#0A4240`. Favicon updated. Requested by the user.
+
+## 2026-11-30 — Real photos from the existing site
+
+- Downloaded 37 originals from the client's current site (irp.cdn-website.com) at the user's
+  request. 31 were optimised into `public/images/photos/` (max 2000 px, JPEG q82) by
+  `scripts/import-photos.mjs`; `og-default.jpg` (1200×630) was built from the hero photo.
+- Skipped: photos that showed the wrong subject on the old site (restaurant interior, kitchens on
+  the laundry page), `MomoHandles-00339` (probably the supplier's own marketing photo) and a shelf
+  shot with family photos visible.
+- `projects.json` rebuilt: the fictional sample projects were replaced by 16 real projects (one or
+  two photos each). Titles describe the look; type and style are my judgement from the photos;
+  `suburb` is null, `materials` is empty and there are no before/after images (none exist).
+  Image entries are now objects `{ src, alt, width, height }`.
+- Project pages hide the before/after and materials sections when there's no data, show photos
+  at their natural aspect ratio (portrait capped at 640 px) and add "More projects like this".
+- Hero, service cards, Studio teaser, About and the OG image now use real photos. Team portraits
+  and the Design Studio template are still placeholders.
+- IPX `photo` preset converts to WebP (q78) at generate. Output is about 16 MB, 5.9 MB of it the
+  source photos.
+- Testimonials still placeholders. Old placeholder SVGs removed.

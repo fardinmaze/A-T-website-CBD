@@ -22,6 +22,7 @@ defineProps({
       :style="{ aspectRatio: `${imageWidth} / ${imageHeight}` }"
     >
       <NuxtImg
+        preset="photo"
         :src="image"
         :alt="imageAlt"
         :width="imageWidth"

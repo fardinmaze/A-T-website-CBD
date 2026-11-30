@@ -16,8 +16,9 @@ useReveal(el)
     </div>
     <div class="teaser__media">
       <NuxtImg
-        src="/images/placeholder/studio-teaser.svg"
-        alt="Placeholder preview of the Design Studio island kitchen"
+        preset="photo"
+        src="/images/photos/kitchen-black-white-island.jpg"
+        alt="Island kitchen with black overheads, a white island and timber stools, the kind of layout you can try in the Design Studio"
         width="1200"
         height="900"
         loading="lazy"

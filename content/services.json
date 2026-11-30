@@ -61,9 +61,10 @@
         "answer": "Yes. We offer free in-home consultations across Brisbane, Logan and the Redlands, where we measure up and talk through ideas, budget and timing."
       }
     ],
-    "image": "/images/placeholder/service-kitchen-renovations.svg",
+    "image": "/images/photos/kitchen-white-linear-pendant.jpg",
     "seoTitle": "Kitchen renovations Brisbane, Logan and Redlands",
-    "seoDescription": "Custom kitchen renovations by A&T Cabinet Makers, family owned since 1985. Free in-home consultation, cabinetry made in our Loganholme workshop, one team from design to installation."
+    "seoDescription": "Custom kitchen renovations by A&T Cabinet Makers, family owned since 1985. Free in-home consultation, cabinetry made in our Loganholme workshop, one team from design to installation.",
+    "imageAlt": "White kitchen with an island, black bar stools and a linear pendant light"
   },
   {
     "slug": "bathroom-cabinetry",
@@ -102,9 +103,10 @@
         "answer": "Yes. We visit, assess your existing bathroom, measure up and discuss cabinetry ideas, with no obligation."
       }
     ],
-    "image": "/images/placeholder/service-bathroom-cabinetry.svg",
+    "image": "/images/photos/bathroom-floating-timber-vanity.jpg",
     "seoTitle": "Bathroom vanities and cabinetry, Brisbane Southside and Logan",
-    "seoDescription": "Custom bathroom vanities and cabinetry made in our Loganholme workshop. Family-owned A&T Cabinet Makers, serving Brisbane, Logan and the Redlands since 1985."
+    "seoDescription": "Custom bathroom vanities and cabinetry made in our Loganholme workshop. Family-owned A&T Cabinet Makers, serving Brisbane, Logan and the Redlands since 1985.",
+    "imageAlt": "Floating timber-look double vanity with vessel basins and a wide mirror"
   },
   {
     "slug": "laundry-cabinetry",
@@ -162,9 +164,10 @@
         "answer": "Yes. We can match finishes, colours and cabinetry styles across your home."
       }
     ],
-    "image": "/images/placeholder/service-laundry-cabinetry.svg",
+    "image": "/images/photos/laundry-galley-long-bench.jpg",
     "seoTitle": "Custom laundry cabinetry, Brisbane Southside, Logan and Redlands",
-    "seoDescription": "Space-efficient custom laundries with built-in storage, hampers and folding benches, made in-house by family-owned A&T Cabinet Makers. Free in-home consultation."
+    "seoDescription": "Space-efficient custom laundries with built-in storage, hampers and folding benches, made in-house by family-owned A&T Cabinet Makers. Free in-home consultation.",
+    "imageAlt": "Galley laundry with a long white benchtop, sink and timber-look cupboards"
   },
   {
     "slug": "custom-cabinetry",
@@ -231,9 +234,10 @@
         "answer": "Yes. We offer free in-home consultations across Brisbane, Logan and the Redlands."
       }
     ],
-    "image": "/images/placeholder/service-custom-cabinetry.svg",
+    "image": "/images/photos/custom-built-in-wall-unit.jpg",
     "seoTitle": "Custom wardrobes, built-ins and cabinetry, Brisbane and Logan",
-    "seoDescription": "Made-to-measure wardrobes, home offices, entertainment units and mudrooms built in-house by A&T Cabinet Makers. Never flat-pack. Family owned since 1985."
+    "seoDescription": "Made-to-measure wardrobes, home offices, entertainment units and mudrooms built in-house by A&T Cabinet Makers. Never flat-pack. Family owned since 1985.",
+    "imageAlt": "White built-in wall unit with open shelving and cupboards in a living room"
   },
   {
     "slug": "outdoor-kitchens",
@@ -281,8 +285,9 @@
         "answer": "Yes. We design everything from compact BBQ stations to full outdoor kitchens, depending on your space."
       }
     ],
-    "image": "/images/placeholder/service-outdoor-kitchens.svg",
+    "image": "/images/photos/outdoor-deck-bbq-dining.jpg",
     "seoTitle": "Outdoor kitchens and BBQ areas, Brisbane, Logan and Redlands",
-    "seoDescription": "Weather-ready custom outdoor kitchens and built-in BBQ areas for Queensland homes, made in-house by family-owned A&T Cabinet Makers. Free in-home consultation."
+    "seoDescription": "Weather-ready custom outdoor kitchens and built-in BBQ areas for Queensland homes, made in-house by family-owned A&T Cabinet Makers. Free in-home consultation.",
+    "imageAlt": "Covered timber deck with a built-in BBQ kitchen and outdoor dining setting"
   }
 ]

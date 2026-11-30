@@ -64,8 +64,11 @@ which is the single file to change when content moves to a CMS.
 and pre-rendered HTML are created automatically on the next build (`nuxt.config.js` reads the slugs
 from the JSON).
 
-**Images:** put files in `public/images/` and reference them as `/images/...`. Placeholders live in
-`public/images/placeholder/` and can be regenerated with `node scripts/generate-placeholders.mjs`.
+**Images:** client photos live in `public/images/photos/` (imported and optimised with
+`node scripts/import-photos.mjs <folder>`). In `projects.json` each image is
+`{ src, alt, width, height }`; services use `image` + `imageAlt`. Photos are converted to WebP at
+build time through the `photo` preset in `nuxt.config.js`. The remaining placeholders (team
+portraits, Design Studio template) live in `public/images/placeholder/`.
 Keep the aspect ratios: hero 16:9, service cards 4:3, project photos and before/after 3:2,
 team portraits 4:5.
 

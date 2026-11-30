@@ -35,7 +35,7 @@ const filtered = computed(() => {
           around Brisbane, Logan and the Redlands.
         </p>
         <p class="tag projects-note">
-          Sample projects with placeholder photos. Real case studies are coming soon.
+          Photos of our completed work. Full case studies with locations are coming soon.
         </p>
       </div>
     </header>

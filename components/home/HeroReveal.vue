@@ -46,8 +46,9 @@ onUnmounted(() => ctx?.revert())
 
       <div class="hero__media" data-hero-media>
         <NuxtImg
-          src="/images/placeholder/hero.svg"
-          alt="Placeholder for a finished A&T kitchen with a timber island and stone benchtop"
+          preset="photo"
+          src="/images/photos/kitchen-white-timber-pendants.jpg"
+          alt="A&T kitchen with white and timber-look cabinetry, a waterfall island and three globe pendants"
           width="1600"
           height="900"
           sizes="xs:100vw lg:1200px"

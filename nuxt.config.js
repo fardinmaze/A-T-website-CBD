@@ -72,8 +72,11 @@ export default defineNuxtConfig({
   },
 
   image: {
-    // Local SVG placeholders are served as-is; real photography will go through IPX.
-    format: ['webp'],
+    // Client photos (public/images/photos) are resized and converted to WebP by IPX at
+    // generate time via the `photo` preset. SVG placeholders are served as-is.
+    presets: {
+      photo: { modifiers: { format: 'webp', quality: 78 } },
+    },
   },
 
   nitro: {

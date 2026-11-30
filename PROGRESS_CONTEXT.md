@@ -40,7 +40,8 @@ Services: kitchen renovations, bathroom cabinetry, laundry cabinetry, custom cab
 
 - [ ] Original vector logo (placeholder in use).
 - [ ] Real business details: phone, email, address, ABN, QBCC licence number.
-- [ ] Real project photography + before/after pairs.
+- [x] Real project photography: 31 photos imported from the existing site (needs client sign-off;
+      request full-res originals, before/after pairs, project suburbs and materials).
 - [ ] Real testimonials (current ones are flagged placeholders).
 - [ ] Material supplier list (Polytec / Laminex / Caesarstone etc.) to replace `supplierRef` placeholders.
 - [ ] Quote form destination (email service / CRM).

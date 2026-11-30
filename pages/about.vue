@@ -45,8 +45,9 @@ useReveal(team, { selector: '.team-card' })
       <div class="container split split--media">
         <div class="media">
           <NuxtImg
-            src="/images/placeholder/workshop.svg"
-            alt="Placeholder photo of the A&T workshop in Loganholme"
+            preset="photo"
+            src="/images/photos/kitchen-detail-stone-timber.jpg"
+            alt="Close-up of timber-look cabinetry, black stone benchtop and twin black mixer taps on an A&T kitchen"
             width="1200"
             height="800"
             loading="lazy"
