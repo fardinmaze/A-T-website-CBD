@@ -30,13 +30,13 @@ useSeoMeta({
       </div>
     </section>
 
-    <section class="section section--warm section--bordered" aria-labelledby="areas-title">
+    <section class="section section--blueprint" aria-labelledby="areas-title">
       <div class="container areas">
         <div>
           <h2 id="areas-title" class="h3">Where we work</h2>
           <p class="muted">We service {{ site.serviceAreas.join(', ') }} and nearby suburbs.</p>
         </div>
-        <UiBaseButton :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
+        <UiBaseButton variant="inverse" :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
       </div>
     </section>
   </div>

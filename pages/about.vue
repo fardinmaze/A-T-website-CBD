@@ -97,10 +97,10 @@ useReveal(team, { selector: '.team-card' })
       </div>
     </section>
 
-    <section class="section section--warm section--bordered" aria-labelledby="about-cta-title">
+    <section class="section section--blueprint" aria-labelledby="about-cta-title">
       <div class="container about-cta">
         <h2 id="about-cta-title" class="h3">Come and see the workshop</h2>
-        <UiBaseButton :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
+        <UiBaseButton variant="inverse" :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
       </div>
     </section>
   </div>

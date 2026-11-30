@@ -22,7 +22,8 @@ accent on warm surface 7.84:1.
 Derived tokens (muted text, error) are defined in `tokens.css` as mixes of the above — no new hues
 except a single error red for form validation.
 
-Rules: no hard-coded colours in components, **no shadows, no decorative gradients** (grid hairlines excepted). Contrast: ink on surface
+Rules: no hard-coded colours in components, **no shadows**. Gradients are allowed only as the soft
+atmospheric washes defined in `tokens.css` (`--grad-*`); never gradient text or gradient buttons. Contrast: ink on surface
 and white on accent both exceed WCAG AA.
 
 ## Blueprint theme (added 2026-11-30)
@@ -40,6 +41,19 @@ createquickcv.com and guacado-mexican-grill.vercel.app, with a cabinet maker's d
 - **Technical labels:** eyebrows use the system monospace stack (`--font-mono`, no extra font
   download) with a 24 px leader line. Home sections are numbered like drawing sheets ("01 / What we do").
 - **Header:** fixed and frosted (`--c-header`, blur on a `::before` layer).
+
+### Blueprint blue and gradients (updated 2026-11-30)
+
+- **Blueprint blue** `--c-blueprint: #2563AF` (6.0:1 on white) draws the grid, corner marks,
+  dimension lines and eyebrow leader lines. **Brand teal stays the action colour** (buttons, links, focus).
+- **Grid:** `rgb(37 99 175 / 0.07)` minor, `/ 0.13` major, faded towards the edges with `--mask-sheet`.
+- `--grad-page`: a fixed wash, pale blue-white with a blue glow top-right and a teal glow bottom-left.
+- `--grad-hero-glow`: a soft radial glow behind the hero headline and every inner page header.
+- `--grad-band`: tinted sections fade from pale blue to warm white.
+- `--grad-blueprint`: teal `#0E5654` to blueprint navy `#1B3F73` at 135°. `.section--blueprint` is
+  the deep "blueprint sheet" band with a white grid, used for each page's closing call to action.
+  Buttons there use the `inverse` and `inverse-outline` variants. Contrast: white text ≥ 8.5:1,
+  82% white ≥ 6.3:1.
 
 ## Scrolling and motion tone
 

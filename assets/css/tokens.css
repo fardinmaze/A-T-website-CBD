@@ -33,11 +33,31 @@
   --c-overlay: rgb(24 40 47 / 0.55);
   --c-error: #a3261b;
 
-  /* Blueprint grid (brand teal at low opacity) */
-  --c-grid-minor: rgb(14 86 84 / 0.045);
-  --c-grid-major: rgb(14 86 84 / 0.085);
-  --c-line: rgb(14 86 84 / 0.35); /* dimension lines, corner marks */
+  /* Blueprint blue: drawing lines and annotations. Brand teal stays the action colour. */
+  --c-blueprint: #2563af; /* 5.9:1 on white */
+  --c-blueprint-deep: #1b3f73;
+  --c-grid-minor: rgb(37 99 175 / 0.07);
+  --c-grid-major: rgb(37 99 175 / 0.13);
+  --c-line: rgb(37 99 175 / 0.55); /* dimension lines, corner marks */
   --c-band: rgb(247 246 242 / 0.82); /* translucent warm section band */
+  --c-on-dark-muted: rgb(255 255 255 / 0.82);
+  --c-grid-on-dark: rgb(255 255 255 / 0.08);
+  --c-grid-on-dark-major: rgb(255 255 255 / 0.14);
+
+  /* Gradients: soft, atmospheric washes only (no gradient text or buttons) */
+  --grad-page:
+    radial-gradient(60rem 40rem at 100% 0%, rgb(37 99 175 / 0.12), transparent 70%),
+    radial-gradient(50rem 36rem at 0% 100%, rgb(14 86 84 / 0.1), transparent 70%),
+    linear-gradient(180deg, #f3f7fc 0%, #ffffff 45%, #f6f9fc 100%);
+  --grad-hero-glow: radial-gradient(
+    closest-side,
+    rgb(37 99 175 / 0.14),
+    rgb(14 86 84 / 0.06) 55%,
+    transparent
+  );
+  --grad-band: linear-gradient(180deg, rgb(240 245 251 / 0.88) 0%, rgb(247 246 242 / 0.88) 100%);
+  --mask-sheet: radial-gradient(ellipse 85% 75% at 50% 40%, #000 40%, transparent 100%);
+  --grad-blueprint: linear-gradient(135deg, #0e5654 0%, #17506f 45%, #1b3f73 100%);
   --c-header: rgb(255 255 255 / 0.92); /* frosted fixed header */
   --grid-minor: 24px;
   --grid-major: 120px;

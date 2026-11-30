@@ -37,6 +37,7 @@ useSmoothScroll()
 <template>
   <div class="site">
     <!-- Fixed layers live outside the smooth-scroll wrapper. -->
+    <div class="page-bg" aria-hidden="true"></div>
     <div class="blueprint-grid" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <LayoutScrollProgress />
@@ -70,13 +71,24 @@ main:focus {
   outline: none;
 }
 
-/* Drafting-paper grid: fixed behind everything, so the page glides over it. */
+/* Soft blue/teal wash, fixed behind everything. */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--grad-page);
+}
+
+/* Blueprint drafting grid over the wash. It fades towards the edges like a drawing sheet,
+   and the page glides over it. */
 .blueprint-grid {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: var(--c-surface);
+  -webkit-mask-image: var(--mask-sheet);
+  mask-image: var(--mask-sheet);
   background-image:
     linear-gradient(var(--c-grid-major) 1px, transparent 1px),
     linear-gradient(90deg, var(--c-grid-major) 1px, transparent 1px),

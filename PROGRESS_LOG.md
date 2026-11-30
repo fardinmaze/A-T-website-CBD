@@ -107,3 +107,15 @@ Newest entries at the bottom. Each entry: date, step, what changed, anything blo
 - Verified: no overflow at 360/768, one H1 per page, menu pauses and resumes smoothing, focus
   handling intact, reveals and progress line work with the smoother, static HTML has full text.
 - Browser screenshots still time out, so there has been no visual review yet.
+
+## 2026-11-30 — Blueprint blue and gradients
+
+- The grid, corner marks, dimension lines and eyebrow leader lines changed from teal to blueprint
+  blue `#2563AF`. Brand teal stays for actions.
+- Added soft gradients (tokens `--grad-page`, `--grad-hero-glow`, `--grad-band`, `--grad-blueprint`):
+  a fixed page wash, a hero/page-header glow, gradient section bands, and a grid that fades towards
+  the edges.
+- Closing CTAs on home, about, services, service detail and project detail are now
+  `.section--blueprint` (teal to navy with a white grid). Added BaseButton `inverse` and
+  `inverse-outline` variants.
+- Verified: styles applied, no overflow at 360/1280, contrast AA (lowest 5.5:1), lint clean, build ok.

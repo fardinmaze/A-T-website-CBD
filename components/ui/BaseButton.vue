@@ -3,7 +3,7 @@
 const props = defineProps({
   to: { type: [String, Object], default: null },
   href: { type: String, default: null },
-  variant: { type: String, default: 'primary' }, // primary | secondary | ghost
+  variant: { type: String, default: 'primary' }, // primary | secondary | ghost | inverse | inverse-outline
   size: { type: String, default: 'md' }, // md | lg
   type: { type: String, default: 'button' },
   block: { type: Boolean, default: false },
@@ -76,6 +76,31 @@ const tag = computed(() => {
 
 .btn--secondary:hover {
   background: var(--c-accent-soft);
+}
+
+.btn--inverse {
+  background: var(--c-on-accent);
+  border-color: var(--c-on-accent);
+  color: var(--c-accent);
+}
+
+.btn--inverse:hover {
+  background: var(--c-surface-warm);
+}
+
+.btn--inverse-outline {
+  background: transparent;
+  border-color: var(--c-on-dark-muted);
+  color: var(--c-on-accent);
+}
+
+.btn--inverse-outline:hover {
+  background: var(--c-grid-on-dark);
+}
+
+.btn--inverse:focus-visible,
+.btn--inverse-outline:focus-visible {
+  outline-color: var(--c-on-accent);
 }
 
 .btn--ghost {

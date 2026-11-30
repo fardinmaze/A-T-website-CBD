@@ -116,7 +116,7 @@ li {
   content: '';
   width: var(--space-3);
   height: 1px;
-  background: var(--c-accent);
+  background: var(--c-blueprint);
 }
 
 .eyebrow__index {
@@ -169,9 +169,57 @@ a:hover {
 }
 
 .section--warm {
-  /* Translucent so the blueprint grid still shows faintly through the band. */
-  background: var(--c-band);
+  /* Soft blue-to-warm gradient, translucent so the blueprint grid still shows through. */
+  background: var(--grad-band);
   border-block: var(--border);
+}
+
+/* Deep blueprint sheet: brand teal to blueprint blue, white drafting grid, white text. */
+.section--blueprint {
+  position: relative;
+  isolation: isolate;
+  color: var(--c-on-accent);
+  background: var(--grad-blueprint);
+  overflow: hidden;
+}
+
+.section--blueprint::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--c-grid-on-dark-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid-on-dark-major) 1px, transparent 1px),
+    linear-gradient(var(--c-grid-on-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid-on-dark) 1px, transparent 1px);
+  background-size:
+    var(--grid-major) var(--grid-major),
+    var(--grid-major) var(--grid-major),
+    var(--grid-minor) var(--grid-minor),
+    var(--grid-minor) var(--grid-minor);
+  background-position: center;
+}
+
+.section--blueprint .muted,
+.section--blueprint .lead {
+  color: var(--c-on-dark-muted);
+}
+
+.section--blueprint a:not(.btn) {
+  color: var(--c-on-accent);
+}
+
+.section--blueprint .eyebrow {
+  color: var(--c-on-accent);
+}
+
+.section--blueprint .eyebrow::before {
+  background: var(--c-on-accent);
+}
+
+.section--blueprint :focus-visible {
+  outline-color: var(--c-on-accent);
 }
 
 .section--bordered {
@@ -244,8 +292,23 @@ a:hover {
 }
 
 .page-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-block: var(--space-8) var(--space-6);
   border-bottom: var(--border);
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -60%;
+  left: -10%;
+  width: min(90vw, 760px);
+  aspect-ratio: 1;
+  background: var(--grad-hero-glow);
+  pointer-events: none;
 }
 
 .page-header .lead {
@@ -310,7 +373,7 @@ a:hover {
   font-size: var(--fs-14);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--c-accent);
+  color: var(--c-blueprint);
 }
 
 .bp-dim::before,

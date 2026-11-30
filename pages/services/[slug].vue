@@ -120,7 +120,7 @@ const crumbs = useBreadcrumbs([
       </div>
     </section>
 
-    <section class="section section--warm section--bordered" aria-labelledby="svc-cta-title">
+    <section class="section section--blueprint" aria-labelledby="svc-cta-title">
       <div class="container svc-cta">
         <div>
           <h2 id="svc-cta-title" class="h3">Book your free in-home consultation</h2>
@@ -129,8 +129,8 @@ const crumbs = useBreadcrumbs([
           </p>
         </div>
         <div class="detail__actions">
-          <UiBaseButton :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
-          <UiBaseButton :href="`tel:${site.phoneHref}`" variant="secondary"
+          <UiBaseButton variant="inverse" :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
+          <UiBaseButton :href="`tel:${site.phoneHref}`" variant="inverse-outline"
             >Call {{ site.phone }}</UiBaseButton
           >
         </div>

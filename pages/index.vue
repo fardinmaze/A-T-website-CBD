@@ -89,7 +89,7 @@ useSeoMeta({
       </div>
     </section>
 
-    <section class="section section--warm section--bordered" aria-labelledby="cta-title">
+    <section class="section section--blueprint" aria-labelledby="cta-title">
       <div class="container cta">
         <h2 id="cta-title">Ready to start your renovation?</h2>
         <p class="lead">
@@ -98,8 +98,10 @@ useSeoMeta({
           ideas.
         </p>
         <div class="cta__actions">
-          <UiBaseButton :to="site.cta.to" size="lg">{{ site.cta.label }}</UiBaseButton>
-          <UiBaseButton :href="`tel:${site.phoneHref}`" variant="secondary" size="lg"
+          <UiBaseButton variant="inverse" :to="site.cta.to" size="lg">{{
+            site.cta.label
+          }}</UiBaseButton>
+          <UiBaseButton :href="`tel:${site.phoneHref}`" variant="inverse-outline" size="lg"
             >Call {{ site.phone }}</UiBaseButton
           >
         </div>

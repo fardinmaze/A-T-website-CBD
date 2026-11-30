@@ -68,7 +68,22 @@ onUnmounted(() => ctx?.revert())
 
 <style scoped>
 .hero {
+  position: relative;
+  isolation: isolate;
   padding-block: var(--space-6) var(--section-pad);
+}
+
+/* Soft blue-teal glow behind the headline. */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -20%;
+  left: -15%;
+  width: min(90vw, 900px);
+  aspect-ratio: 1;
+  background: var(--grad-hero-glow);
+  pointer-events: none;
 }
 
 .hero__text {

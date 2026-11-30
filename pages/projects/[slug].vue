@@ -122,7 +122,7 @@ useReveal(materialsGrid, { selector: '.material' })
       </div>
     </section>
 
-    <section class="section section--bordered" aria-labelledby="next-title">
+    <section class="section section--blueprint" aria-labelledby="next-title">
       <div class="container next">
         <div>
           <h2 id="next-title" class="h3">Planning something similar?</h2>
@@ -133,8 +133,8 @@ useReveal(materialsGrid, { selector: '.material' })
           </p>
         </div>
         <div class="next__actions">
-          <UiBaseButton :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
-          <UiBaseButton to="/projects" variant="secondary">All projects</UiBaseButton>
+          <UiBaseButton variant="inverse" :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
+          <UiBaseButton to="/projects" variant="inverse-outline">All projects</UiBaseButton>
         </div>
       </div>
     </section>
