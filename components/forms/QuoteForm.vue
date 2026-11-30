@@ -16,6 +16,14 @@ const budgetOptions = [
   'Over $80,000',
   'Not sure yet',
 ]
+const sourceOptions = [
+  'A friend or family member referred me',
+  "I'm a returning client",
+  'Google search',
+  'Facebook or Instagram',
+  'Houzz',
+  'Other',
+]
 const timeframeOptions = [
   'As soon as possible',
   'In the next 3 months',
@@ -32,6 +40,7 @@ const form = reactive({
   budget: '',
   timeframe: '',
   message: '',
+  source: '',
   design: props.design,
   website: '', // honeypot
 })
@@ -253,6 +262,16 @@ async function onSubmit() {
           <p v-if="errors.timeframe" id="timeframe-error" class="field__error">
             {{ errors.timeframe }}
           </p>
+        </div>
+
+        <div class="field field--full">
+          <label for="field-source"
+            >How did you hear about us? <span class="muted">(optional)</span></label
+          >
+          <select id="field-source" v-model="form.source" name="source">
+            <option value="">Choose an option</option>
+            <option v-for="o in sourceOptions" :key="o" :value="o">{{ o }}</option>
+          </select>
         </div>
 
         <div class="field field--full">

@@ -1,21 +1,56 @@
 {
   "name": "A&T Cabinet Makers",
-  "tagline": "Custom kitchens and cabinetry, made in Logan",
-  "description": "Family-run cabinet makers designing, building and installing custom kitchens, bathroom vanities, laundries and joinery across Logan, Brisbane Southside and the Redlands.",
-  "phone": "07 3000 0000",
-  "phoneHref": "+61730000000",
-  "email": "hello@example.com.au",
+  "tagline": "Custom kitchens and cabinetry, family owned since 1985",
+  "description": "Family-owned cabinet makers since 1985, designing, manufacturing and installing custom kitchens, bathroom vanities, laundries, built-ins and outdoor kitchens across Brisbane, Logan and the Redlands.",
+  "established": 1985,
+  "phone": "07 3801 2230",
+  "phoneHref": "+61738012230",
+  "email": "info@atcabinetmakers.com.au",
   "address": {
-    "street": "Unit 0, 00 Workshop Street",
-    "suburb": "Logan",
+    "street": "1 Josephine St",
+    "suburb": "Loganholme",
     "state": "QLD",
-    "postcode": "4114",
+    "postcode": "4129",
     "country": "AU",
-    "placeholder": true
+    "placeholder": false
   },
-  "hours": "Monday to Friday, 7 am to 4 pm. Showroom visits by appointment.",
-  "licence": "QBCC licence no. 0000000 (placeholder)",
-  "serviceAreas": ["Logan", "Brisbane Southside", "Redlands"],
+  "hours": "Monday to Friday, 7 am to 3 pm. Closed weekends.",
+  "abn": "82 010 560 433",
+  "licence": "QBSA Lic. 061 786",
+  "licenceNote": "TODO: confirm current QBCC licence number with client (QBSA became QBCC in 2013).",
+  "serviceAreas": ["Brisbane Southside", "Brisbane Northside", "Logan", "Redlands"],
+  "suburbs": [
+    "Loganholme",
+    "Springwood",
+    "Shailer Park",
+    "Daisy Hill",
+    "Cornubia",
+    "Rochedale",
+    "Sunnybank",
+    "Mount Gravatt",
+    "Eight Mile Plains",
+    "Carindale",
+    "Camp Hill",
+    "Cannon Hill",
+    "Bulimba",
+    "Hamilton",
+    "Clayfield",
+    "Nundah",
+    "Capalaba",
+    "Cleveland",
+    "Victoria Point",
+    "Redland Bay",
+    "Thornlands"
+  ],
+  "social": [
+    { "label": "Facebook", "href": "https://facebook.com/atcabinetmakers" },
+    { "label": "Instagram", "href": "https://instagram.com/kitchens_atcabinetmakers/" },
+    {
+      "label": "Houzz",
+      "href": "https://www.houzz.com.au/professionals/joinery-and-cabinet-makers/a-and-t-cabinet-makers-pfvwau-pf~345531925"
+    }
+  ],
+  "suppliers": ["Polytec", "Allegra", "LI Surfaces", "YDL Stone", "Momo Handles"],
   "nav": [
     { "label": "Services", "to": "/services" },
     { "label": "Projects", "to": "/projects" },
@@ -24,29 +59,76 @@
     { "label": "Contact", "to": "/contact" }
   ],
   "cta": { "label": "Book a consultation", "to": "/contact" },
+  "highlights": [
+    "Free in-home consultation",
+    "Over 40 years of experience",
+    "Family owned and operated since 1985",
+    "Custom made in our own workshop",
+    "Hundreds of happy customers"
+  ],
+  "processSteps": [
+    {
+      "title": "Free in-home consultation",
+      "text": "We visit, measure your space and talk through ideas, with no obligation and no hard sell."
+    },
+    {
+      "title": "Custom design",
+      "text": "A design tailored to how you live, the space you have and the budget you're working with."
+    },
+    {
+      "title": "Design presentation",
+      "text": "We refine the layout together and help you choose finishes, colours and materials."
+    },
+    {
+      "title": "In-house manufacturing",
+      "text": "Your cabinetry is built locally in our own workshop by our experienced cabinet makers."
+    },
+    {
+      "title": "Professional installation",
+      "text": "Our team installs everything with care, so you can enjoy your new space."
+    }
+  ],
+  "whyChooseUs": [
+    {
+      "title": "Established since 1985",
+      "text": "Over 40 years of custom cabinetry across South East Queensland, with much of our work coming from referrals and repeat clients."
+    },
+    {
+      "title": "One-to-one service",
+      "text": "You deal directly with experienced designers and cabinet makers: one team and one point of contact from start to finish."
+    },
+    {
+      "title": "No pushy salespeople",
+      "text": "Honest advice and transparent pricing, never high-pressure sales or cookie-cutter designs."
+    },
+    {
+      "title": "Made in-house, never flat-pack",
+      "text": "Everything is built in our own workshop, giving us full control over materials, precision, finish and timelines."
+    }
+  ],
   "about": {
     "history": [
-      "A&T Cabinet Makers started in a single-car garage in Logan, building vanities and wardrobes for neighbours and friends. Word travelled, the jobs got bigger, and the garage became a proper workshop.",
-      "Today we design, build and install full kitchen renovations and custom joinery across Logan, Brisbane Southside and the Redlands. We are still family-run, and we still answer the phone ourselves."
+      "A&T Cabinet Makers has been designing and building custom cabinetry since 1985. We're family owned and operated, and over four decades we've become a trusted name for kitchen renovations across Brisbane, Logan and the Redlands.",
+      "Much of our work comes from referrals and repeat clients, including families who have come back to us for their second, third and even fourth kitchen. We put that down to one-to-one service, honest advice and a renovation that's enjoyable from start to finish."
     ],
     "workshop": [
-      "Every cabinet is cut, edged and assembled in our local workshop rather than bought flat-packed. That means we control the quality of every carcass, door and drawer, and we can build to the millimetre for awkward spaces.",
-      "Clients are welcome to visit the workshop during their project to see their cabinetry being made and to check finishes in person."
+      "All our cabinetry is manufactured in our own facility in Loganholme rather than bought in or assembled from pre-made components. That gives us full control over material quality, build precision, finishing standards and project timelines.",
+      "Because every piece is made for your home, we can build to the millimetre for awkward spaces and match finishes across kitchens, bathrooms, laundries and wardrobes."
     ],
     "team": [
       {
         "name": "Team member (placeholder)",
-        "role": "Co-founder and lead cabinet maker",
+        "role": "Design consultant",
         "image": "/images/placeholder/team-1.svg"
       },
       {
         "name": "Team member (placeholder)",
-        "role": "Co-founder and design consultant",
+        "role": "Cabinet maker",
         "image": "/images/placeholder/team-2.svg"
       },
       {
         "name": "Team member (placeholder)",
-        "role": "Installation manager",
+        "role": "Installation",
         "image": "/images/placeholder/team-3.svg"
       }
     ]

@@ -39,14 +39,25 @@ const year = new Date().getFullYear()
           <li>
             <a :href="`mailto:${site.email}`">{{ site.email }}</a>
           </li>
-          <li class="muted">Servicing {{ site.serviceAreas.join(', ') }}</li>
+          <li class="muted">
+            {{ site.address.street }}, {{ site.address.suburb }} {{ site.address.state }}
+            {{ site.address.postcode }}
+          </li>
           <li class="muted">{{ site.hours }}</li>
+          <li class="muted">Servicing {{ site.serviceAreas.join(', ') }}</li>
+        </ul>
+        <ul role="list" class="footer__social">
+          <li v-for="s in site.social" :key="s.label">
+            <a :href="s.href" rel="noopener" target="_blank"
+              >{{ s.label }}<span class="visually-hidden"> (opens in a new tab)</span></a
+            >
+          </li>
         </ul>
       </div>
     </div>
 
     <div class="container footer__base">
-      <p>&copy; {{ year }} {{ site.name }}. {{ site.licence }}</p>
+      <p>&copy; {{ year }} {{ site.name }} · ABN {{ site.abn }} · {{ site.licence }}</p>
     </div>
   </footer>
 </template>
@@ -95,6 +106,15 @@ const year = new Date().getFullYear()
 .footer__list a:hover {
   color: var(--c-accent);
   text-decoration: underline;
+}
+
+.footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
 }
 
 .footer__base {

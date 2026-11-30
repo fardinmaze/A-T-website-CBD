@@ -6,9 +6,9 @@ useSeoMeta({
   title: 'About us',
   ogTitle: 'About A&T Cabinet Makers',
   description:
-    'Meet A&T Cabinet Makers, a family-run cabinetry workshop in Logan building custom kitchens and joinery for homes across Brisbane Southside and the Redlands.',
+    'A&T Cabinet Makers has been family owned and operated since 1985, designing and manufacturing custom kitchens and cabinetry in-house in Loganholme.',
   ogDescription:
-    'A family-run cabinetry workshop in Logan building custom kitchens and joinery since day one.',
+    'Family-owned cabinet makers in Loganholme, building custom kitchens and cabinetry since 1985.',
 })
 
 const team = ref(null)
@@ -20,7 +20,7 @@ useReveal(team, { selector: '.team-card' })
     <header class="page-header">
       <div class="container">
         <p class="eyebrow">About us</p>
-        <h1>Local cabinet makers, still family-run</h1>
+        <h1>Family-owned cabinet makers since 1985</h1>
         <p class="lead">
           We design, build and install every job ourselves, from the first measure to the final
           clean-up.
@@ -33,7 +33,7 @@ useReveal(team, { selector: '.team-card' })
         <UiSectionHeading
           id="history-title"
           eyebrow="Our story"
-          title="From a garage to a workshop"
+          title="Over 40 years of custom cabinetry"
         />
         <div class="prose">
           <p v-for="(p, i) in about.history" :key="i">{{ p }}</p>
@@ -46,7 +46,7 @@ useReveal(team, { selector: '.team-card' })
         <div class="media">
           <NuxtImg
             src="/images/placeholder/workshop.svg"
-            alt="Placeholder photo of the A&T workshop in Logan"
+            alt="Placeholder photo of the A&T workshop in Loganholme"
             width="1200"
             height="800"
             loading="lazy"

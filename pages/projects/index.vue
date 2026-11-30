@@ -31,8 +31,11 @@ const filtered = computed(() => {
         <p class="eyebrow">Projects</p>
         <h1>Our work</h1>
         <p class="lead">
-          Kitchens, bathrooms, laundries and custom joinery we've designed and built for homes
-          around Logan, Brisbane Southside and the Redlands.
+          Kitchens, bathrooms, laundries and custom cabinetry we've designed and built for homes
+          around Brisbane, Logan and the Redlands.
+        </p>
+        <p class="tag projects-note">
+          Sample projects with placeholder photos. Real case studies are coming soon.
         </p>
       </div>
     </header>
@@ -61,6 +64,10 @@ const filtered = computed(() => {
 </template>
 
 <style scoped>
+.projects-note {
+  margin-top: var(--space-2);
+}
+
 .empty {
   display: grid;
   gap: var(--space-2);

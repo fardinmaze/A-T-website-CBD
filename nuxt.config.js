@@ -12,7 +12,21 @@ const dynamicRoutes = [
   ...projects.map((p) => `/projects/${p.slug}`),
 ]
 
+// 301s from the old Duda site URLs (see source-data/CONTENT.md §3). On a static host these
+// pre-render as redirect pages; mirror them as real 301s in the host config at launch.
+const legacyRedirects = {
+  '/new-cabinet-quotes': '/contact',
+  ...Object.fromEntries(services.map((s) => [s.legacyPath, `/services/${s.slug}`])),
+}
+
 export default defineNuxtConfig({
+  routeRules: Object.fromEntries(
+    Object.entries(legacyRedirects).map(([from, to]) => [
+      from,
+      { redirect: { to, statusCode: 301 } },
+    ]),
+  ),
+
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
 
@@ -65,7 +79,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/sitemap.xml', ...dynamicRoutes],
+      routes: ['/', '/sitemap.xml', ...dynamicRoutes, ...Object.keys(legacyRedirects)],
       // Filter links (/projects?type=kitchen) are the same page filtered on the client;
       // don't pre-render each query string as a separate copy.
       ignore: [(route) => route.includes('?')],

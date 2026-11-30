@@ -45,3 +45,21 @@ Newest entries at the bottom. Each entry: date, step, what changed, anything blo
   suburb lists, image inventory, a URL map for 301 redirects, and 12 issues to raise with the client.
 - Not yet applied to `content/*.json`. Waiting on decisions (brand colour, award claim, licence,
   use of the real photos and reviews).
+
+## 2026-11-30 — Real content applied to the local site
+
+- `site.json`: real phone, email, address, hours (Mon–Fri 7–3), ABN, licence (as shown: "QBSA Lic.
+  061 786", TODO to confirm QBCC), est. 1985, service areas incl. Brisbane Northside, suburb list,
+  social links, suppliers, highlights, 5-step process (`processSteps`), why-choose-us, About copy.
+- `services.json`: real copy per service plus new fields `legacyPath`, `features`, `styles`, `faqs`.
+- New components: `home/ProcessSteps`, `home/WhyChooseUs`, `ui/FaqList` (native details/summary).
+  The home page gained Why-A&T and Process sections. Service pages gained features, styles,
+  process, FAQs and a closing CTA. The footer and contact page show ABN, licence, address and socials.
+- QuoteForm: optional "How did you hear about us?" field (the old site asked about referrals).
+- 301 redirects from the old Duda URLs via `routeRules` (pre-rendered meta-refresh pages; add
+  real 301s in the host config at launch).
+- Deliberately unchanged, pending client OK: accent colour (#203F4D vs brand #0E5654), photos
+  (placeholders), testimonials (placeholders; real reviews not published), "award-winning" claim
+  (omitted), staff names (not used), sample projects (now labelled as samples).
+- Bug fixed: a top-level `process` key in site.json crashed SSR (Vite named export vs Node global).
+  Renamed to `processSteps`; rule added to CLAUDE.md.

@@ -37,7 +37,10 @@ Step 1 = working skeleton. The original step briefs live in `docs/`.
 9. **No third-party images.** Placeholders only from `public/images/placeholder/` (local SVGs).
 10. **Accessibility**: visible focus on every interactive element, keyboard-operable nav and
     controls, labelled form fields, `aria-live` error messages, skip link.
-11. Testimonials in JSON are placeholders (`"placeholder": true`) — never present them as real.
+11. **Top-level JSON keys must not shadow globals** (`process`, `window`, `global`…). Vite turns
+    them into named exports and the server bundle crashes ("Identifier 'process' has already
+    been declared").
+12. Testimonials in JSON are placeholders (`"placeholder": true`) — never present them as real.
 
 ## Commands
 

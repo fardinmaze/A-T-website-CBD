@@ -21,6 +21,9 @@ const localBusiness = {
     postalCode: site.address.postcode,
     addressCountry: site.address.country,
   },
+  foundingDate: String(site.established),
+  openingHours: 'Mo-Fr 07:00-15:00',
+  sameAs: site.social.map((s) => s.href),
   areaServed: site.serviceAreas.map((name) => ({ '@type': 'Place', name })),
 }
 

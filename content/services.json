@@ -1,64 +1,288 @@
 [
   {
     "slug": "kitchen-renovations",
+    "legacyPath": "/new-kitchen-installations",
     "title": "Kitchen renovations",
-    "summary": "Full kitchen design, build and installation, from the first measure to the final handle.",
+    "summary": "Custom kitchens designed around how your family cooks and lives, made in our own workshop and fully managed from concept to completion.",
     "body": [
-      "A new kitchen changes how the whole house works. We start with a consultation in your home to understand how you cook, where the light falls and what isn't working in your current layout, then design a kitchen around the way you live.",
-      "All cabinetry is made in our Logan workshop to your exact measurements. We coordinate benchtops, splashbacks, appliances and trades so you deal with one team from start to finish, with a clear timeline and a fixed quote before work begins.",
-      "Most kitchen renovations take between three and six weeks from demolition to handover, depending on benchtop lead times and the scope of plumbing and electrical work."
+      "For over 40 years we've designed and delivered kitchen renovations across Brisbane, Logan and the Redlands. We don't do generic layouts or mass-produced cabinetry. Every kitchen is individually designed around your home, your lifestyle and your budget.",
+      "It starts with understanding how you cook and move through the kitchen, what you need to store, how you entertain and the style you love. From there we take care of everything: design, cabinetry manufacturing, benchtop selection, appliance integration, installation and project management.",
+      "Whether you're upgrading an existing kitchen, building a new home or doing a full renovation, you'll deal with one experienced team and one point of contact from start to finish."
+    ],
+    "features": [
+      {
+        "title": "Designed around you",
+        "items": [
+          "How your family cooks and moves through the kitchen",
+          "Your storage and organisation needs",
+          "Entertaining and lifestyle requirements",
+          "Design preferences and aesthetic style",
+          "Budget and project expectations"
+        ]
+      },
+      {
+        "title": "Walk-in and butler's pantries",
+        "items": [
+          "Adjustable shelving",
+          "Pull-out pantry drawers",
+          "Appliance storage",
+          "Stone or laminate benchtops",
+          "Custom cupboards and organisers"
+        ]
+      },
+      {
+        "title": "A complete renovation service",
+        "items": [
+          "Kitchen design and planning",
+          "Custom cabinetry manufacturing",
+          "Benchtop selection guidance",
+          "Appliance integration",
+          "Installation coordination",
+          "Project management from start to finish"
+        ]
+      }
+    ],
+    "styles": [
+      "Modern",
+      "Hamptons",
+      "Contemporary",
+      "Shaker",
+      "Family-friendly",
+      "Luxury",
+      "Small-space"
+    ],
+    "faqs": [
+      {
+        "question": "How much does a kitchen renovation cost?",
+        "answer": "It depends on the size of the kitchen, the materials and finishes you choose, and the appliances. After a free in-home consultation we give you a tailored, no-obligation quote."
+      },
+      {
+        "question": "Do you offer free kitchen quotes?",
+        "answer": "Yes. We offer free in-home consultations across Brisbane, Logan and the Redlands, where we measure up and talk through ideas, budget and timing."
+      }
     ],
     "image": "/images/placeholder/service-kitchen-renovations.svg",
-    "seoTitle": "Kitchen renovations in Logan and Brisbane Southside",
-    "seoDescription": "Custom kitchen renovations designed, built and installed by A&T Cabinet Makers. Locally made cabinetry, fixed quotes and one team from start to finish."
+    "seoTitle": "Kitchen renovations Brisbane, Logan and Redlands",
+    "seoDescription": "Custom kitchen renovations by A&T Cabinet Makers, family owned since 1985. Free in-home consultation, cabinetry made in our Loganholme workshop, one team from design to installation."
   },
   {
     "slug": "bathroom-cabinetry",
+    "legacyPath": "/new-bathroom-installations",
     "title": "Bathroom cabinetry",
-    "summary": "Moisture-resistant vanities, shaving cabinets and linen storage built to fit your bathroom.",
+    "summary": "Custom vanities and bathroom storage for ensuites, family bathrooms and new builds, designed around your daily routine.",
     "body": [
-      "Bathrooms are small, wet and unforgiving, so the cabinetry has to be right. We build vanities from moisture-resistant board with sealed edges and hardware rated for humid rooms.",
-      "Whether you need a floating double vanity, a tall linen cupboard or a mirrored shaving cabinet recessed into the wall, we measure on site and build to suit your tiles, basin and tapware."
+      "Whether you're updating an outdated bathroom, renovating an ensuite or building a new home, we design and make bathroom cabinetry that fits the space and the way you use it. No one-size-fits-all vanities.",
+      "We start with your daily routine, storage needs, accessibility and the finishes you love, then manufacture your custom vanity and cabinetry in our own workshop and manage the installation."
+    ],
+    "features": [
+      {
+        "title": "Designed around you",
+        "items": [
+          "Your daily routine and household needs",
+          "Storage and organisation requirements",
+          "Accessibility and functionality preferences",
+          "Design style and finish selections",
+          "Budget and renovation goals"
+        ]
+      },
+      {
+        "title": "Our bathroom service",
+        "items": [
+          "Custom vanity manufacturing",
+          "Cabinetry and storage solutions",
+          "Installation coordination",
+          "Complete project management"
+        ]
+      }
+    ],
+    "styles": ["Modern", "Contemporary", "Hamptons-inspired", "Luxury", "Family", "Ensuite"],
+    "faqs": [
+      {
+        "question": "Do you offer free bathroom cabinetry quotes?",
+        "answer": "Yes. We visit, assess your existing bathroom, measure up and discuss cabinetry ideas, with no obligation."
+      }
     ],
     "image": "/images/placeholder/service-bathroom-cabinetry.svg",
-    "seoTitle": "Custom bathroom vanities and cabinetry, Logan and Brisbane",
-    "seoDescription": "Made-to-measure bathroom vanities, shaving cabinets and linen storage from A&T Cabinet Makers, built from moisture-resistant materials in our Logan workshop."
+    "seoTitle": "Bathroom vanities and cabinetry, Brisbane Southside and Logan",
+    "seoDescription": "Custom bathroom vanities and cabinetry made in our Loganholme workshop. Family-owned A&T Cabinet Makers, serving Brisbane, Logan and the Redlands since 1985."
   },
   {
     "slug": "laundry-cabinetry",
+    "legacyPath": "/new-laundry-installations",
     "title": "Laundry cabinetry",
-    "summary": "Hard-working laundries with smart storage, bench space and room for the machines.",
+    "summary": "Practical, space-efficient laundries, from compact European-style laundries to full utility rooms.",
     "body": [
-      "A well-planned laundry keeps the mess out of the rest of the house. We design around your washer and dryer, add bench space for folding, and build in storage for baskets, detergents, brooms and the ironing board.",
-      "Laundry cabinetry can be matched to your kitchen finishes for a consistent look, or kept simple and durable for a busy family room that just needs to work."
+      "A laundry shouldn't be an afterthought. Good design improves storage, workflow and day-to-day usability, whether you have a compact European-style laundry or a full-sized utility room.",
+      "We design every laundry around how you use it, your appliances and the space you have, rather than forcing standard sizes. It's built from moisture-resistant materials with durable hardware, made in-house and installed by our own team. Finishes can be matched to your kitchen or bathroom."
+    ],
+    "features": [
+      {
+        "title": "Laundry design features",
+        "items": [
+          "Built-in cabinetry and overhead storage",
+          "Integrated washing machine and dryer solutions",
+          "Fold-out ironing stations",
+          "Pull-out hampers and sorting systems",
+          "Benchtop folding areas",
+          "Smart shelving for detergents and cleaning supplies"
+        ]
+      },
+      {
+        "title": "Built for everyday use",
+        "items": [
+          "Moisture-resistant cabinetry materials",
+          "Durable hardware and fittings",
+          "Practical layouts designed for workflow",
+          "High-quality finishes for long-term performance"
+        ]
+      }
+    ],
+    "styles": [
+      "Modern minimalist",
+      "Family-focused",
+      "Compact European-style",
+      "Contemporary integrated",
+      "High-storage utility"
+    ],
+    "faqs": [
+      {
+        "question": "How much does a laundry renovation cost?",
+        "answer": "Costs vary with the size of the space, the materials and the level of customisation. We provide a tailored quote after a free in-home consultation."
+      },
+      {
+        "question": "Can you work with small laundry spaces?",
+        "answer": "Yes. We specialise in compact and European-style laundries that make the most of limited space."
+      },
+      {
+        "question": "Do you offer free laundry cabinetry quotes?",
+        "answer": "Yes. We offer free in-home consultations across Brisbane, Logan and the Redlands."
+      },
+      {
+        "question": "Can you match my laundry to my kitchen or bathroom?",
+        "answer": "Yes. We can match finishes, colours and cabinetry styles across your home."
+      }
     ],
     "image": "/images/placeholder/service-laundry-cabinetry.svg",
-    "seoTitle": "Laundry cabinetry and renovations in Logan and the Redlands",
-    "seoDescription": "Custom laundry cabinets with bench space, hidden storage and room for your machines. Designed and built locally by A&T Cabinet Makers."
+    "seoTitle": "Custom laundry cabinetry, Brisbane Southside, Logan and Redlands",
+    "seoDescription": "Space-efficient custom laundries with built-in storage, hampers and folding benches, made in-house by family-owned A&T Cabinet Makers. Free in-home consultation."
   },
   {
     "slug": "custom-cabinetry",
+    "legacyPath": "/new-custom-cabinet-installations",
     "title": "Custom cabinetry",
-    "summary": "Wardrobes, entertainment units, studies and built-ins made to fit the space exactly.",
+    "summary": "Made-to-measure wardrobes, home offices, entertainment units, mudrooms and built-in storage. Never flat-pack.",
     "body": [
-      "Some spaces just don't suit off-the-shelf furniture: the alcove beside the fireplace, the room under the stairs, the study that doubles as a guest room. Custom cabinetry makes use of every centimetre.",
-      "We build walk-in and built-in wardrobes, entertainment units, home offices, window seats and bar areas, finished to match the rest of your home.",
-      "Tell us what you need to store and how you want the room to feel, and we'll design a piece that does both."
+      "We design and manufacture made-to-measure cabinetry that improves storage, organisation and function throughout the home. That includes built-in wardrobes and walk-in robes, home offices and study nooks, living room and entertainment units, mudrooms, linen and hallway storage.",
+      "There are no flat-pack or one-size-fits-all systems here. Every piece is designed for your space, built in our workshop and finished to match the rest of your home, whether you're renovating, building or simply upgrading your storage."
+    ],
+    "features": [
+      {
+        "title": "What we build",
+        "items": [
+          "Built-in wardrobes and walk-in robes",
+          "Home office and study cabinetry",
+          "Living room storage and TV entertainment units",
+          "Mudrooms",
+          "Linen and hallway storage"
+        ]
+      },
+      {
+        "title": "Wardrobe features",
+        "items": [
+          "Adjustable shelving",
+          "Hanging systems",
+          "Drawer units",
+          "Shoe storage",
+          "Hidden compartments"
+        ]
+      },
+      {
+        "title": "Entertainment units",
+        "items": [
+          "Hide cables and clutter",
+          "Integrate TVs seamlessly",
+          "Smart storage for electronics",
+          "Match your home's interior design"
+        ]
+      },
+      {
+        "title": "Home office and study",
+        "items": [
+          "Built-in desks",
+          "Storage cupboards",
+          "Floating shelves",
+          "Filing systems",
+          "Cable management"
+        ]
+      }
+    ],
+    "styles": [],
+    "faqs": [
+      {
+        "question": "How much does custom cabinetry cost?",
+        "answer": "It depends on the size, materials and complexity of the design. We'll give you a tailored quote after a free in-home consultation."
+      },
+      {
+        "question": "Can you match cabinetry across my home?",
+        "answer": "Yes. We can keep cabinetry consistent across kitchens, bathrooms, wardrobes and living spaces."
+      },
+      {
+        "question": "Do you offer free cabinetry quotes?",
+        "answer": "Yes. We offer free in-home consultations across Brisbane, Logan and the Redlands."
+      }
     ],
     "image": "/images/placeholder/service-custom-cabinetry.svg",
-    "seoTitle": "Custom wardrobes and built-in cabinetry, Brisbane Southside",
-    "seoDescription": "Built-in wardrobes, entertainment units, studies and bespoke joinery made to measure by A&T Cabinet Makers in Logan."
+    "seoTitle": "Custom wardrobes, built-ins and cabinetry, Brisbane and Logan",
+    "seoDescription": "Made-to-measure wardrobes, home offices, entertainment units and mudrooms built in-house by A&T Cabinet Makers. Never flat-pack. Family owned since 1985."
   },
   {
     "slug": "outdoor-kitchens",
+    "legacyPath": "/new-outdoor-kitchen-installations",
     "title": "Outdoor kitchens",
-    "summary": "Weather-ready outdoor kitchens and barbecue areas built for Queensland summers.",
+    "summary": "Weather-ready outdoor kitchens and built-in BBQ areas designed for Queensland living.",
     "body": [
-      "Queensland weather means the backyard is part of the house for most of the year. Our outdoor kitchens are built from marine-grade and UV-stable materials that cope with sun, rain and salt air.",
-      "We can include built-in barbecues, sinks, bar fridges, bin drawers and generous bench space, designed around your alfresco area and how you like to entertain."
+      "Outdoor living is one of the most popular upgrades for Queensland homes, and a well-designed outdoor kitchen adds lifestyle value as well as property appeal. We design around your backyard, the way you cook and entertain, and how exposed the space is to the weather.",
+      "Our outdoor cabinetry is made to handle heat, humidity, rain and sun, with moisture-resistant boards, external-grade finishes, UV-resistant surfaces and durable hardware. Choose anything from a compact built-in BBQ station to a full outdoor entertaining kitchen."
+    ],
+    "features": [
+      {
+        "title": "Built for Queensland conditions",
+        "items": [
+          "Moisture-resistant board options",
+          "High-quality external-grade finishes",
+          "Stainless steel integration options",
+          "UV-resistant surfaces",
+          "Durable hardware and fittings"
+        ]
+      },
+      {
+        "title": "Design options",
+        "items": [
+          "Built-in BBQ kitchens",
+          "Alfresco cooking areas",
+          "Full outdoor entertaining kitchens",
+          "Poolside kitchen cabinetry",
+          "Compact outdoor BBQ stations"
+        ]
+      }
+    ],
+    "styles": [],
+    "faqs": [
+      {
+        "question": "How much does an outdoor kitchen cost?",
+        "answer": "Costs vary with size, materials, appliances and layout. We provide a tailored quote after a free in-home consultation."
+      },
+      {
+        "question": "Can outdoor kitchens withstand Brisbane weather?",
+        "answer": "Yes. We use durable, weather-resistant materials designed for Queensland heat, rain and humidity."
+      },
+      {
+        "question": "Do you design small outdoor kitchens?",
+        "answer": "Yes. We design everything from compact BBQ stations to full outdoor kitchens, depending on your space."
+      }
     ],
     "image": "/images/placeholder/service-outdoor-kitchens.svg",
-    "seoTitle": "Outdoor kitchens and barbecue areas, Logan and Redlands",
-    "seoDescription": "Weather-ready outdoor kitchens with built-in barbecues, sinks and storage, designed and built by A&T Cabinet Makers for Queensland conditions."
+    "seoTitle": "Outdoor kitchens and BBQ areas, Brisbane, Logan and Redlands",
+    "seoDescription": "Weather-ready custom outdoor kitchens and built-in BBQ areas for Queensland homes, made in-house by family-owned A&T Cabinet Makers. Free in-home consultation."
   }
 ]

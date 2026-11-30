@@ -58,6 +58,46 @@ const crumbs = useBreadcrumbs([
       </div>
     </section>
 
+    <section
+      v-if="service.features?.length"
+      class="section section--warm"
+      aria-labelledby="features-title"
+    >
+      <div class="container">
+        <UiSectionHeading
+          id="features-title"
+          eyebrow="What's included"
+          title="Made for your home"
+        />
+        <div class="features">
+          <div v-for="group in service.features" :key="group.title" class="feature">
+            <h3 class="feature__title">{{ group.title }}</h3>
+            <ul class="feature__list">
+              <li v-for="item in group.items" :key="item">{{ item }}</li>
+            </ul>
+          </div>
+        </div>
+        <div v-if="service.styles?.length" class="styles">
+          <h3 class="feature__title">Styles we design</h3>
+          <ul role="list" class="styles__list">
+            <li v-for="s in service.styles" :key="s" class="tag">{{ s }}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="process-title">
+      <div class="container">
+        <UiSectionHeading
+          id="process-title"
+          eyebrow="How it works"
+          title="Our process"
+          intro="One team and one point of contact, from the first visit to the final handle."
+        />
+        <HomeProcessSteps />
+      </div>
+    </section>
+
     <section v-if="related.length" class="section section--warm" aria-labelledby="related-title">
       <div class="container">
         <UiSectionHeading
@@ -68,10 +108,101 @@ const crumbs = useBreadcrumbs([
         <HomeFeaturedProjects :projects="related" />
       </div>
     </section>
+
+    <section v-if="service.faqs?.length" class="section" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <UiSectionHeading id="faq-title" eyebrow="Questions" title="Frequently asked questions" />
+        <UiFaqList :items="service.faqs" />
+      </div>
+    </section>
+
+    <section class="section section--warm section--bordered" aria-labelledby="svc-cta-title">
+      <div class="container svc-cta">
+        <div>
+          <h2 id="svc-cta-title" class="h3">Book your free in-home consultation</h2>
+          <p class="muted">
+            We'll visit, measure up and talk through ideas, with no obligation and no hard sell.
+          </p>
+        </div>
+        <div class="detail__actions">
+          <UiBaseButton :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
+          <UiBaseButton :href="`tel:${site.phoneHref}`" variant="secondary"
+            >Call {{ site.phone }}</UiBaseButton
+          >
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
 <style scoped>
+.features {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.feature {
+  padding: var(--space-3);
+  background: var(--c-surface);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.feature__title {
+  font-size: var(--fs-18);
+  margin-bottom: var(--space-2);
+}
+
+.feature__list {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-3);
+  color: var(--c-ink-muted);
+}
+
+.feature__list li::marker {
+  color: var(--c-accent);
+}
+
+.styles {
+  margin-top: var(--space-5);
+}
+
+.styles__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.faq-wrap {
+  max-width: calc(880px + var(--gutter) * 2);
+}
+
+.svc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.svc-cta h2 {
+  margin-bottom: var(--space-1);
+}
+
+@media (min-width: 768px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+}
+
 .detail {
   display: grid;
   gap: var(--space-5);

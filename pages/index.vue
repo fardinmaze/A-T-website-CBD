@@ -2,12 +2,12 @@
 const { site } = useContent()
 
 useSeoMeta({
-  title: 'Custom kitchens and cabinetry in Logan and Brisbane',
-  ogTitle: 'A&T Cabinet Makers | Custom kitchens and cabinetry in Logan and Brisbane',
+  title: 'Custom kitchens and cabinetry in Brisbane, Logan and Redlands',
+  ogTitle: 'A&T Cabinet Makers | Custom kitchens and cabinetry since 1985',
   description:
-    'A&T Cabinet Makers design, build and install custom kitchens, vanities, laundries and joinery across Logan, Brisbane Southside and the Redlands. Book a free consultation.',
+    'Family-owned cabinet makers since 1985. Custom kitchens, vanities, laundries, built-ins and outdoor kitchens made in our Loganholme workshop. Book a free in-home consultation.',
   ogDescription:
-    'Custom kitchens and cabinetry designed with you and built in our Logan workshop. Servicing Logan, Brisbane Southside and the Redlands.',
+    'Custom kitchens and cabinetry designed with you and built in our Loganholme workshop. Serving Brisbane, Logan and the Redlands since 1985.',
 })
 </script>
 
@@ -21,26 +21,49 @@ useSeoMeta({
           id="services-title"
           eyebrow="What we do"
           title="Cabinetry for every room"
-          intro="From full kitchen renovations to a single built-in wardrobe, everything is made to measure in our workshop."
+          intro="From full kitchen renovations to a single built-in wardrobe, everything is designed for your home and made to measure in our own workshop."
         />
         <HomeServicesGrid />
       </div>
     </section>
 
-    <section class="section" aria-labelledby="projects-title">
+    <section class="section" aria-labelledby="why-title">
+      <div class="container">
+        <UiSectionHeading
+          id="why-title"
+          eyebrow="Why A&T"
+          title="Kitchen renovators who put you first"
+          intro="No high-pressure sales and no cookie-cutter designs. Just honest advice and cabinetry built for the way your family lives."
+        />
+        <HomeWhyChooseUs />
+      </div>
+    </section>
+
+    <section class="section section--warm" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-split">
           <UiSectionHeading
             id="projects-title"
             eyebrow="Recent work"
             title="Featured projects"
-            intro="A few recent kitchens and builds from around Logan, Brisbane Southside and the Redlands."
+            intro="A selection of kitchens and custom cabinetry from around Brisbane, Logan and the Redlands."
           />
           <UiBaseButton to="/projects" variant="secondary" class="section-split__link"
             >View all projects</UiBaseButton
           >
         </div>
         <HomeFeaturedProjects />
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="process-title">
+      <div class="container">
+        <UiSectionHeading
+          id="process-title"
+          eyebrow="How it works"
+          title="From design to completion: one team, one point of contact"
+        />
+        <HomeProcessSteps />
       </div>
     </section>
 
@@ -63,10 +86,11 @@ useSeoMeta({
 
     <section class="section section--warm section--bordered" aria-labelledby="cta-title">
       <div class="container cta">
-        <h2 id="cta-title">Let's talk about your kitchen</h2>
+        <h2 id="cta-title">Ready to start your renovation?</h2>
         <p class="lead">
-          Book a free, no-obligation consultation. We'll visit, measure up and talk through ideas,
-          budget and timing.
+          Trusted by families across Brisbane, Logan and the Redlands for over 40 years. Book a
+          free, no-obligation in-home consultation and we'll visit, measure up and talk through
+          ideas.
         </p>
         <div class="cta__actions">
           <UiBaseButton :to="site.cta.to" size="lg">{{ site.cta.label }}</UiBaseButton>

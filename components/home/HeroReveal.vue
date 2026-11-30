@@ -27,13 +27,16 @@ onUnmounted(() => ctx?.revert())
   <section ref="root" class="hero" aria-labelledby="hero-title">
     <div class="container">
       <div class="hero__text">
-        <p class="eyebrow" data-hero-item>Cabinet makers in {{ site.serviceAreas.join(' · ') }}</p>
+        <p class="eyebrow" data-hero-item>
+          Family owned since {{ site.established }} · Brisbane, Logan &amp; Redlands
+        </p>
         <h1 id="hero-title" class="hero__title" data-hero-item>
           Custom kitchens made for your home
         </h1>
         <p class="lead hero__lead" data-hero-item>
-          Designed with you, built in our Logan workshop and installed by the same small team, so
-          the kitchen you sign off is the kitchen you get.
+          For over 40 years we've designed, manufactured and installed custom kitchens and cabinetry
+          in-house, with one-to-one service and no hard sell. It all starts with a free in-home
+          consultation.
         </p>
         <div class="hero__actions" data-hero-item>
           <UiBaseButton :to="site.cta.to" size="lg">{{ site.cta.label }}</UiBaseButton>

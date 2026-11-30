@@ -39,6 +39,7 @@ useSeoMeta({
             </div>
             <div>
               <dt>Workshop</dt>
+              <!-- Real address from the existing site. -->
               <dd>
                 {{ site.address.street }}, {{ site.address.suburb }} {{ site.address.state }}
                 {{ site.address.postcode }}
@@ -51,7 +52,14 @@ useSeoMeta({
             </div>
             <div>
               <dt>Service areas</dt>
-              <dd>{{ site.serviceAreas.join(', ') }}</dd>
+              <dd>
+                {{ site.serviceAreas.join(', ') }}, including {{ site.suburbs.join(', ') }} and
+                surrounding suburbs.
+              </dd>
+            </div>
+            <div>
+              <dt>Business details</dt>
+              <dd>ABN {{ site.abn }} · {{ site.licence }}</dd>
             </div>
           </dl>
         </aside>
