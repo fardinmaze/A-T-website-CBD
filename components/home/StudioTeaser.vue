@@ -1,177 +1,99 @@
 <script setup>
-// Design Studio teaser, laid out like an editorial "single portrait" moment: a giant title sits
-// behind a tall photo, arrives above it, then slides down behind it as you scroll; the heading,
-// paragraph and link sit underneath.
-const root = ref(null)
-const giant = 'Design Studio'
-let ctx
-let mm
-
-onMounted(() => {
-  const { $gsap: gsap, $ScrollTrigger: ScrollTrigger } = useNuxtApp()
-  if (!gsap || !root.value) return
-  ctx = gsap.context(() => {
-    mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const letters = gsap.utils.shuffle([...root.value.querySelectorAll('.mh__letter')])
-      gsap.set(letters, { opacity: 0 })
-      gsap.set('.mh__foot', { opacity: 0 })
-      const tl = gsap
-        .timeline({ paused: true })
-        .to(letters, { opacity: 1, duration: 0.3, stagger: { each: 0.028 }, ease: 'power1.out' })
-        .from('.mh__photo', { yPercent: 8, opacity: 0, duration: 0.9, ease: 'power3.out' }, '-=.55')
-        .to('.mh__foot', { opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=.35')
-      ScrollTrigger.create({
-        trigger: root.value,
-        start: 'top 55%',
-        onEnter: () => tl.play(),
-        onLeaveBack: () => tl.reverse(),
-      })
-      gsap.fromTo(
-        '.mh__giant',
-        { yPercent: -105 },
-        {
-          yPercent: 18,
-          ease: 'none',
-          scrollTrigger: { trigger: root.value, start: 'top 78%', end: 'bottom 55%', scrub: 0.5 },
-        },
-      )
-      gsap.fromTo(
-        '.mh__photo img',
-        { yPercent: -6 },
-        {
-          yPercent: 6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: root.value,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        },
-      )
-    })
-  }, root.value)
-})
-
-onUnmounted(() => {
-  mm?.revert()
-  ctx?.revert()
-})
+// A&T Cabinet Maker teaser: a text card and a photo card that overlap by 42% of a card's width
+// (the photo card sits on top; the text keeps clear of the overlap). Stacks on small screens.
+const el = ref(null)
+useReveal(el)
 </script>
 
 <template>
-  <div ref="root" class="mh">
-    <div class="mh__stage">
-      <p class="mh__title" aria-hidden="true">
-        <span class="mh__giant t-display"
-          ><span v-for="(ch, i) in giant.toUpperCase().split('')" :key="i" class="mh__letter">{{
-            ch === ' ' ? '' : ch
-          }}</span></span
+  <div ref="el" class="teaser">
+    <div class="teaser__text">
+      <div class="teaser__copy">
+        <p class="eyebrow">A&amp;T Cabinet Maker</p>
+        <h2 class="teaser__title">Try colours and finishes before you book</h2>
+        <p class="muted">
+          Swap cabinet colours, benchtops, splashbacks and handles on a sample island kitchen, then
+          send your favourite combination with your consultation request.
+        </p>
+        <UiBaseButton to="/design-studio" variant="secondary"
+          >Open the A&amp;T Cabinet Maker</UiBaseButton
         >
-      </p>
-      <figure class="mh__photo">
-        <NuxtImg
-          preset="photo"
-          src="/images/photos/kitchen-black-white-island.jpg"
-          alt="Island kitchen with black overheads, a white island and timber stools, the kind of layout you can try in the Design Studio"
-          width="760"
-          height="1140"
-          fit="cover"
-          sizes="xs:240px lg:380px"
-          loading="lazy"
-        />
-      </figure>
+      </div>
     </div>
-
-    <div class="mh__foot">
-      <p class="eyebrow">Design Studio</p>
-      <h2 class="mh__heading">Try colours and finishes before you book</h2>
-      <p class="mh__para t-mono">
-        Swap cabinet colours, benchtops, splashbacks and handles on a sample island kitchen, then
-        send your favourite combination with your consultation request.
-      </p>
-      <UiBaseButton to="/design-studio">Open the Design Studio</UiBaseButton>
+    <div class="teaser__media parallax-frame">
+      <NuxtImg
+        data-speed="auto"
+        preset="photo"
+        src="/images/photos/kitchen-black-white-island.jpg"
+        alt="Island kitchen with black overheads, a white island and timber stools, the kind of layout you can try in the A&T Cabinet Maker"
+        width="1200"
+        height="900"
+        loading="lazy"
+        sizes="xs:100vw lg:760px"
+      />
     </div>
   </div>
 </template>
 
 <style scoped>
-.mh {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(2rem, 5vh, 3.6rem);
-  min-height: 100vh;
-  padding: 12vh var(--gutter) 8vh;
+.teaser {
+  display: grid;
+  gap: var(--space-2);
 }
 
-.mh__stage {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
+.teaser__text {
+  padding: var(--space-4) var(--space-3);
+  background: var(--c-surface);
+  border: var(--border);
+  border-radius: var(--radius);
 }
 
-.mh__title {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  pointer-events: none;
+.teaser__copy {
+  display: grid;
+  gap: var(--space-2);
+  align-content: center;
+  justify-items: start;
 }
 
-.mh__giant {
-  font-size: min(6vw, 92px);
-  line-height: 1;
-  white-space: nowrap;
+.teaser__title {
+  font-size: var(--fs-heading);
 }
 
-.mh__letter {
-  min-width: 0.3em;
-  display: inline-block;
-}
-
-.mh__photo {
-  position: relative;
-  z-index: 2;
-  width: clamp(240px, 23vw, 380px);
-  aspect-ratio: 2 / 3;
+.teaser__media {
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--c-photo);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface-warm);
+  border: var(--border);
 }
 
-.mh__photo img {
+.teaser__media img {
   width: 100%;
-  height: 112%;
-  margin-top: -6%;
+  height: 100%;
   object-fit: cover;
 }
 
-.mh__foot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.1rem;
-  text-align: center;
-}
+/* Two cards of 63.3% width overlap by 42% of a card (0.42 × 63.3% = 26.6% of the row). */
+@media (min-width: 768px) {
+  .teaser {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
 
-.mh__heading {
-  max-width: 22ch;
-}
+  .teaser__text {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 63.3%;
+    padding: var(--space-6) calc(26.6% + var(--space-4)) var(--space-6) var(--space-5);
+  }
 
-.mh__para {
-  max-width: 46ch;
-  color: var(--c-ink-muted);
-}
-
-@media (max-width: 640px) {
-  .mh__giant {
-    font-size: 9vw;
+  .teaser__media {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 63.3%;
+    margin-left: -26.6%;
+    box-shadow: 0 24px 60px rgb(36 36 36 / 0.18);
   }
 }
 </style>

@@ -16,6 +16,11 @@ onMounted(() => {
   if (!ScrollTrigger) return
   ScrollTrigger.sort()
   ScrollTrigger.refresh()
+  // Fonts and lazy images can shift the layout after mount: measure the pins again so
+  // neighbouring sections (services cards, projects strip) never overlap.
+  const remeasure = () => ScrollTrigger.refresh()
+  document.fonts?.ready.then(remeasure)
+  window.addEventListener('load', remeasure, { once: true })
 })
 </script>
 
@@ -41,13 +46,10 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- 03 projects + 04 process share one background that turns cream → charcoal -->
-    <div class="darkzone">
-      <HomeProjectsGallery />
-      <HomeProcessStory />
-    </div>
+    <HomeProjectsGallery />
+    <HomeProcessStory />
 
-    <section class="section rise" aria-labelledby="testimonials-title">
+    <section class="section" aria-labelledby="testimonials-title">
       <div class="container">
         <UiSectionHeading
           id="testimonials-title"
@@ -60,29 +62,10 @@ onMounted(() => {
       </div>
     </section>
 
-    <section aria-label="Design Studio">
-      <HomeStudioTeaser />
+    <section class="section" aria-label="A&T Cabinet Maker">
+      <div class="container">
+        <HomeStudioTeaser />
+      </div>
     </section>
   </div>
 </template>
-
-<style scoped>
-.darkzone {
-  background: var(--c-surface);
-}
-
-.darkzone :deep(.pg) {
-  background: transparent;
-}
-
-/* Rises over the end of the process pin (its cream wipe). JS + motion only: without the pin,
-   a negative margin would overlap the static process list. */
-@media (prefers-reduced-motion: no-preference) {
-  :global(html.js) .rise {
-    position: relative;
-    z-index: 2;
-    margin-top: -100vh;
-    background: var(--c-surface);
-  }
-}
-</style>

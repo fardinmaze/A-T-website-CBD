@@ -1,32 +1,22 @@
 <script setup>
 // Services as full-screen cards that stack (position: sticky). Each card: photo with a
-// counter-parallax as it rises, a top row (counter | title + summary | first feature group),
-// the title revealed letter by letter once the card is in place, and a "Learn more" CTA.
+// counter-parallax as it rises, a top row (counter | title + summary | first feature group)
+// and a "Learn more" CTA. The text is always visible (no reveal animation).
 // The whole card is one link to the service page.
 const { services } = useContent()
 const root = ref(null)
 const pad = (n) => String(n).padStart(2, '0')
-const words = (t) =>
-  t
-    .toUpperCase()
-    .split(' ')
-    .map((w) => w.split(''))
 
 let ctx
 let mm
 
 onMounted(() => {
-  const { $gsap: gsap, $ScrollTrigger: ScrollTrigger } = useNuxtApp()
+  const { $gsap: gsap } = useNuxtApp()
   if (!gsap || !root.value) return
   ctx = gsap.context(() => {
     mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.utils.toArray('.scard').forEach((card) => {
-        const ls = gsap.utils.shuffle([...card.querySelectorAll('.scard__letter')])
-        const metas = card.querySelectorAll('.scard__side, .scard__summary')
-        gsap.set(ls, { opacity: 0 })
-        gsap.set(metas, { opacity: 0 })
-
         // Counter-parallax of the photo while the card rises.
         gsap.fromTo(
           card.querySelector('.scard__img'),
@@ -43,17 +33,6 @@ onMounted(() => {
           y: '9vh',
           ease: 'none',
           scrollTrigger: { trigger: card, start: 'top top', end: '+=90%', scrub: true },
-        })
-
-        const tl = gsap
-          .timeline({ paused: true })
-          .to(ls, { opacity: 1, duration: 0.3, stagger: { each: 0.028 }, ease: 'power1.out' })
-          .to(metas, { opacity: 1, duration: 0.4 }, '-=.2')
-        ScrollTrigger.create({
-          trigger: card,
-          start: 'top 12%',
-          onEnter: () => tl.play(),
-          onLeaveBack: () => tl.reverse(),
         })
       })
     })
@@ -86,15 +65,8 @@ onUnmounted(() => {
         <div class="scard__heading">
           <span class="scard__side t-mono">{{ pad(i + 1) }} / {{ pad(services.length) }}</span>
           <div class="scard__block">
-            <h3 class="scard__title t-display">
-              <span class="visually-hidden">{{ s.title }}</span>
-              <span class="scard__words" aria-hidden="true"
-                ><span v-for="(w, wi) in words(s.title)" :key="wi" class="scard__word"
-                  ><span v-for="(ch, c) in w" :key="c" class="scard__letter">{{ ch }}</span></span
-                ></span
-              >
-            </h3>
-            <p class="scard__summary t-mono">{{ s.summary }}</p>
+            <h3 class="scard__title t-display">{{ s.title }}</h3>
+            <p class="scard__summary">{{ s.summary }}</p>
           </div>
           <span class="scard__side scard__side--end t-mono">{{
             s.features?.[0]?.title || ''
@@ -150,7 +122,7 @@ onUnmounted(() => {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--scrim-full);
+  background: linear-gradient(to bottom, rgb(17 17 17 / 0.72), rgb(17 17 17 / 0.35) 55%, rgb(17 17 17 / 0.5));
 }
 
 .scard__img {
@@ -175,7 +147,7 @@ onUnmounted(() => {
 }
 
 .scard__side {
-  width: 184px;
+  width: 160px;
   flex: none;
 }
 
@@ -191,28 +163,22 @@ onUnmounted(() => {
 }
 
 .scard__title {
-  font-size: var(--fs-display);
+  font-size: clamp(36px, 4vw, 64px);
   white-space: nowrap;
 }
 
-.scard__words {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 0.3em;
-}
-
-.scard__word {
-  display: inline-flex;
-}
-
-.scard__letter {
-  display: inline-block;
-}
-
 .scard__summary {
-  max-width: 52ch;
-  opacity: 0.9;
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.5;
+  color: var(--c-white);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+}
+
+@media (min-width: 881px) {
+  .scard__summary {
+    white-space: nowrap;
+  }
 }
 
 .scard__btn {

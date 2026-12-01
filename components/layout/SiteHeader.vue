@@ -14,6 +14,7 @@ function closeMenu({ restoreFocus = true } = {}) {
 // white text, cream gets ink. Reads the live background colour, so scrubbed colour changes
 // (cream → charcoal) are followed too.
 const onDark = ref(false)
+const solid = ref(false)
 const header = ref(null)
 let raf
 
@@ -45,6 +46,12 @@ function update() {
   cancelAnimationFrame(raf)
   raf = requestAnimationFrame(() => {
     onDark.value = isDarkAt(window.innerWidth / 2, 30)
+    // After the hero (or on any page without one) the bar gets its own background so it never
+    // collides with the content scrolling underneath.
+    const underHero = document
+      .elementsFromPoint(window.innerWidth / 2, 30)
+      .some((el) => el.closest?.('.khero'))
+    solid.value = window.scrollY > 8 && !underHero
   })
 }
 
@@ -63,7 +70,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header ref="header" class="header t-cta" :class="{ 'is-on-dark': onDark }">
+  <header ref="header" class="header t-cta" :class="{ 'is-on-dark': onDark && !solid, 'is-solid': solid }">
     <nav class="header__left" aria-label="Main">
       <ul class="header__nav">
         <li v-for="item in site.nav" :key="item.to">
@@ -128,9 +135,29 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 18px var(--gutter) 0;
+  height: var(--header-height);
+  padding: 0 var(--gutter);
   color: var(--c-ink);
-  transition: color var(--dur-fast);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--dur-fast),
+    background-color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+
+/* After the hero: solid bar, dark content. */
+.header.is-solid {
+  color: var(--c-ink);
+  background: rgb(250 247 242 / 0.96);
+  border-bottom-color: var(--c-stone);
+  box-shadow: 0 6px 24px rgb(36 36 36 / 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.header.is-solid .header__logo img {
+  filter: none;
 }
 
 .header.is-on-dark {

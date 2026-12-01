@@ -293,8 +293,8 @@ function setupScrub(gsap) {
     </div>
 
     <div class="khero__final" :class="{ 'is-visible': showFinalCta }">
-      <UiBaseButton :to="site.cta.to" size="lg">{{ site.cta.label }}</UiBaseButton>
-      <UiBaseButton :to="hero.finalCta.to" variant="secondary" size="lg">{{
+      <UiBaseButton :to="site.cta.to" variant="solid" size="lg">{{ site.cta.label }}</UiBaseButton>
+      <UiBaseButton :to="hero.finalCta.to" variant="solid-light" size="lg">{{
         hero.finalCta.label
       }}</UiBaseButton>
     </div>
@@ -508,16 +508,16 @@ function setupScrub(gsap) {
   outline: var(--focus-ring-dark);
 }
 
-/* ---- Final CTAs (bottom-centre, from 87%) ---- */
+/* ---- Final CTAs (bottom-right, from 87%) ---- */
 .khero__final {
   position: absolute;
-  left: 50%;
+  right: var(--gutter);
   bottom: 4.5vh;
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-2);
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, 10px);
+  transform: translateY(10px);
   transition:
     opacity 300ms var(--ease-out),
     transform 300ms var(--ease-out),
@@ -527,7 +527,7 @@ function setupScrub(gsap) {
 .khero__final.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: translate(-50%, 0);
+  transform: none;
   transition:
     opacity 300ms var(--ease-out),
     transform 300ms var(--ease-out);
@@ -582,8 +582,8 @@ function setupScrub(gsap) {
     right: var(--gutter);
     bottom: 18px;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
+    align-items: stretch;
+    gap: var(--space-1);
     transform: translateY(10px);
   }
 

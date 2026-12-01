@@ -1,11 +1,11 @@
 <script setup>
-// Pinned stage after the hero: over the finished kitchen, a cream panel rises at partial width
+// Pinned stage after the hero: a cream panel rises on a plain charcoal ground (no repeat of the hero frame) at partial width
 // with the tagline in masked lines, widens to full screen, shows the highlights and a CTA, then
 // the panel turns charcoal and the services heading appears.
 //
 // Static layout (no JS / reduced motion): the panel at full width, then the heading block below.
 // The animated layout is switched on from JS with .is-anim.
-const { site, kitchenHero } = useContent()
+const { site } = useContent()
 const root = ref(null)
 const anim = ref(false)
 
@@ -18,8 +18,6 @@ const lines = (() => {
   const mid = Math.ceil(words.length / 2)
   return [a + ',', words.slice(0, mid).join(' '), words.slice(mid).join(' ')]
 })()
-
-const bg = `${kitchenHero.frames.base}${kitchenHero.frames.desktop.folder}/frame-${String(kitchenHero.frames.desktop.count - 1).padStart(3, '0')}.webp`
 
 let ctx
 let mm
@@ -36,7 +34,7 @@ onMounted(() => {
       anim.value = true
       const q = root.value.querySelector('.qs__panel')
       const lineSpans = root.value.querySelectorAll('.qs__lines .mask > span')
-      gsap.set(q, { xPercent: -50, yPercent: 115 })
+      gsap.set(q, { xPercent: -50 })
       gsap.set(lineSpans, { yPercent: 115 })
       gsap.set(['.qs__stats', '.qs__cta', '.qs__next'], { opacity: 0 })
 
@@ -45,13 +43,14 @@ onMounted(() => {
         scrollTrigger: {
           trigger: root.value,
           start: 'top top',
-          end: '+=340%',
+          end: '+=300%',
           pin: true,
           scrub: 0.6,
         },
       })
-      tl.to(q, { yPercent: 0, duration: 3, ease: 'power1.out' })
-        .to(lineSpans, { yPercent: 0, duration: 1.2, stagger: 0.25, ease: 'power3.out' }, '-=1.6')
+      // The panel is already in place (it scrolls up with the section); the pin then reveals the
+      // quote, widens the panel and shows the highlights.
+      tl.to(lineSpans, { yPercent: 0, duration: 1.2, stagger: 0.25, ease: 'power3.out' })
         .to(q, { width: '100vw', height: '100vh', duration: 2.4, ease: 'power1.inOut' })
         .to('.qs__stats', { opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=.8')
         .to('.qs__cta', { opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=.4')
@@ -77,9 +76,8 @@ onUnmounted(() => {
 
 <template>
   <section ref="root" class="qs" :class="{ 'is-anim': anim }" aria-labelledby="services-title">
-    <img class="qs__bg" :src="bg" alt="" width="1920" height="1080" loading="lazy" />
-
     <div class="qs__panel">
+      <div class="qs__content">
       <div class="qs__inner">
         <p class="qs__lines t-heading" aria-hidden="true">
           <span v-for="(l, i) in lines" :key="i" class="mask"
@@ -95,15 +93,13 @@ onUnmounted(() => {
         </p>
       </div>
 
-      <ul class="qs__stats t-mono">
-        <template v-for="(h, i) in site.highlights" :key="h">
-          <li v-if="i" class="qs__sep" aria-hidden="true">+</li>
-          <li class="qs__stat">{{ h }}</li>
-        </template>
+      <ul class="qs__stats">
+        <li v-for="h in site.highlights" :key="h" class="qs__stat">{{ h }}</li>
       </ul>
 
       <div class="qs__cta">
-        <UiBaseButton :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
+        <UiBaseButton :to="site.cta.to" variant="solid" size="lg">{{ site.cta.label }}</UiBaseButton>
+      </div>
       </div>
 
       <!-- Appears once the panel has turned charcoal: the services section heading. -->
@@ -125,23 +121,25 @@ onUnmounted(() => {
   background: var(--c-surface);
 }
 
-.qs__bg {
-  display: none;
-}
-
 /* ---- Static layout ---- */
 .qs__panel {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-8);
   padding: var(--section-pad) var(--gutter);
   text-align: center;
+}
+
+.qs__content {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .qs__inner {
   display: grid;
   justify-items: center;
-  gap: 48px;
+  gap: 20px;
 }
 
 .qs__lines {
@@ -158,17 +156,40 @@ onUnmounted(() => {
   color: var(--c-ink-soft);
 }
 
+/* Highlights as a 3 + 2 grid of bold cells, close under the quote. */
 .qs__stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-1) 2.4vw;
-  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  width: 100%;
+  border-top: 2px solid var(--c-ink);
 }
 
-.qs__sep {
-  opacity: 0.8;
+.qs__stat {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 14px 16px;
+  border-bottom: var(--border);
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: clamp(13px, 1.2vw, 18px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.qs__stat:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.qs__stat:not(:nth-child(3n + 1)):not(:nth-child(4)) {
+  border-left: var(--border);
+}
+
+.qs__stat:nth-child(5) {
+  border-left: var(--border);
 }
 
 .qs__next {
@@ -176,7 +197,7 @@ onUnmounted(() => {
   justify-items: center;
   gap: 12px;
   padding: var(--section-pad) var(--gutter);
-  margin: 0 calc(var(--gutter) * -1) calc(var(--section-pad) * -1);
+  margin: var(--space-8) calc(var(--gutter) * -1) calc(var(--section-pad) * -1);
   width: calc(100% + var(--gutter) * 2);
   background: var(--c-ink);
   color: var(--c-cream);
@@ -189,32 +210,16 @@ onUnmounted(() => {
 
 .qs__sub {
   max-width: 52ch;
+  font-size: var(--fs-16);
+  line-height: 1.6;
 }
 
-/* ---- Animated layout (JS): background frame, rising panel ---- */
+/* ---- Animated layout (JS): rising panel on a charcoal ground ---- */
 .qs.is-anim {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
   background: var(--c-ink);
-}
-
-.qs.is-anim::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--scrim-top);
-  pointer-events: none;
-}
-
-.qs.is-anim .qs__bg {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .qs.is-anim .qs__panel {
@@ -227,24 +232,13 @@ onUnmounted(() => {
   justify-content: center;
   width: 73.6vw;
   height: 74vh;
-  padding: 0;
+  padding: 0 var(--space-4);
   background: var(--c-cream);
   color: var(--c-ink);
 }
 
-.qs.is-anim .qs__stats {
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: 14vh;
-  margin: 0 auto;
-}
-
-.qs.is-anim .qs__cta {
-  position: absolute;
-  left: 50%;
-  bottom: 5.5vh;
-  transform: translateX(-50%);
+.qs.is-anim .qs__content {
+  gap: var(--space-4);
 }
 
 .qs.is-anim .qs__next {
@@ -259,11 +253,26 @@ onUnmounted(() => {
 
 @media (max-width: 768px) {
   .qs.is-anim .qs__panel {
-    width: 88vw;
+    width: 92vw;
   }
-  .qs.is-anim .qs__stats {
-    bottom: 16vh;
-    font-size: var(--fs-11);
+  .qs__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .qs__stat,
+  .qs__stat:nth-child(n + 4) {
+    grid-column: span 1;
+    min-height: 64px;
+    padding: 12px 10px;
+    font-size: var(--fs-13);
+    white-space: normal;
+    border-left: 0;
+  }
+  .qs__stat:nth-child(even) {
+    border-left: var(--border);
+  }
+  .qs__stat:last-child {
+    grid-column: span 2;
+    border-left: 0;
   }
 }
 </style>

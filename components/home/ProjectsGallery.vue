@@ -140,9 +140,9 @@ onUnmounted(() => {
 
 .pg__head {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-4);
+  gap: var(--space-2);
   padding: 50px var(--gutter) 0;
 }
 
@@ -151,11 +151,16 @@ onUnmounted(() => {
 }
 
 .pg__aside {
-  display: grid;
-  justify-items: end;
-  gap: var(--space-1);
-  max-width: 36ch;
-  text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+}
+
+.pg__aside p {
+  max-width: 54ch;
+  font-size: var(--fs-16);
+  line-height: 1.5;
 }
 
 .pg__wrap {
@@ -185,7 +190,7 @@ onUnmounted(() => {
 }
 
 .pg__img {
-  height: clamp(200px, 25.7vw, 370px);
+  height: clamp(200px, min(25.7vw, 42vh), 370px);
   overflow: hidden;
   background: var(--c-photo);
 }
@@ -224,7 +229,7 @@ onUnmounted(() => {
 }
 
 .pg.is-anim .pg__head {
-  padding-top: calc(var(--header-height) + 40px);
+  padding-top: calc(var(--header-height) + 24px);
 }
 
 .pg.is-anim .pg__wrap {
@@ -243,12 +248,9 @@ onUnmounted(() => {
 }
 
 @media (max-width: 768px) {
-  .pg__head {
-    flex-direction: column;
-  }
   .pg__aside {
-    justify-items: start;
-    text-align: left;
+    flex-direction: column;
+    align-items: flex-start;
   }
   .pg.is-anim .pg__aside p {
     display: none;
