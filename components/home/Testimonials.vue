@@ -7,16 +7,16 @@ useReveal(grid, { selector: '.quote' })
 </script>
 
 <template>
-  <ul ref="grid" role="list" class="grid grid--3">
+  <ul ref="grid" class="quotes">
     <li v-for="t in testimonials" :key="t.id">
       <figure class="quote">
         <span v-if="t.placeholder" class="tag">Placeholder</span>
         <blockquote>
-          <p>{{ t.quote }}</p>
+          <p>“ {{ t.quote }} ”</p>
         </blockquote>
-        <figcaption>
-          <strong>{{ t.name }}</strong>
-          <span class="muted">{{ t.suburb }}</span>
+        <figcaption class="t-mono">
+          <span>{{ t.name }}</span>
+          <span>{{ t.suburb }}</span>
         </figcaption>
       </figure>
     </li>
@@ -24,28 +24,37 @@ useReveal(grid, { selector: '.quote' })
 </template>
 
 <style scoped>
-.quote {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  height: 100%;
-  padding: var(--space-4) var(--space-3);
-  background: var(--c-surface);
-  border: var(--border);
-  border-radius: var(--radius);
-}
-
-blockquote {
-  font-size: var(--fs-18);
-  flex: 1;
-}
-
-figcaption {
+.quotes {
   display: grid;
-  font-size: var(--fs-14);
-  padding-top: var(--space-2);
-  border-top: var(--border);
-  width: 100%;
+  gap: var(--space-8) 20px;
+}
+
+@media (min-width: 900px) {
+  .quotes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.quote {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.quote blockquote {
+  font-family: var(--font-display);
+  font-stretch: var(--stretch-ext);
+  font-weight: var(--fw-semibold);
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.12;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.quote figcaption {
+  display: grid;
+  gap: 3px;
+  color: var(--c-ink-soft);
 }
 </style>

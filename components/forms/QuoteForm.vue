@@ -324,106 +324,156 @@ async function onSubmit() {
 </template>
 
 <style scoped>
+/* Underline fields on charcoal (the form always sits in a dark block). */
+.quote-form {
+  color: var(--c-cream);
+}
+
+.quote-form form {
+  display: grid;
+  gap: 1.6rem;
+}
+
 .quote-form__grid {
   display: grid;
-  gap: var(--space-3);
+  gap: 1.6rem;
 }
 
-.field {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.field label {
-  font-weight: var(--fw-semibold);
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: var(--space-1) var(--space-2);
-  background: var(--c-surface-warm);
-  border: var(--border);
-  border-radius: var(--radius-sm);
-  transition: border-color var(--dur-fast) var(--ease);
-}
-
-.field textarea {
-  resize: vertical;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  border-color: var(--c-accent);
-}
-
-.field [aria-invalid='true'] {
-  border-color: var(--c-error);
-}
-
-.field__error {
-  font-size: var(--fs-14);
-  color: var(--c-error);
-  font-weight: var(--fw-semibold);
-}
-
-.field__hint {
-  font-size: var(--fs-14);
-  color: var(--c-ink-muted);
-  margin-top: var(--space-2);
-}
-
-.field .field__hint {
-  margin-top: 0;
-}
-
-.quote-form__summary {
-  margin-bottom: var(--space-4);
-  padding: var(--space-3);
-  border: 1px solid var(--c-error);
-  border-radius: var(--radius);
-  background: var(--c-surface);
-}
-
-.quote-form__summary ul {
-  margin-top: var(--space-1);
-  padding-left: var(--space-3);
-}
-
-.quote-form__summary a {
-  color: var(--c-error);
-}
-
-.quote-form__hp {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.quote-form__actions {
-  margin-top: var(--space-3);
-}
-
-.quote-form__success {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  background: var(--c-accent-soft);
-  border: var(--border);
-  border-radius: var(--radius);
-}
-
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .quote-form__grid {
     grid-template-columns: 1fr 1fr;
   }
   .field--full {
     grid-column: 1 / -1;
   }
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: 0.04em;
+  color: var(--c-on-dark-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.5rem 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  color: var(--c-cream);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--c-line-dark);
+  border-radius: 0;
+  outline: none;
+  transition: border-color var(--dur-fast);
+}
+
+.field select {
+  appearance: none;
+  background-image: none;
+  cursor: pointer;
+}
+
+.field select option {
+  color: var(--c-ink);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-bottom-color: var(--c-cream);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: var(--focus-ring-dark);
+  outline-offset: 2px;
+}
+
+.field [aria-invalid='true'] {
+  border-bottom-color: var(--c-error-on-dark);
+}
+
+.field__error {
+  font-size: var(--fs-12);
+  color: var(--c-error-on-dark);
+}
+
+.field__hint {
+  font-size: var(--fs-11);
+  color: var(--c-on-dark-faint);
+}
+
+.quote-form .muted {
+  color: var(--c-on-dark-faint);
+}
+
+.quote-form__summary {
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--c-error-on-dark);
+  border-bottom: 1px solid var(--c-error-on-dark);
+  color: var(--c-cream);
+}
+
+.quote-form__summary h2 {
+  margin-bottom: var(--space-1);
+  font-family: var(--font-sans);
+  font-stretch: 100%;
+  font-size: var(--fs-12);
+  font-weight: var(--fw-black);
+  line-height: 1.45;
+}
+
+.quote-form__summary a {
+  color: var(--c-error-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quote-form__summary:focus {
+  outline: none;
+}
+
+.quote-form__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.quote-form__actions {
+  justify-self: start;
+}
+
+.quote-form__success {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  border-top: var(--border-dark);
+}
+
+.quote-form__success h2 {
+  font-size: var(--fs-heading);
+}
+
+.quote-form__success p {
+  color: var(--c-on-dark-muted);
 }
 </style>

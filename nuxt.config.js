@@ -43,13 +43,29 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         {
           rel: 'preload',
-          href: '/fonts/inter-latin-400-normal.woff2',
+          href: '/fonts/archivo-latin-wdth-normal.woff2',
+          as: 'font',
+          type: 'font/woff2',
+          crossorigin: '',
+        },
+        {
+          rel: 'preload',
+          href: '/fonts/geist-mono-latin-400-normal.woff2',
           as: 'font',
           type: 'font/woff2',
           crossorigin: '',
         },
       ],
-      meta: [{ name: 'theme-color', content: '#FFFFFF' }],
+      meta: [{ name: 'theme-color', content: '#FAF7F2' }],
+      script: [
+        {
+          // Runs before first paint: decide whether the first-visit loader plays
+          // (components/layout/IntroLoader.vue). No JS = no loader.
+          innerHTML:
+            "try{var d=document.documentElement;d.classList.add('js');if(!sessionStorage.getItem('at-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')}catch(e){}",
+          tagPosition: 'head',
+        },
+      ],
     },
   },
 

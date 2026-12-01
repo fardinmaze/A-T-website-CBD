@@ -23,40 +23,48 @@ useReveal(list, { selector: '.step' })
 <style scoped>
 .steps {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-5) 20px;
+  border-top: var(--border);
   counter-reset: none;
+}
+
+@media (min-width: 640px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(5, 1fr);
+  }
 }
 
 .step {
   display: grid;
-  gap: var(--space-1);
   align-content: start;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--c-accent);
+  gap: var(--space-1);
+  padding-top: var(--space-3);
 }
 
 .step__num {
-  font-size: var(--fs-14);
-  font-weight: var(--fw-semibold);
-  color: var(--c-accent);
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  color: var(--c-ink-soft);
 }
 
-.step__title {
-  font-size: var(--fs-18);
+.step .muted {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
 }
 
-@media (min-width: 768px) {
-  .steps {
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: var(--space-4);
-  }
+.section--blueprint .steps,
+.is-dark .steps {
+  border-top: var(--border-dark);
 }
 
-@media (min-width: 1024px) {
-  .steps {
-    grid-template-columns: repeat(5, 1fr);
-    gap: var(--space-3);
-  }
+.section--blueprint .step__num,
+.is-dark .step__num {
+  color: var(--c-on-dark-muted);
 }
 </style>

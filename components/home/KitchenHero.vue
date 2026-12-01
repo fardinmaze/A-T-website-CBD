@@ -6,12 +6,12 @@
 // README-WEB.md) and must not change: end "+=500%", scrub 0.5, the stage swap points in
 // content/kitchen-hero.json, and the camera moves on .khero__camera below.
 //
-// - Without JS: the poster <img> (frame 0) shows with the headline, intro and CTAs.
+// Layout follows the editorial hero: full-bleed image, stage title centred at the top (counter
+// left, hint right), H1 lockup bottom-left, lead + CTAs bottom-right.
+//
+// - Without JS: the poster <img> (frame 0) with the first stage, lockup, lead and CTAs.
 // - Reduced motion: no pin or scrub; the finished kitchen (last frame), reveal copy and CTAs.
 // - Frames 0–20 load first so the first scene paints at once; the rest load in the background.
-// - Works with ScrollSmoother (pinType "transform" when the smoother is active).
-import { getSmoother } from '~/composables/useSmoothScroll'
-
 const { site, kitchenHero: hero } = useContent()
 
 const root = ref(null)
@@ -31,6 +31,13 @@ const framePath = (set, i) =>
 
 const posterDesktop = framePath(hero.frames.desktop, 0)
 const posterMobile = framePath(hero.frames.mobile, 0)
+
+// H1 split into words of letters (aria-hidden) for the letter reveal; the real text is
+// visually hidden alongside for assistive tech.
+const titleWords = hero.title
+  .toUpperCase()
+  .split(' ')
+  .map((w) => w.split(''))
 
 useHead({
   link: [
@@ -53,34 +60,51 @@ useHead({
 
 let gsapCtx
 let mm
-let rafId
-let unmounted = false
+let onIntroDone
 
 onMounted(() => {
   const { $gsap: gsap } = useNuxtApp()
   if (!gsap || !root.value) return
 
-  // Wait a frame so the layout's ScrollSmoother (set up in the parent's onMounted, which runs
-  // after this one) exists before the pin is created.
-  rafId = requestAnimationFrame(() => {
-    if (unmounted) return
-    gsapCtx = gsap.context(() => {
-      mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => setupScrub(gsap))
-      mm.add('(prefers-reduced-motion: reduce)', () => setupReduced())
-    }, root.value)
-  })
+  // Created synchronously: sibling sections mount after this one, so their triggers are
+  // measured with this pin's spacer in place.
+  gsapCtx = gsap.context(() => {
+    mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      setupEntrance(gsap)
+      return setupScrub(gsap)
+    })
+    mm.add('(prefers-reduced-motion: reduce)', () => setupReduced())
+  }, root.value)
 })
 
 onUnmounted(() => {
-  unmounted = true
-  cancelAnimationFrame(rafId)
+  if (onIntroDone) window.removeEventListener('intro:done', onIntroDone)
   mm?.revert()
   gsapCtx?.revert()
 })
 
 function frameSet() {
   return window.matchMedia('(max-width: 768px)').matches ? hero.frames.mobile : hero.frames.desktop
+}
+
+// Lockup entrance: kicker slides up, then the letters one by one. Waits for the intro loader.
+function setupEntrance(gsap) {
+  const kicker = root.value.querySelector('.khero__kicker > span')
+  const letters = root.value.querySelectorAll('.khero__letter')
+  gsap.set(kicker, { yPercent: 110 })
+  gsap.set(letters, { yPercent: 110 })
+  const play = () =>
+    gsap
+      .timeline()
+      .to(kicker, { yPercent: 0, duration: 0.5, ease: 'power3.out' })
+      .to(letters, { yPercent: 0, duration: 0.55, ease: 'power3.out', stagger: 0.02 }, '-=.3')
+  if (document.documentElement.classList.contains('intro')) {
+    onIntroDone = () => play()
+    window.addEventListener('intro:done', onIntroDone, { once: true })
+  } else {
+    play()
+  }
 }
 
 function setupReduced() {
@@ -97,7 +121,6 @@ function setupReduced() {
 }
 
 function setupScrub(gsap) {
-  const { $ScrollTrigger: ScrollTrigger } = useNuxtApp()
   const set = frameSet()
   const total = set.count
   const el = canvas.value
@@ -147,15 +170,12 @@ function setupScrub(gsap) {
     if (showFinalCta.value !== cta) showFinalCta.value = cta
   }
 
-  const smoothing = !!getSmoother()
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: root.value,
-      // Pin where the hero meets the fixed header, so none of it slides underneath.
-      start: () => `top ${document.querySelector('.header')?.offsetHeight || 0}px`,
+      start: 'top top',
       end: '+=500%',
       pin: true,
-      pinType: smoothing ? 'transform' : 'fixed',
       scrub: 0.5,
       anticipatePin: 1,
       onUpdate: (self) => {
@@ -186,8 +206,6 @@ function setupScrub(gsap) {
     .to(cam, { scale: 1, xPercent: 0, yPercent: 0, duration: 0.08, ease: 'none' }, 0.86) // reveal
     .to(cam, { scale: 1, xPercent: 0, yPercent: 0, duration: 0.06, ease: 'none' }, 0.94) // hold end
 
-  ScrollTrigger.refresh()
-
   return () => {
     killed = true
     canvasReady.value = false
@@ -201,10 +219,11 @@ function setupScrub(gsap) {
   <section
     ref="root"
     class="khero"
+    data-theme="dark"
     :class="{ 'is-reduced': reducedMotion, 'is-intro': stageIndex === 0 }"
     aria-labelledby="hero-title"
   >
-    <div class="khero__stage-media">
+    <div class="khero__media">
       <div ref="camera" class="khero__camera">
         <picture>
           <source media="(max-width: 768px)" :srcset="posterMobile" width="1280" height="720" />
@@ -228,65 +247,95 @@ function setupScrub(gsap) {
       </div>
     </div>
 
-    <div class="container khero__layout">
-      <div class="khero__intro">
-        <p class="eyebrow">{{ hero.eyebrow }}</p>
-        <h1 id="hero-title" class="khero__title">{{ hero.title }}</h1>
-        <p class="khero__lead">{{ hero.lead }}</p>
-        <div class="khero__actions">
-          <UiBaseButton :to="site.cta.to" size="lg">{{ site.cta.label }}</UiBaseButton>
-          <UiBaseButton to="/projects" variant="secondary" size="lg">See our projects</UiBaseButton>
+    <!-- Stage title, centred at the top like the collection cards: counter | title | hint -->
+    <div class="khero__stages">
+      <article
+        v-for="(s, i) in hero.stages"
+        :key="s.id"
+        class="khero__stage"
+        :class="{ 'is-active': s.id === stage }"
+        :aria-hidden="s.id === stage ? undefined : 'true'"
+      >
+        <span class="khero__side t-mono">{{ pad(i + 1) }} / {{ pad(hero.stages.length) }}</span>
+        <div class="khero__block">
+          <p class="khero__type t-mono">{{ s.kicker }}</p>
+          <h2 class="khero__stage-title">{{ s.title }}</h2>
+          <p class="khero__body t-mono">{{ s.body }}</p>
         </div>
-        <p class="khero__hint" aria-hidden="true">{{ hero.scrollHint }} ↓</p>
+        <span class="khero__side khero__side--end t-mono" aria-hidden="true">{{
+          i === hero.stages.length - 1 ? '' : hero.scrollHint + ' ↓'
+        }}</span>
+      </article>
+    </div>
+
+    <!-- Lockup bottom-left: kicker + H1 -->
+    <div class="khero__lockup">
+      <p class="khero__kicker t-cta">
+        <span>{{ hero.eyebrow }}</span>
+      </p>
+      <h1 id="hero-title" class="khero__title">
+        <span class="visually-hidden">{{ hero.title }}</span>
+        <span class="khero__words" aria-hidden="true">
+          <span v-for="(word, w) in titleWords" :key="w" class="khero__word"
+            ><span v-for="(ch, c) in word" :key="c" class="khero__letter">{{ ch }}</span></span
+          >
+        </span>
+      </h1>
+    </div>
+
+    <!-- Lead + CTAs bottom-right (first stage), final CTAs bottom-centre (reveal) -->
+    <div class="khero__aside">
+      <p class="khero__lead t-mono">{{ hero.lead }}</p>
+      <div class="khero__actions">
+        <UiBaseButton :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
+        <UiBaseButton to="/projects" variant="secondary">See our projects</UiBaseButton>
       </div>
+    </div>
 
-      <div class="khero__panels">
-        <article
-          v-for="(s, i) in hero.stages"
-          :key="s.id"
-          class="khero__panel"
-          :class="{ 'is-active': s.id === stage }"
-          :aria-hidden="s.id === stage ? undefined : 'true'"
-        >
-          <p class="khero__kicker">
-            <span class="khero__count">{{ pad(i + 1) }} / {{ pad(hero.stages.length) }}</span>
-            {{ s.kicker }}
-          </p>
-          <h2 class="khero__panel-title">{{ s.title }}</h2>
-          <p class="khero__panel-body">{{ s.body }}</p>
-        </article>
-
-        <div class="khero__final" :class="{ 'is-visible': showFinalCta }">
-          <UiBaseButton :to="site.cta.to" size="lg">{{ site.cta.label }}</UiBaseButton>
-          <UiBaseButton :to="hero.finalCta.to" variant="secondary" size="lg">{{
-            hero.finalCta.label
-          }}</UiBaseButton>
-        </div>
-      </div>
-
-      <ol class="khero__progress" aria-hidden="true">
-        <li v-for="(s, i) in hero.stages" :key="s.id" :class="{ 'is-done': i <= stageIndex }"></li>
-      </ol>
+    <div class="khero__final" :class="{ 'is-visible': showFinalCta }">
+      <UiBaseButton :to="site.cta.to" size="lg">{{ site.cta.label }}</UiBaseButton>
+      <UiBaseButton :to="hero.finalCta.to" variant="secondary" size="lg">{{
+        hero.finalCta.label
+      }}</UiBaseButton>
     </div>
   </section>
 </template>
 
 <style scoped>
-/* Full-bleed and one viewport tall (below the fixed header), so pinning causes no shift. */
 .khero {
   position: relative;
   isolation: isolate;
-  height: calc(100svh - var(--header-height));
+  height: 100vh;
+  height: 100svh;
   min-height: 520px;
   overflow: hidden;
-  background: var(--c-surface);
+  background: var(--c-photo);
+  color: var(--c-white);
 }
 
-.khero__stage-media {
+.khero__media {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
+}
+
+/* Scrims so white type reads over a bright kitchen. */
+.khero__media::before,
+.khero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.khero__media::before {
+  background: var(--scrim-top);
+}
+
+.khero__media::after {
+  background: var(--scrim-bottom);
 }
 
 .khero__camera {
@@ -304,7 +353,6 @@ function setupScrub(gsap) {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  display: block;
 }
 
 .khero__canvas {
@@ -315,257 +363,236 @@ function setupScrub(gsap) {
   opacity: 1;
 }
 
-.khero__layout {
-  position: relative;
-  height: 100%;
+/* ---- Stage title (top) ---- */
+.khero__stages {
+  position: absolute;
+  inset: 8.5vh 0 auto;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  padding-block: var(--space-4);
+  padding: 0 var(--gutter);
 }
 
-/* Readable cards over the photo: translucent white, 1 px border, no shadow. */
-.khero__intro,
-.khero__panel {
-  background: var(--c-header);
-  border: var(--border);
-  border-radius: var(--radius);
-  backdrop-filter: blur(6px);
-}
-
-.khero__intro {
-  /* Shares a cell with the stage panels: intro at the top, panels at the bottom. */
+.khero__stage {
   grid-area: 1 / 1;
-  align-self: start;
-  display: grid;
-  gap: var(--space-2);
-  max-width: 560px;
-  padding: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.3vw;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
   transition:
-    opacity 300ms var(--ease),
-    transform 300ms var(--ease);
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    visibility 0s linear 300ms;
 }
 
-/* Once the build starts, the intro steps aside (it stays in the DOM for SEO and screen readers). */
-.khero:not(.is-intro) .khero__intro {
+.khero__stage.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+
+.khero__side {
+  width: 184px;
+  flex: none;
+}
+
+.khero__side--end {
+  text-align: right;
+}
+
+.khero__block {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.khero__stage-title {
+  font-size: var(--fs-heading);
+  white-space: nowrap;
+}
+
+.khero__body {
+  max-width: 46ch;
+  opacity: 0.85;
+}
+
+/* ---- Lockup (bottom-left) ---- */
+.khero__lockup {
+  position: absolute;
+  left: 10px;
+  bottom: 0;
+  max-width: min(980px, calc(100% - 20px));
+}
+
+.khero__kicker {
+  margin: 0 0 0.3em 8px;
+  overflow: hidden;
+  font-size: clamp(9px, 0.83vw, 12px);
+  letter-spacing: 0.02em;
+}
+
+.khero__kicker > span {
+  display: inline-block;
+}
+
+.khero__title {
+  padding-left: 8px;
+  font-family: var(--font-display);
+  font-stretch: var(--stretch-ext);
+  font-weight: var(--fw-semibold);
+  font-size: clamp(20px, 3vw, 48px);
+  line-height: 0.86;
+  letter-spacing: 0;
+}
+
+.khero__words {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.32em;
+}
+
+.khero__word {
+  display: inline-flex;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.khero__letter {
+  display: inline-block;
+}
+
+/* ---- Lead + CTAs (bottom-right) ---- */
+.khero__aside {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 18px;
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+  max-width: 34ch;
+  text-align: right;
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+
+.khero:not(.is-intro) .khero__aside {
   opacity: 0;
-  transform: translateY(-12px);
+  transform: translateY(10px);
   pointer-events: none;
 }
 
-.khero.is-reduced .khero__intro {
+.khero.is-reduced .khero__aside {
   opacity: 1;
   transform: none;
   pointer-events: auto;
 }
 
-.khero__title {
-  font-size: clamp(var(--fs-32), 4.4vw, var(--fs-48));
-  line-height: var(--lh-heading);
-}
-
 .khero__lead {
-  color: var(--c-ink-muted);
-  font-size: var(--fs-18);
+  opacity: 0.9;
 }
 
 .khero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-1);
+  justify-content: flex-end;
+  gap: 0 var(--space-4);
 }
 
-.khero__hint {
-  font-family: var(--font-mono);
-  font-size: var(--fs-14);
-  color: var(--c-blueprint);
-  letter-spacing: 0.04em;
+.khero :deep(:focus-visible) {
+  outline: var(--focus-ring-dark);
 }
 
-.khero.is-reduced .khero__hint {
-  display: none;
-}
-
-.khero__panels {
-  grid-area: 1 / 1;
-  align-self: end;
-  display: grid;
-  grid-template-columns: minmax(0, 420px) 1fr;
-  align-items: end;
-  gap: var(--space-2);
-}
-
-/* All stage panels share one grid cell and cross-fade. */
-.khero__panel {
-  grid-area: 1 / 1;
-  padding: var(--space-3);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  transition:
-    opacity 250ms var(--ease),
-    transform 250ms var(--ease),
-    visibility 0s linear 250ms;
-}
-
-.khero__panel.is-active {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition:
-    opacity 250ms var(--ease),
-    transform 250ms var(--ease);
-}
-
-.khero__kicker {
-  display: flex;
-  gap: var(--space-1);
-  align-items: baseline;
-  font-size: var(--fs-14);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--c-accent);
-}
-
-.khero__count {
-  font-family: var(--font-mono);
-  color: var(--c-blueprint);
-  letter-spacing: 0;
-}
-
-.khero__panel-title {
-  font-size: var(--fs-24);
-  margin-block: var(--space-half) var(--space-1);
-}
-
-.khero__panel-body {
-  color: var(--c-ink-muted);
-}
-
+/* ---- Final CTAs (bottom-centre, from 87%) ---- */
 .khero__final {
-  grid-area: 1 / 2;
-  justify-self: end;
+  position: absolute;
+  left: 50%;
+  bottom: 4.5vh;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-4);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
+  transform: translate(-50%, 10px);
   transition:
-    opacity 250ms var(--ease),
-    transform 250ms var(--ease),
-    visibility 0s linear 250ms;
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    visibility 0s linear 300ms;
 }
 
 .khero__final.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: none;
+  transform: translate(-50%, 0);
   transition:
-    opacity 250ms var(--ease),
-    transform 250ms var(--ease);
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
 }
 
-/* Stage progress: eight ticks along the bottom. */
-.khero__progress {
-  grid-row: 2;
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: var(--space-half);
-  margin-top: var(--space-2);
-  padding: 0;
-  list-style: none;
+/* Reduced motion: final frame; lead/CTAs on the right, the reveal CTAs centred. */
+.khero.is-reduced .khero__final {
+  display: none;
 }
 
-.khero__progress li {
-  height: 3px;
-  border-radius: 2px;
-  background: var(--c-stone);
-  transition: background-color 250ms var(--ease);
+@media (max-width: 880px) {
+  .khero__side {
+    display: none;
+  }
+  .khero__stages {
+    top: calc(var(--header-height) + 5vh);
+  }
+  .khero__stage-title {
+    white-space: normal;
+  }
 }
 
-.khero__progress li.is-done {
-  background: var(--c-accent);
-}
-
-/* Small screens: the intro card covers the measure stage, so its panel stays hidden. */
 @media (max-width: 768px) {
   .khero__poster,
   .khero__canvas {
     object-position: 62% center;
   }
 
-  .khero__layout {
-    padding-block: var(--space-2);
+  .khero__body {
+    font-size: var(--fs-11);
   }
 
-  .khero__intro {
-    padding: var(--space-3);
-    gap: var(--space-1);
+  /* Lockup sits above a stacked lead + CTAs. */
+  .khero__lockup {
+    bottom: calc(18px + 8.5rem);
   }
 
-  .khero__lead {
-    font-size: var(--fs-16);
+  .khero__aside {
+    left: var(--gutter);
+    right: var(--gutter);
+    max-width: none;
+    justify-items: start;
+    text-align: left;
   }
 
-  .khero.is-intro .khero__panel {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  .khero__panel {
-    padding: var(--space-2);
-  }
-
-  .khero__panel-title {
-    font-size: var(--fs-18);
-  }
-
-  .khero__panel-body {
-    font-size: var(--fs-14);
-  }
-
-  /* One column: CTAs sit above the reveal panel. */
-  .khero__panels {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .khero__panel {
-    grid-area: 2 / 1;
+  .khero__actions {
+    justify-content: flex-start;
   }
 
   .khero__final {
-    grid-area: 1 / 1;
-    justify-self: stretch;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    transform: translateY(10px);
   }
-}
 
-@media (max-width: 479px) {
-  .khero__actions > *,
-  .khero__final > * {
-    flex: 1 1 100%;
+  .khero__final.is-visible {
+    transform: none;
   }
-}
 
-/* Reduced motion: no pin, so the panels sit in normal flow under the intro. */
-.khero.is-reduced {
-  height: auto;
-  min-height: calc(100svh - var(--header-height));
-}
-
-.khero.is-reduced .khero__layout {
-  grid-template-rows: auto auto;
-  align-content: space-between;
-  gap: var(--space-3);
-  min-height: calc(100svh - var(--header-height));
-}
-
-.khero.is-reduced .khero__panels {
-  grid-area: 2 / 1;
-}
-
-.khero.is-reduced .khero__progress {
-  display: none;
+  .khero:not(.is-intro) .khero__lockup {
+    bottom: calc(18px + 7rem);
+  }
 }
 </style>

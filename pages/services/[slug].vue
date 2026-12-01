@@ -25,39 +25,28 @@ const crumbs = useBreadcrumbs([
 
 <template>
   <div>
-    <header class="page-header">
-      <div class="container">
-        <UiBreadcrumb :items="crumbs" />
-        <h1>{{ service.title }}</h1>
-        <p class="lead">{{ service.summary }}</p>
-      </div>
-    </header>
+    <UiDetailHero
+      :image="service.image"
+      :image-alt="service.imageAlt"
+      :title="service.title"
+      :crumbs="crumbs"
+      side-left="Service"
+      :side-right="site.serviceAreas.join(' · ')"
+      :lead="service.summary"
+    >
+      <template #actions>
+        <UiBaseButton :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
+        <UiBaseButton :href="`tel:${site.phoneHref}`" variant="secondary"
+          >Call {{ site.phone }}</UiBaseButton
+        >
+      </template>
+    </UiDetailHero>
 
     <section class="section" aria-label="About this service">
-      <div class="container detail">
-        <div class="bp-corners detail__frame">
-          <div class="detail__media parallax-frame">
-            <NuxtImg
-              data-speed="auto"
-              preset="photo"
-              :src="service.image"
-              :alt="service.imageAlt"
-              width="1200"
-              height="900"
-              sizes="xs:100vw lg:600px"
-            />
-          </div>
-        </div>
-        <div class="detail__body">
-          <div class="prose">
-            <p v-for="(p, i) in service.body" :key="i">{{ p }}</p>
-          </div>
-          <div class="detail__actions">
-            <UiBaseButton :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
-            <UiBaseButton :href="`tel:${site.phoneHref}`" variant="secondary"
-              >Call {{ site.phone }}</UiBaseButton
-            >
-          </div>
+      <div class="container recit">
+        <p class="recit__label t-mono">Overview</p>
+        <div class="prose recit__body">
+          <p v-for="(p, i) in service.body" :key="i">{{ p }}</p>
         </div>
       </div>
     </section>
@@ -76,14 +65,14 @@ const crumbs = useBreadcrumbs([
         <div class="features">
           <div v-for="group in service.features" :key="group.title" class="feature">
             <h3 class="feature__title">{{ group.title }}</h3>
-            <ul class="feature__list">
+            <ul class="feature__list t-mono">
               <li v-for="item in group.items" :key="item">{{ item }}</li>
             </ul>
           </div>
         </div>
         <div v-if="service.styles?.length" class="styles">
           <h3 class="feature__title">Styles we design</h3>
-          <ul role="list" class="styles__list">
+          <ul class="styles__list">
             <li v-for="s in service.styles" :key="s" class="tag">{{ s }}</li>
           </ul>
         </div>
@@ -114,21 +103,23 @@ const crumbs = useBreadcrumbs([
     </section>
 
     <section v-if="service.faqs?.length" class="section" aria-labelledby="faq-title">
-      <div class="container faq-wrap">
-        <UiSectionHeading id="faq-title" eyebrow="Questions" title="Frequently asked questions" />
-        <UiFaqList :items="service.faqs" />
+      <div class="container recit">
+        <div class="recit__label">
+          <UiSectionHeading id="faq-title" eyebrow="Questions" title="Frequently asked questions" />
+        </div>
+        <UiFaqList :items="service.faqs" class="recit__body" />
       </div>
     </section>
 
     <section class="section section--blueprint" aria-labelledby="svc-cta-title">
       <div class="container svc-cta">
         <div>
-          <h2 id="svc-cta-title" class="h3">Book your free in-home consultation</h2>
+          <h2 id="svc-cta-title">Book your free in-home consultation</h2>
           <p class="muted">
             We'll visit, measure up and talk through ideas, with no obligation and no hard sell.
           </p>
         </div>
-        <div class="detail__actions">
+        <div class="svc-cta__actions">
           <UiBaseButton variant="inverse" :to="site.cta.to">{{ site.cta.label }}</UiBaseButton>
           <UiBaseButton :href="`tel:${site.phoneHref}`" variant="inverse-outline"
             >Call {{ site.phone }}</UiBaseButton
@@ -140,36 +131,62 @@ const crumbs = useBreadcrumbs([
 </template>
 
 <style scoped>
+/* Narrative layout: narrow label column, reading column. */
+.recit {
+  display: grid;
+  gap: var(--space-3) 2rem;
+}
+
+@media (min-width: 900px) {
+  .recit {
+    grid-template-columns: 13rem 1fr;
+  }
+  .recit__body {
+    max-width: 68ch;
+  }
+}
+
+.recit__label {
+  color: var(--c-ink-soft);
+}
+
+.recit__label :deep(.section-heading) {
+  margin-bottom: 0;
+}
+
 .features {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-5) 20px;
+  border-top: var(--border);
+}
+
+@media (min-width: 768px) {
+  .features {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
 }
 
 .feature {
-  padding: var(--space-3);
-  background: var(--c-surface);
-  border: var(--border);
-  border-radius: var(--radius);
+  padding-top: var(--space-3);
 }
 
 .feature__title {
-  font-size: var(--fs-18);
   margin-bottom: var(--space-2);
 }
 
 .feature__list {
   display: grid;
-  gap: var(--space-1);
-  padding-left: var(--space-3);
+  gap: 0.4em;
   color: var(--c-ink-muted);
 }
 
-.feature__list li::marker {
-  color: var(--c-accent);
+.feature__list li::before {
+  content: '+ ';
+  color: var(--c-ink-soft);
 }
 
 .styles {
-  margin-top: var(--space-5);
+  margin-top: var(--space-8);
 }
 
 .styles__list {
@@ -178,65 +195,22 @@ const crumbs = useBreadcrumbs([
   gap: var(--space-1);
 }
 
-.faq-wrap {
-  max-width: calc(880px + var(--gutter) * 2);
-}
-
 .svc-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.svc-cta h2 {
-  margin-bottom: var(--space-1);
-}
-
-@media (min-width: 768px) {
-  .features {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .features {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-4);
-  }
-}
-
-.detail {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
+  justify-items: center;
+  text-align: center;
 }
 
-.detail__media {
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border: var(--border);
-  border-radius: var(--radius);
+.svc-cta .muted {
+  margin-top: var(--space-2);
+  font-size: var(--fs-13);
 }
 
-.detail__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.detail__actions {
+.svc-cta__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-}
-
-@media (min-width: 1024px) {
-  .detail {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
-    align-items: start;
-  }
+  justify-content: center;
+  gap: 0 var(--space-5);
 }
 </style>

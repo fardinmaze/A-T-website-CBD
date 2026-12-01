@@ -31,74 +31,43 @@ useHead({
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(localBusiness) }],
 })
 
-useSmoothScroll()
+useFooterCurtain()
 </script>
 
 <template>
   <div class="site">
-    <!-- Fixed layers live outside the smooth-scroll wrapper. -->
-    <div class="page-bg" aria-hidden="true"></div>
-    <div class="blueprint-grid" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
-    <LayoutScrollProgress />
+    <LayoutIntroLoader />
     <LayoutSiteHeader />
 
-    <div id="smooth-wrapper">
-      <div id="smooth-content">
-        <main id="main" tabindex="-1">
-          <slot />
-        </main>
-        <LayoutSiteFooter />
-      </div>
-    </div>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <LayoutSiteFooter />
   </div>
 </template>
 
 <style scoped>
-#smooth-content {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  /* The header is fixed, so content starts below it. */
-  padding-top: var(--header-height);
-}
-
 main {
-  flex: 1;
+  position: relative;
+  z-index: 1;
+  display: block;
+  background: var(--c-surface);
 }
 
 main:focus {
   outline: none;
 }
 
-/* Soft blue/teal wash, fixed behind everything. */
-.page-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background: var(--grad-page);
+/* Curtain reveal: the page slides up off a fixed footer (only when the footer fits the screen;
+   see composables/useFooterCurtain.js). */
+:global(html.has-curtain) main {
+  margin-bottom: var(--footer-h, 100vh);
 }
 
-/* Blueprint drafting grid over the wash. It fades towards the edges like a drawing sheet,
-   and the page glides over it. */
-.blueprint-grid {
+:global(html.has-curtain) #site-footer {
   position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  -webkit-mask-image: var(--mask-sheet);
-  mask-image: var(--mask-sheet);
-  background-image:
-    linear-gradient(var(--c-grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--c-grid-major) 1px, transparent 1px),
-    linear-gradient(var(--c-grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--c-grid-minor) 1px, transparent 1px);
-  background-size:
-    var(--grid-major) var(--grid-major),
-    var(--grid-major) var(--grid-major),
-    var(--grid-minor) var(--grid-minor),
-    var(--grid-minor) var(--grid-minor);
-  background-position: center top;
+  inset: auto 0 0;
+  z-index: 0;
 }
 </style>

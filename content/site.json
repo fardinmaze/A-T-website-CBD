@@ -18,7 +18,12 @@
   "abn": "82 010 560 433",
   "licence": "QBSA Lic. 061 786",
   "licenceNote": "TODO: confirm current QBCC licence number with client (QBSA became QBCC in 2013).",
-  "serviceAreas": ["Brisbane Southside", "Brisbane Northside", "Logan", "Redlands"],
+  "serviceAreas": [
+    "Brisbane Southside",
+    "Brisbane Northside",
+    "Logan",
+    "Redlands"
+  ],
   "suburbs": [
     "Loganholme",
     "Springwood",
@@ -43,22 +48,52 @@
     "Thornlands"
   ],
   "social": [
-    { "label": "Facebook", "href": "https://facebook.com/atcabinetmakers" },
-    { "label": "Instagram", "href": "https://instagram.com/kitchens_atcabinetmakers/" },
+    {
+      "label": "Facebook",
+      "href": "https://facebook.com/atcabinetmakers"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://instagram.com/kitchens_atcabinetmakers/"
+    },
     {
       "label": "Houzz",
       "href": "https://www.houzz.com.au/professionals/joinery-and-cabinet-makers/a-and-t-cabinet-makers-pfvwau-pf~345531925"
     }
   ],
-  "suppliers": ["Polytec", "Allegra", "LI Surfaces", "YDL Stone", "Momo Handles"],
-  "nav": [
-    { "label": "Services", "to": "/services" },
-    { "label": "Projects", "to": "/projects" },
-    { "label": "Design Studio", "to": "/design-studio" },
-    { "label": "About", "to": "/about" },
-    { "label": "Contact", "to": "/contact" }
+  "suppliers": [
+    "Polytec",
+    "Allegra",
+    "LI Surfaces",
+    "YDL Stone",
+    "Momo Handles"
   ],
-  "cta": { "label": "Book a consultation", "to": "/contact" },
+  "nav": [
+    {
+      "label": "Services",
+      "to": "/services"
+    },
+    {
+      "label": "Projects",
+      "to": "/projects"
+    },
+    {
+      "label": "Design Studio",
+      "to": "/design-studio"
+    },
+    {
+      "label": "About",
+      "to": "/about"
+    },
+    {
+      "label": "Contact",
+      "to": "/contact"
+    }
+  ],
+  "cta": {
+    "label": "Book a consultation",
+    "to": "/contact"
+  },
   "highlights": [
     "Free in-home consultation",
     "Over 40 years of experience",
@@ -132,5 +167,9 @@
         "image": "/images/placeholder/team-3.svg"
       }
     ]
+  },
+  "footerCta": {
+    "title": "Ready to start your renovation?",
+    "lead": "Trusted by families across Brisbane, Logan and the Redlands for over 40 years. Book a free, no-obligation in-home consultation and we'll visit, measure up and talk through ideas."
   }
 }

@@ -28,87 +28,68 @@ defineProps({
         :width="imageWidth"
         :height="imageHeight"
         loading="lazy"
-        sizes="xs:100vw md:50vw lg:400px"
+        sizes="xs:100vw md:50vw lg:480px"
       />
     </div>
-    <div class="card__body">
-      <ul v-if="meta.length" class="card__meta" role="list">
-        <li v-for="m in meta" :key="m" class="tag">{{ m }}</li>
-      </ul>
+    <div class="card__cap">
       <component :is="`h${headingLevel}`" class="card__title">
         <NuxtLink :to="to" class="card__link">{{ title }}</NuxtLink>
       </component>
-      <p v-if="summary" class="card__summary">{{ summary }}</p>
-      <p v-if="cta" class="card__cta" aria-hidden="true">{{ cta }} &rarr;</p>
+      <p v-if="meta.length" class="card__meta t-mono">
+        <template v-for="(m, i) in meta" :key="m"
+          ><span v-if="i" aria-hidden="true"> · </span><span>{{ m }}</span></template
+        >
+        <span aria-hidden="true"> +</span>
+      </p>
     </div>
+    <p v-if="summary" class="card__summary t-mono">{{ summary }}</p>
+    <p v-if="cta" class="card__cta t-cta" aria-hidden="true">
+      <span class="roll"
+        ><span class="roll__in"
+          ><span>+ {{ cta }} +</span><span>+ {{ cta }} +</span></span
+        ></span
+      >
+    </p>
   </article>
 </template>
 
 <style scoped>
 .card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: var(--c-surface);
-  border: var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: border-color var(--dur-fast) var(--ease);
-}
-
-.card:hover,
-.card:focus-within {
-  border-color: var(--c-accent);
-}
-
-.card__media {
-  background: var(--c-surface-warm);
-  border-bottom: var(--border);
+  display: grid;
+  align-content: start;
+  gap: 10px;
 }
 
 .card__media {
   overflow: hidden;
+  background: var(--c-photo);
 }
 
 .card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 700ms var(--ease);
+  transition: transform var(--dur-zoom) var(--ease-out);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .card:hover .card__media img,
-  .card:focus-within .card__media img {
-    transform: scale(1.04);
-  }
+.card:hover .card__media img,
+.card:focus-within .card__media img {
+  transform: scale(1.05);
 }
 
-.card__body {
+.card__cap {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  flex: 1;
-}
-
-.card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  margin-bottom: var(--space-1);
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
 }
 
 .card__title {
-  font-size: var(--fs-24);
+  font-size: var(--fs-12);
 }
 
-.card__link {
-  color: var(--c-ink);
-  text-decoration: none;
-}
-
+/* The whole card is clickable through the title link. */
 .card__link::after {
   content: '';
   position: absolute;
@@ -119,19 +100,23 @@ defineProps({
   outline: none;
 }
 
-.card:has(.card__link:focus-visible) {
+.card:focus-within {
   outline: var(--focus-ring);
-  outline-offset: var(--focus-offset);
+  outline-offset: 6px;
+}
+
+.card__meta {
+  flex: none;
+  color: var(--c-ink-soft);
+  white-space: nowrap;
 }
 
 .card__summary {
+  max-width: 52ch;
   color: var(--c-ink-muted);
 }
 
-.card__cta {
-  margin-top: auto;
-  padding-top: var(--space-2);
-  font-weight: var(--fw-semibold);
-  color: var(--c-accent);
+.card:hover .card__cta .roll__in {
+  transform: translateY(-50%);
 }
 </style>

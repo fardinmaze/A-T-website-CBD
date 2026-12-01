@@ -30,12 +30,19 @@ useReveal(el)
 <style scoped>
 .section-heading {
   display: grid;
-  gap: var(--space-2);
-  max-width: 720px;
-  margin-bottom: var(--space-6);
+  gap: 12px;
+  max-width: 760px;
+  margin-bottom: var(--space-8);
 }
 
+.section-heading .lead {
+  margin-top: var(--space-1);
+}
+
+/* Centred, generous block, like a chapter opener. */
 .section-heading--center {
+  min-height: 40vh;
+  align-content: center;
   margin-inline: auto;
   text-align: center;
   justify-items: center;

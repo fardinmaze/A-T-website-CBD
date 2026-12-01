@@ -62,75 +62,67 @@ const label = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 <style scoped>
 .filter-bar {
   display: grid;
-  gap: var(--space-3);
-  padding-bottom: var(--space-4);
-  margin-bottom: var(--space-4);
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  margin-bottom: var(--space-6);
+  border-top: var(--border);
   border-bottom: var(--border);
 }
 
 .filter-bar__group {
-  display: grid;
-  gap: var(--space-1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
 }
 
 .filter-bar__label {
-  font-size: var(--fs-14);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  width: 6rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  color: var(--c-ink-soft);
 }
 
 .filter-bar__options {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: 0 var(--space-3);
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 var(--space-2);
-  font-size: var(--fs-14);
-  color: var(--c-ink);
-  text-decoration: none;
-  background: var(--c-surface);
-  border: var(--border);
-  border-radius: var(--radius-sm);
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
+  min-height: 32px;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-black);
+  font-size: var(--fs-12);
+  text-transform: uppercase;
+  opacity: 0.45;
+  transition: opacity var(--dur-fast);
 }
 
 .chip:hover {
-  background: var(--c-accent-soft);
+  opacity: 0.8;
 }
 
 .chip[aria-current='true'] {
-  background: var(--c-accent);
-  border-color: var(--c-accent);
-  color: var(--c-on-accent);
-  font-weight: var(--fw-semibold);
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .filter-bar__status {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  font-size: var(--fs-14);
-  color: var(--c-ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  color: var(--c-ink-soft);
 }
 
-@media (min-width: 768px) {
-  .filter-bar {
-    grid-template-columns: auto auto 1fr;
-    align-items: end;
-    column-gap: var(--space-5);
-  }
-  .filter-bar__status {
-    justify-content: flex-end;
-  }
+.filter-bar__clear {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 </style>

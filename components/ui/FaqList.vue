@@ -27,13 +27,15 @@ defineProps({
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-height: 56px;
   padding: var(--space-2) 0;
-  font-weight: var(--fw-semibold);
-  font-size: var(--fs-18);
   cursor: pointer;
   list-style: none;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-black);
+  font-size: var(--fs-13);
+  text-transform: uppercase;
 }
 
 .faq__q::-webkit-details-marker {
@@ -42,23 +44,25 @@ defineProps({
 
 .faq__q::after {
   content: '+';
-  flex-shrink: 0;
-  font-size: var(--fs-24);
+  flex: none;
+  font-family: var(--font-mono);
   font-weight: var(--fw-regular);
-  color: var(--c-accent);
-  line-height: 1;
+  font-size: var(--fs-16);
+  transition: transform var(--dur-roll) var(--ease);
 }
 
 .faq__item[open] .faq__q::after {
-  content: '\2212';
+  transform: rotate(45deg);
 }
 
 .faq__q:hover {
-  color: var(--c-accent);
+  opacity: 0.75;
 }
 
 .faq__a {
-  padding-bottom: var(--space-3);
   max-width: 68ch;
+  padding-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  line-height: 1.8;
 }
 </style>
