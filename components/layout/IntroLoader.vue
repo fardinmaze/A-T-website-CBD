@@ -102,15 +102,6 @@ onUnmounted(() => tl?.kill())
   pointer-events: none;
 }
 
-:global(html.intro) .loader {
-  display: flex;
-  pointer-events: auto;
-}
-
-:global(html.intro) {
-  overflow: hidden;
-}
-
 .loader__wrap {
   position: relative;
   display: flex;
@@ -162,5 +153,18 @@ onUnmounted(() => tl?.kill())
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+</style>
+
+<!-- Unscoped on purpose: `:global(html.intro) .loader` inside a scoped block compiles to just
+     `html.intro`, which turned <html> into a flex container and stretched the page to 4780px. -->
+<style>
+html.intro .loader {
+  display: flex;
+  pointer-events: auto;
+}
+
+html.intro {
+  overflow: hidden;
 }
 </style>
