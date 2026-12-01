@@ -78,12 +78,7 @@ onUnmounted(() => {
         >
       </a>
       <NuxtLink to="/" class="menu__logo">
-        <img
-          src="/images/logo.webp"
-          :alt="`${site.name} home`"
-          width="540"
-          height="174"
-        />
+        <LayoutSiteLogo :label="`${site.name} home`" />
       </NuxtLink>
       <button type="button" class="menu__close" aria-label="Close menu" @click="emit('close')">
         <svg viewBox="0 0 15 15" aria-hidden="true">
@@ -157,8 +152,7 @@ onUnmounted(() => {
   padding: 18px var(--gutter) 0;
 }
 
-.menu__logo img {
-  width: auto;
+.menu__logo .site-logo {
   height: 46px;
 }
 

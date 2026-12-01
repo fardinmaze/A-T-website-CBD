@@ -70,20 +70,8 @@ onUnmounted(() => tl?.kill())
     </div>
     <div class="loader__wrap">
       <div class="loader__logo">
-        <img
-          class="loader__base"
-          src="/images/logo.webp"
-          alt=""
-          width="540"
-          height="174"
-        />
-        <img
-          class="loader__fill"
-          src="/images/logo.webp"
-          alt=""
-          width="540"
-          height="174"
-        />
+        <LayoutSiteLogo class="loader__base" decorative />
+        <LayoutSiteLogo class="loader__fill" decorative />
       </div>
       <p class="loader__pct t-mono">{{ pct }}%</p>
       <p class="visually-hidden">Loading {{ site.name }}</p>
@@ -116,7 +104,7 @@ onUnmounted(() => tl?.kill())
   height: 87px;
 }
 
-.loader__logo img {
+.loader__logo .site-logo {
   position: absolute;
   inset: 0;
   width: 100%;

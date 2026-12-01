@@ -94,10 +94,9 @@ onUnmounted(() => {
       </a>
     </nav>
 
-    <!-- Client logo (public/images/logo.webp): white wordmark, so it sits on a charcoal plate once
-         the bar turns solid cream. Never recolour it. TODO: swap for the original vector. -->
-    <NuxtLink to="/" class="header__logo">
-      <img src="/images/logo.webp" :alt="`${site.name} home`" width="540" height="174" />
+    <!-- Single-colour logo: follows the header text colour (ink on cream, white over photos). -->
+    <NuxtLink to="/" class="header__logo" :aria-label="`${site.name} home`">
+      <LayoutSiteLogo decorative />
     </NuxtLink>
 
     <div class="header__right">
@@ -186,19 +185,10 @@ onUnmounted(() => {
 
 .header__logo {
   display: block;
-  padding: 4px 10px;
-  background: transparent;
-  transition: background-color var(--dur-fast);
 }
 
-.header__logo img {
-  width: auto;
+.header__logo .site-logo {
   height: 46px;
-}
-
-/* The wordmark is white and the mark dark teal: give it a mid-tone plate when the bar is cream. */
-.header.is-solid .header__logo {
-  background: var(--c-logo-plate);
 }
 
 .header__right {
@@ -228,7 +218,7 @@ onUnmounted(() => {
   .header__cta {
     display: none;
   }
-  .header__logo img {
+  .header__logo .site-logo {
     height: 38px;
   }
 }
