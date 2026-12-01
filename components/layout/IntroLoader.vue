@@ -72,17 +72,17 @@ onUnmounted(() => tl?.kill())
       <div class="loader__logo">
         <img
           class="loader__base"
-          src="/images/logo-placeholder.svg"
+          src="/images/logo.webp"
           alt=""
-          width="240"
-          height="40"
+          width="540"
+          height="174"
         />
         <img
           class="loader__fill"
-          src="/images/logo-placeholder.svg"
+          src="/images/logo.webp"
           alt=""
-          width="240"
-          height="40"
+          width="540"
+          height="174"
         />
       </div>
       <p class="loader__pct t-mono">{{ pct }}%</p>
@@ -112,8 +112,8 @@ onUnmounted(() => tl?.kill())
 
 .loader__logo {
   position: relative;
-  width: 264px;
-  height: 44px;
+  width: 270px;
+  height: 87px;
 }
 
 .loader__logo img {
@@ -121,7 +121,6 @@ onUnmounted(() => tl?.kill())
   inset: 0;
   width: 100%;
   height: 100%;
-  filter: invert(1);
 }
 
 .loader__base {

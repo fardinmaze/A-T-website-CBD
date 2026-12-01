@@ -94,9 +94,10 @@ onUnmounted(() => {
       </a>
     </nav>
 
-    <!-- TODO: swap logo-placeholder.svg for the client's original vector logo. Do not redesign or recolour it. -->
+    <!-- Client logo (public/images/logo.webp): white wordmark, so it sits on a charcoal plate once
+         the bar turns solid cream. Never recolour it. TODO: swap for the original vector. -->
     <NuxtLink to="/" class="header__logo">
-      <img src="/images/logo-placeholder.svg" :alt="`${site.name} home`" width="240" height="40" />
+      <img src="/images/logo.webp" :alt="`${site.name} home`" width="540" height="174" />
     </NuxtLink>
 
     <div class="header__right">
@@ -156,10 +157,6 @@ onUnmounted(() => {
   backdrop-filter: blur(12px);
 }
 
-.header.is-solid .header__logo img {
-  filter: none;
-}
-
 .header.is-on-dark {
   color: var(--c-white);
 }
@@ -187,14 +184,21 @@ onUnmounted(() => {
   display: none;
 }
 
-.header__logo img {
-  width: auto;
-  height: 28px;
-  transition: filter var(--dur-fast);
+.header__logo {
+  display: block;
+  padding: 4px 10px;
+  background: transparent;
+  transition: background-color var(--dur-fast);
 }
 
-.is-on-dark .header__logo img {
-  filter: invert(1);
+.header__logo img {
+  width: auto;
+  height: 46px;
+}
+
+/* The wordmark is white and the mark dark teal: give it a mid-tone plate when the bar is cream. */
+.header.is-solid .header__logo {
+  background: var(--c-logo-plate);
 }
 
 .header__right {
@@ -225,7 +229,7 @@ onUnmounted(() => {
     display: none;
   }
   .header__logo img {
-    height: 24px;
+    height: 38px;
   }
 }
 </style>

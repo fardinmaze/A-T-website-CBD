@@ -79,10 +79,10 @@ onUnmounted(() => {
       </a>
       <NuxtLink to="/" class="menu__logo">
         <img
-          src="/images/logo-placeholder.svg"
+          src="/images/logo.webp"
           :alt="`${site.name} home`"
-          width="240"
-          height="40"
+          width="540"
+          height="174"
         />
       </NuxtLink>
       <button type="button" class="menu__close" aria-label="Close menu" @click="emit('close')">
@@ -159,8 +159,7 @@ onUnmounted(() => {
 
 .menu__logo img {
   width: auto;
-  height: 28px;
-  filter: invert(1);
+  height: 46px;
 }
 
 .menu__close {

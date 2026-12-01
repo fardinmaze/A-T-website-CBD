@@ -54,6 +54,7 @@
   --c-error-on-dark: #ff9b8f;
   --c-white: #ffffff;
   --c-photo: #111111; /* behind photos while they load */
+  --c-logo-plate: #6b7f86; /* mid-tone plate behind the client logo (white wordmark + dark teal mark) on cream */
 
   /* Scrims over photography (bottom/top fade for legible white type) */
   --scrim-bottom: linear-gradient(0deg, rgb(20 20 20 / 0.55) 0%, rgb(20 20 20 / 0) 45%);
