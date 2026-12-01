@@ -124,3 +124,23 @@ Newest entries at the bottom. Each entry: date, step, what changed, anything blo
 
 - Private repo https://github.com/fardinmaze/A-T-website-CBD (`main`). GitHub doesn't allow
   "A&T website CBD" as a name, so it's `A-T-website-CBD`.
+
+## 2026-12-01 — Kitchen scroll hero
+
+- New `components/home/KitchenHero.vue` replaces `HeroReveal` as the first homepage section.
+  Ported from the hero package in `assets/kitchen-hero-web/` (React/plain-HTML originals) to Vue,
+  using the project's GSAP plugin. Copy lives in `content/kitchen-hero.json` (via `useContent()`).
+- Frames copied unchanged to `public/kitchen-hero/` (desktop 180 × 1920×1080, 6.5 MB; mobile
+  144 × 1280×720, 2.9 MB). The All-I MP4s were not copied: nothing uses them and they'd add 10 MB.
+  The source package is git-ignored.
+- Package numbers kept: pin, `end: "+=500%"`, `scrub: 0.5`, stage swaps at 12/25/37/50/62/75/87%,
+  CTAs at 87%, camera moves on the wrapper. Frames 0–20 preload first, the rest in the background.
+- Deviations: the pin starts where the hero meets the fixed header (not `top top`), and the hero
+  is `100svh − header height`, so nothing hides under the header. `pinType: transform` when
+  ScrollSmoother is on; setup waits one frame so the smoother exists first.
+- The H1, intro and CTAs sit in an intro card for the measure stage, then step aside for the stage
+  panels. Reduced motion: no pin; final frame, reveal copy and CTAs. No JS: frame 0 poster + intro.
+- Verified (via JS, screenshots still time out): desktop 1920 and mobile 390 — pinned with no shift,
+  stages in order forwards and back, CTAs at 87%, everything inside the hero at 390 (fixed an
+  overflow there), no console errors, lint clean, `nuxi generate` ok (site output now 26 MB).
+- Caveat from the package: the frames crossfade between keyframes; cabinets don't really move.

@@ -1,0 +1,71 @@
+{
+  "eyebrow": "Family owned since 1985 · Brisbane, Logan & Redlands",
+  "title": "Custom kitchens made for your home",
+  "lead": "Designed with you, made in our Loganholme workshop and installed by our own team. Scroll to watch a kitchen come together.",
+  "scrollHint": "Scroll to build the kitchen",
+  "finalCta": { "label": "See our services", "to": "/services" },
+  "frames": {
+    "base": "/kitchen-hero/",
+    "desktop": { "folder": "frames_webp", "count": 180, "width": 1920, "height": 1080 },
+    "mobile": { "folder": "frames_mobile_webp", "count": 144, "width": 1280, "height": 720 }
+  },
+  "posterAlt": "A kitchen being built stage by stage, from an empty measured room to a finished teal and stone kitchen with an island",
+  "stages": [
+    {
+      "id": "measure",
+      "at": 0,
+      "kicker": "Measure",
+      "title": "Every line, measured.",
+      "body": "Chalk outlines and dimensions mark out the new kitchen on the empty room."
+    },
+    {
+      "id": "base-cabs",
+      "at": 0.122,
+      "kicker": "Base cabinets",
+      "title": "Teal bases rise into place.",
+      "body": "Deep matte teal carcasses along the back wall."
+    },
+    {
+      "id": "upper-tall",
+      "at": 0.25,
+      "kicker": "Uppers & tall units",
+      "title": "White uppers, tall pantry.",
+      "body": "Overheads lower in; pantry and oven towers assemble on the right."
+    },
+    {
+      "id": "island",
+      "at": 0.372,
+      "kicker": "Island",
+      "title": "The island arrives.",
+      "body": "A deep teal island carcass takes the centre of the room."
+    },
+    {
+      "id": "surfaces",
+      "at": 0.5,
+      "kicker": "Surfaces",
+      "title": "Stone & tile.",
+      "body": "Warm-grey veined stone with a waterfall edge, white vertical splashback tiles."
+    },
+    {
+      "id": "hardware",
+      "at": 0.622,
+      "kicker": "Hardware",
+      "title": "Doors, brass, black.",
+      "body": "Brass handles and tap, black cooktop, wall oven."
+    },
+    {
+      "id": "lighting",
+      "at": 0.75,
+      "kicker": "Lighting",
+      "title": "Light switches on.",
+      "body": "Brass pendants drop in, LED strips glow, oak stools slide up."
+    },
+    {
+      "id": "reveal",
+      "at": 0.872,
+      "kicker": "Reveal",
+      "title": "Your kitchen, finished.",
+      "body": "Natural light settles across the completed custom kitchen."
+    }
+  ]
+}

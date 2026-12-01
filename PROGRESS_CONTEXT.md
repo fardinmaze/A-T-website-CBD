@@ -20,6 +20,7 @@ Services: kitchen renovations, bathroom cabinetry, laundry cabinetry, custom cab
 ## Current status
 
 - Step 1 skeleton complete: all pages and components, content JSON, SEO baseline, static build (17 pages).
+- 2026-12-01: kitchen scroll hero added to the homepage (`components/home/KitchenHero.vue`).
 - Next: Step 2, Design Studio proof of concept (`components/studio/`, `composables/useStudio.js`,
   `pages/design-studio.vue`). The QuoteForm already reads `?design=` into its hidden `design` field.
 - Still to do: a manual visual review at 360/768/1280 (screenshots weren't available in the build session).

@@ -7,6 +7,7 @@ import projects from '~/content/projects.json'
 import materials from '~/content/materials.json'
 import templates from '~/content/templates.json'
 import testimonials from '~/content/testimonials.json'
+import kitchenHero from '~/content/kitchen-hero.json'
 
 const materialById = new Map(materials.map((m) => [m.id, m]))
 
@@ -21,6 +22,7 @@ export function useContent() {
     materials,
     templates,
     testimonials,
+    kitchenHero,
     getService: (slug) => services.find((s) => s.slug === slug) || null,
     getProject: (slug) => projects.find((p) => p.slug === slug) || null,
     getMaterial: (id) => materialById.get(id) || null,

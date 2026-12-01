@@ -13,7 +13,7 @@ useSeoMeta({
 
 <template>
   <div>
-    <HomeHeroReveal />
+    <HomeKitchenHero />
 
     <section class="section section--warm" aria-labelledby="services-title">
       <div class="container">

@@ -10,3 +10,6 @@ dist
 !.env.example
 *.log
 .DS_Store
+
+# Source package for the kitchen scroll hero (frames are served from public/kitchen-hero/)
+assets/kitchen-hero-web/
