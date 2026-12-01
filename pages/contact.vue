@@ -64,7 +64,7 @@ useSeoMeta({
           </dl>
         </aside>
 
-        <div class="contact__form">
+        <div class="contact__form is-dark">
           <h2 class="h3">Send your project details</h2>
           <FormsQuoteForm :design="design" />
         </div>
@@ -84,6 +84,17 @@ useSeoMeta({
   display: grid;
   gap: var(--space-3);
   align-content: start;
+}
+
+/* The quote form is styled for dark backgrounds (it also lives in the charcoal footer). */
+.contact__form {
+  padding: var(--space-5) var(--space-4);
+  background: var(--c-ink);
+  color: var(--c-cream);
+}
+
+.contact__form :focus-visible {
+  outline: var(--focus-ring-dark);
 }
 
 .contact__phone {

@@ -58,14 +58,18 @@ main {
 main:focus {
   outline: none;
 }
+</style>
 
+<!-- Unscoped on purpose: `:global(html.has-curtain) main` inside a scoped block compiles to just
+     `html.has-curtain`, which would fix the whole <html> element. -->
+<style>
 /* Curtain reveal: the page slides up off a fixed footer (only when the footer fits the screen;
    see composables/useFooterCurtain.js). */
-:global(html.has-curtain) main {
+html.has-curtain main {
   margin-bottom: var(--footer-h, 100vh);
 }
 
-:global(html.has-curtain) #site-footer {
+html.has-curtain #site-footer {
   position: fixed;
   inset: auto 0 0;
   z-index: 0;
