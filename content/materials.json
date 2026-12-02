@@ -5,7 +5,10 @@
     "category": "timber",
     "hex": "#C8A97E",
     "supplierRef": "SUPPLIER-TBC-001",
-    "compatibleSurfaces": ["upper", "lower", "island", "benchtop"]
+    "compatibleSurfaces": ["upper", "lower", "island", "benchtop"],
+    "texture": "grain",
+    "roughness": 0.55,
+    "metalness": 0
   },
   {
     "id": "timber-blackbutt",
@@ -13,7 +16,10 @@
     "category": "timber",
     "hex": "#D2B48C",
     "supplierRef": "SUPPLIER-TBC-002",
-    "compatibleSurfaces": ["lower", "island", "benchtop"]
+    "compatibleSurfaces": ["lower", "island", "benchtop"],
+    "texture": "grain",
+    "roughness": 0.55,
+    "metalness": 0
   },
   {
     "id": "timber-spotted-gum",
@@ -21,7 +27,10 @@
     "category": "timber",
     "hex": "#A47551",
     "supplierRef": "SUPPLIER-TBC-003",
-    "compatibleSurfaces": ["island", "benchtop"]
+    "compatibleSurfaces": ["island", "benchtop"],
+    "texture": "grain",
+    "roughness": 0.5,
+    "metalness": 0
   },
   {
     "id": "timber-smoked-oak",
@@ -29,7 +38,10 @@
     "category": "timber",
     "hex": "#5E4B3C",
     "supplierRef": "SUPPLIER-TBC-004",
-    "compatibleSurfaces": ["upper", "lower", "island"]
+    "compatibleSurfaces": ["upper", "lower", "island"],
+    "texture": "grain",
+    "roughness": 0.55,
+    "metalness": 0
   },
   {
     "id": "stone-calacatta-quartz",
@@ -37,7 +49,10 @@
     "category": "stone",
     "hex": "#F1EEE9",
     "supplierRef": "SUPPLIER-TBC-010",
-    "compatibleSurfaces": ["benchtop", "splashback", "island"]
+    "compatibleSurfaces": ["benchtop", "splashback", "island"],
+    "texture": "veins",
+    "roughness": 0.18,
+    "metalness": 0
   },
   {
     "id": "stone-white-quartz",
@@ -45,7 +60,10 @@
     "category": "stone",
     "hex": "#FAFAF7",
     "supplierRef": "SUPPLIER-TBC-011",
-    "compatibleSurfaces": ["benchtop", "splashback"]
+    "compatibleSurfaces": ["benchtop", "splashback"],
+    "texture": "speckle",
+    "roughness": 0.2,
+    "metalness": 0
   },
   {
     "id": "stone-grey-marble",
@@ -53,7 +71,10 @@
     "category": "stone",
     "hex": "#C9C7C3",
     "supplierRef": "SUPPLIER-TBC-012",
-    "compatibleSurfaces": ["benchtop", "splashback"]
+    "compatibleSurfaces": ["benchtop", "splashback"],
+    "texture": "veins",
+    "roughness": 0.15,
+    "metalness": 0
   },
   {
     "id": "stone-black-granite",
@@ -61,7 +82,10 @@
     "category": "stone",
     "hex": "#2B2B2B",
     "supplierRef": "SUPPLIER-TBC-013",
-    "compatibleSurfaces": ["benchtop", "island"]
+    "compatibleSurfaces": ["benchtop", "island"],
+    "texture": "speckle",
+    "roughness": 0.22,
+    "metalness": 0
   },
   {
     "id": "laminate-white-matt",
@@ -69,7 +93,10 @@
     "category": "laminate",
     "hex": "#F4F4F1",
     "supplierRef": "SUPPLIER-TBC-020",
-    "compatibleSurfaces": ["upper", "lower", "island"]
+    "compatibleSurfaces": ["upper", "lower", "island"],
+    "texture": "flat",
+    "roughness": 0.85,
+    "metalness": 0
   },
   {
     "id": "laminate-warm-white",
@@ -77,7 +104,10 @@
     "category": "laminate",
     "hex": "#EFEBE3",
     "supplierRef": "SUPPLIER-TBC-021",
-    "compatibleSurfaces": ["upper", "lower", "island"]
+    "compatibleSurfaces": ["upper", "lower", "island"],
+    "texture": "flat",
+    "roughness": 0.85,
+    "metalness": 0
   },
   {
     "id": "laminate-sage-shaker",
@@ -85,7 +115,10 @@
     "category": "laminate",
     "hex": "#A3B19B",
     "supplierRef": "SUPPLIER-TBC-022",
-    "compatibleSurfaces": ["upper", "lower", "island"]
+    "compatibleSurfaces": ["upper", "lower", "island"],
+    "texture": "flat",
+    "roughness": 0.8,
+    "metalness": 0
   },
   {
     "id": "laminate-navy-shaker",
@@ -93,7 +126,10 @@
     "category": "laminate",
     "hex": "#2E3D55",
     "supplierRef": "SUPPLIER-TBC-023",
-    "compatibleSurfaces": ["lower", "island"]
+    "compatibleSurfaces": ["lower", "island"],
+    "texture": "flat",
+    "roughness": 0.8,
+    "metalness": 0
   },
   {
     "id": "laminate-concrete-grey",
@@ -101,7 +137,10 @@
     "category": "laminate",
     "hex": "#9A9A96",
     "supplierRef": "SUPPLIER-TBC-024",
-    "compatibleSurfaces": ["upper", "lower", "island", "benchtop"]
+    "compatibleSurfaces": ["upper", "lower", "island", "benchtop"],
+    "texture": "flat",
+    "roughness": 0.9,
+    "metalness": 0
   },
   {
     "id": "laminate-charcoal",
@@ -109,7 +148,10 @@
     "category": "laminate",
     "hex": "#3A3D40",
     "supplierRef": "SUPPLIER-TBC-025",
-    "compatibleSurfaces": ["upper", "lower", "island"]
+    "compatibleSurfaces": ["upper", "lower", "island"],
+    "texture": "flat",
+    "roughness": 0.8,
+    "metalness": 0
   },
   {
     "id": "hardware-push-open",
@@ -117,7 +159,11 @@
     "category": "hardware",
     "hex": "#E8E2D8",
     "supplierRef": "SUPPLIER-TBC-030",
-    "compatibleSurfaces": ["handles"]
+    "compatibleSurfaces": ["handles"],
+    "texture": "none",
+    "roughness": 0.5,
+    "metalness": 0,
+    "handleStyle": "none"
   },
   {
     "id": "hardware-brass-knob",
@@ -125,7 +171,11 @@
     "category": "hardware",
     "hex": "#B58E4F",
     "supplierRef": "SUPPLIER-TBC-031",
-    "compatibleSurfaces": ["handles"]
+    "compatibleSurfaces": ["handles"],
+    "texture": "metal",
+    "roughness": 0.3,
+    "metalness": 0.9,
+    "handleStyle": "knob"
   },
   {
     "id": "hardware-matte-black-pull",
@@ -133,7 +183,11 @@
     "category": "hardware",
     "hex": "#1E1E1E",
     "supplierRef": "SUPPLIER-TBC-032",
-    "compatibleSurfaces": ["handles"]
+    "compatibleSurfaces": ["handles"],
+    "texture": "metal",
+    "roughness": 0.55,
+    "metalness": 0.6,
+    "handleStyle": "bar"
   },
   {
     "id": "hardware-brushed-nickel-pull",
@@ -141,7 +195,11 @@
     "category": "hardware",
     "hex": "#A8A9AD",
     "supplierRef": "SUPPLIER-TBC-033",
-    "compatibleSurfaces": ["handles"]
+    "compatibleSurfaces": ["handles"],
+    "texture": "metal",
+    "roughness": 0.35,
+    "metalness": 0.95,
+    "handleStyle": "bar"
   },
   {
     "id": "tile-gloss-white-subway",
@@ -149,7 +207,10 @@
     "category": "tile",
     "hex": "#F7F7F5",
     "supplierRef": "SUPPLIER-TBC-040",
-    "compatibleSurfaces": ["splashback"]
+    "compatibleSurfaces": ["splashback"],
+    "texture": "tile-subway",
+    "roughness": 0.12,
+    "metalness": 0
   },
   {
     "id": "tile-handmade-zellige",
@@ -157,7 +218,10 @@
     "category": "tile",
     "hex": "#7E9A8A",
     "supplierRef": "SUPPLIER-TBC-041",
-    "compatibleSurfaces": ["splashback"]
+    "compatibleSurfaces": ["splashback"],
+    "texture": "tile-zellige",
+    "roughness": 0.2,
+    "metalness": 0
   },
   {
     "id": "tile-terrazzo",
@@ -165,6 +229,9 @@
     "category": "tile",
     "hex": "#E3DDD3",
     "supplierRef": "SUPPLIER-TBC-042",
-    "compatibleSurfaces": ["splashback"]
+    "compatibleSurfaces": ["splashback"],
+    "texture": "terrazzo",
+    "roughness": 0.4,
+    "metalness": 0
   }
 ]

@@ -144,3 +144,10 @@ Newest entries at the bottom. Each entry: date, step, what changed, anything blo
   stages in order forwards and back, CTAs at 87%, everything inside the hero at 390 (fixed an
   overflow there), no console errors, lint clean, `nuxi generate` ok (site output now 26 MB).
 - Caveat from the package: the frames crossfade between keyframes; cabinets don't really move.
+
+## 2026-12-02 — Design Studio (step 2)
+
+- Built the 3D Design Studio: `utils/studio/{viewer,kitchen,textures}.js` (Three.js, procedural island kitchen and canvas textures), `components/studio/{StudioScene,StudioPicker,StudioSummary}.vue`, `composables/useStudio.js`, rebuilt `pages/design-studio.vue`. Brief: `docs/BRIEF-step-2.md`.
+- Added `three` (lazy chunk, only on /design-studio). Added material fields (`texture`, `roughness`, `metalness`, `handleStyle`) and template `presets`.
+- QuoteForm lists the chosen finishes and posts `designSummary`.
+- Verified: lint clean, `nuxi generate` ok, static HTML contains the full Studio UI. NOT yet verified: the 3D render itself, lighting and proportions in a real browser (Chrome tool could not load localhost). Needs a visual pass.

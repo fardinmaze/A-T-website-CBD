@@ -5,12 +5,90 @@
     "description": "A straight-run kitchen with overhead cupboards, base cabinets and a freestanding island bench.",
     "previewImage": "/images/placeholder/studio-preview.svg",
     "surfaces": [
-      { "id": "upper", "label": "Upper cabinets", "defaultMaterial": "laminate-white-matt" },
-      { "id": "lower", "label": "Lower cabinets", "defaultMaterial": "laminate-white-matt" },
-      { "id": "island", "label": "Island", "defaultMaterial": "timber-oak-natural" },
-      { "id": "benchtop", "label": "Benchtop", "defaultMaterial": "stone-calacatta-quartz" },
-      { "id": "splashback", "label": "Splashback", "defaultMaterial": "tile-gloss-white-subway" },
-      { "id": "handles", "label": "Handles", "defaultMaterial": "hardware-push-open" }
+      {
+        "id": "upper",
+        "label": "Upper cabinets",
+        "defaultMaterial": "laminate-white-matt"
+      },
+      {
+        "id": "lower",
+        "label": "Lower cabinets",
+        "defaultMaterial": "laminate-white-matt"
+      },
+      {
+        "id": "island",
+        "label": "Island",
+        "defaultMaterial": "timber-oak-natural"
+      },
+      {
+        "id": "benchtop",
+        "label": "Benchtop",
+        "defaultMaterial": "stone-calacatta-quartz"
+      },
+      {
+        "id": "splashback",
+        "label": "Splashback",
+        "defaultMaterial": "tile-gloss-white-subway"
+      },
+      {
+        "id": "handles",
+        "label": "Handles",
+        "defaultMaterial": "hardware-push-open"
+      }
+    ],
+    "presets": [
+      {
+        "id": "bright-classic",
+        "name": "Bright classic",
+        "description": "Matt white cabinets, white stone and a warm oak island.",
+        "selection": {
+          "upper": "laminate-white-matt",
+          "lower": "laminate-white-matt",
+          "island": "timber-oak-natural",
+          "benchtop": "stone-calacatta-quartz",
+          "splashback": "tile-gloss-white-subway",
+          "handles": "hardware-push-open"
+        }
+      },
+      {
+        "id": "warm-timber",
+        "name": "Warm timber",
+        "description": "Natural timber lowers, a spotted gum island and brass knobs.",
+        "selection": {
+          "upper": "laminate-warm-white",
+          "lower": "timber-blackbutt",
+          "island": "timber-spotted-gum",
+          "benchtop": "stone-white-quartz",
+          "splashback": "tile-terrazzo",
+          "handles": "hardware-brass-knob"
+        }
+      },
+      {
+        "id": "coastal-sage",
+        "name": "Coastal sage",
+        "description": "Sage shaker cabinets with a pale stone top and zellige tile.",
+        "selection": {
+          "upper": "laminate-sage-shaker",
+          "lower": "laminate-sage-shaker",
+          "island": "laminate-warm-white",
+          "benchtop": "stone-grey-marble",
+          "splashback": "tile-handmade-zellige",
+          "handles": "hardware-brushed-nickel-pull"
+        }
+      },
+      {
+        "id": "dark-and-bold",
+        "name": "Dark and bold",
+        "description": "Charcoal and smoked oak with black granite and matte black pulls.",
+        "selection": {
+          "upper": "laminate-charcoal",
+          "lower": "laminate-charcoal",
+          "island": "timber-smoked-oak",
+          "benchtop": "stone-black-granite",
+          "splashback": "stone-grey-marble",
+          "handles": "hardware-matte-black-pull"
+        }
+      }
     ]
   }
 ]

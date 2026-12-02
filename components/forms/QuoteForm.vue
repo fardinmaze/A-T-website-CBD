@@ -50,6 +50,8 @@ watch(
   (v) => (form.design = v),
 )
 
+const designRows = computed(() => describeDesign(form.design))
+
 const errors = reactive({})
 const submitted = ref(false)
 const status = ref('idle') // idle | sending | sent | error
@@ -130,6 +132,8 @@ async function onSubmit() {
   try {
     // eslint-disable-next-line no-unused-vars
     const { website, ...payload } = form
+    // Readable copy of the Studio selection so the team doesn't have to decode the link code.
+    payload.designSummary = designToText(form.design)
     const res = await submitQuote(payload)
     status.value = res.ok ? 'sent' : 'error'
   } catch {
@@ -291,9 +295,12 @@ async function onSubmit() {
       </div>
 
       <input type="hidden" name="design" :value="form.design" />
-      <p v-if="form.design" class="field__hint">
-        Your Design Studio selection will be sent with this request.
-      </p>
+      <div v-if="designRows" class="field__hint quote-form__design">
+        <p>Your Design Studio selection will be sent with this request:</p>
+        <ul>
+          <li v-for="r in designRows" :key="r.id">{{ r.label }}: {{ r.name }}</li>
+        </ul>
+      </div>
 
       <!-- Honeypot: hidden from people and assistive tech. -->
       <div class="quote-form__hp" aria-hidden="true">
@@ -413,6 +420,12 @@ async function onSubmit() {
 .field__error {
   font-size: var(--fs-12);
   color: var(--c-error-on-dark);
+}
+
+.quote-form__design ul {
+  margin-top: var(--space-half);
+  padding-left: var(--space-2);
+  list-style: disc;
 }
 
 .field__hint {

@@ -11,17 +11,17 @@ Services: kitchen renovations, bathroom cabinetry, laundry cabinetry, custom cab
 
 ## MVP plan (one day, stepwise)
 
-| Step | Scope                                                                                   | Status            |
-| ---- | --------------------------------------------------------------------------------------- | ----------------- |
-| 1    | Skeleton: stack, tokens, content JSON, all pages/components, SEO baseline, static build | Done (2026-11-30) |
-| 2    | Design Studio proof of concept (island template, surface → material swapping)           | Not started       |
-| 3+   | TBD by client brief (real content, imagery, form backend, launch)                       | —                 |
+| Step | Scope                                                                                   | Status                            |
+| ---- | --------------------------------------------------------------------------------------- | --------------------------------- |
+| 1    | Skeleton: stack, tokens, content JSON, all pages/components, SEO baseline, static build | Done (2026-11-30)                 |
+| 2    | Design Studio (3D Three.js island kitchen, material swapping, quote hand-off)           | Built 2026-12-02, needs visual QA |
+| 3+   | TBD by client brief (real content, imagery, form backend, launch)                       | —                                 |
 
 ## Current status
 
 - Step 1 skeleton complete: all pages and components, content JSON, SEO baseline, static build (17 pages).
 - 2026-12-01: kitchen scroll hero added to the homepage (`components/home/KitchenHero.vue`).
-- Next: Step 2, Design Studio proof of concept (`components/studio/`, `composables/useStudio.js`,
+- Step 2 built (see `docs/BRIEF-step-2.md`); next: visual QA of the 3D scene, then real supplier materials. (Old plan: Design Studio proof of concept (`components/studio/`, `composables/useStudio.js`,
   `pages/design-studio.vue`). The QuoteForm already reads `?design=` into its hidden `design` field.
 - Still to do: a manual visual review at 360/768/1280 (screenshots weren't available in the build session).
 

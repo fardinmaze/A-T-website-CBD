@@ -17,7 +17,7 @@ Step 1 = working skeleton. The original step briefs live in `docs/`.
 - **Styling**: plain CSS with custom properties (`assets/css/tokens.css`) + scoped component styles.
   No Tailwind, no UI library, no CSS-in-JS.
 - **Animation**: `gsap` (+ `ScrollTrigger`, `Flip`) on the client only, via `plugins/gsap.client.js`.
-- **Modules**: `@nuxt/image`, `@nuxtjs/sitemap`. Do not add others unless strictly needed — and log why.
+- **Modules**: `@nuxt/image`, `@nuxtjs/sitemap`. Library: `three` (Design Studio only). Do not add others unless strictly needed — and log why.
 - ESLint + Prettier (simple config). Run `npm run lint` before committing.
 
 ## Hard rules
@@ -63,5 +63,5 @@ npm run format     # prettier
 
 - Small, logical commits. Message ends with the Co-Authored-By line.
 - After each work session, append to `PROGRESS_LOG.md` and update `PROGRESS_CONTEXT.md`.
-- Don't build the Design Studio visualiser until its step brief arrives; `components/studio/` and
-  `composables/useStudio.js` are stubs.
+- Design Studio is built (`docs/BRIEF-step-2.md`): `components/studio/`, `composables/useStudio.js`, `utils/studio/`.
+  `three` is the one approved extra dependency, loaded lazily on /design-studio only.
